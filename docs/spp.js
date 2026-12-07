@@ -125,7 +125,7 @@
         /* plain background: whole photo on its own colour. A 4:5 room shot: fills the frame exactly.
            Any other shape: whole, on its own edge colour, so nothing is ever cut off. */
         var shaped = Math.abs(w / h - 0.8) < 0.05;   /* already 4:5 */   /* already 4:5 */
-        var fill = !!im.closest('.spp-th');   /* the big photo always shows whole, scaled to fit the box */
+        var fill = true;   /* every photo fills the whole box, edge to edge */
         im.style.objectFit = fill ? 'cover' : 'contain';
         im.style.backgroundColor = plain && !fill ? plain : '';   /* only a plain backdrop is carried to the frame's edges */
       }
