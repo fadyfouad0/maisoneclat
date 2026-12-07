@@ -11,12 +11,13 @@
 .spp-px{padding-left:max(2.8vw,env(safe-area-inset-left,0px));padding-right:max(2.8vw,env(safe-area-inset-right,0px))}
 html.spp-on .d3,html.spp-on body{background:#F4EFE7}
 
-.spp-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);padding-block:24px 96px;align-items:start}
+/* the photo column is as wide as the photo is at full height, so the photo is never cropped or blown up */
+.spp-main{--spp-h:max(440px,calc(100svh - var(--spp-top,80px) - 48px));display:grid;grid-template-columns:min(calc(var(--spp-h) * var(--spp-ar,.8)),56%) minmax(0,1fr);gap:clamp(32px,5vw,88px);padding-block:24px 96px;align-items:start}
 
 /* photographs */
 .spp-ph{position:sticky;top:calc(var(--spp-top,80px) + 16px)}
-.spp-fr{position:relative;height:calc(100vh - var(--spp-top,80px) - 48px);height:calc(100svh - var(--spp-top,80px) - 48px);min-height:440px;background:var(--spp-tile);overflow:hidden}
-.spp-fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--spp-out)}
+.spp-fr{position:relative;width:100%;aspect-ratio:var(--spp-ar,.8);max-height:var(--spp-h);background:var(--spp-tile);overflow:hidden}
+.spp-fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s var(--spp-out)}
 .spp-fr>img.on{opacity:1}
 .spp .spp-ar{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;background:var(--spp-cream);border-radius:8px;box-shadow:0 1px 2px rgba(13,9,7,.12);transition:background .3s}
 .spp .spp-ar:hover{background:#fff}
@@ -132,8 +133,8 @@ html.spp-on .d3,html.spp-on body{background:#F4EFE7}
   .spp-px{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .spp-main{grid-template-columns:1fr;gap:24px;padding:0 0 64px}
   .spp-ph{position:relative;top:auto}.spp .spp-ar{display:none}
-  .spp-fr{height:calc(100vh - var(--spp-top,56px));height:calc(100svh - var(--spp-top,56px));min-height:0}
-  .spp-th button{width:44px}
+  .spp-fr{height:auto;max-height:none;aspect-ratio:var(--spp-ar,.8)}
+  .spp-th{display:none}  /* phone: swipe between photos; the counter says where you are */
   .spp-by{padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
   .spp-nm h1{font-size:80px}
   .spp-pr{align-items:flex-start;text-align:left;margin:0}

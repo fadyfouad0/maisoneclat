@@ -98,6 +98,9 @@
 
     var root = document.createElement('div');
     root.className = 'spp'; root.innerHTML = h;
+    /* the frame takes the first photo's own shape, so every photo shows whole and fills it */
+    var ar = (p.photos && p.photos[0] && p.photos[0].ar) || p.ar || 0.8;
+    root.style.setProperty('--spp-ar', Math.min(Math.max(ar, 0.6), 1.5).toFixed(4));
     var mb = document.createElement('div');
     mb.className = 'spp spp-mb'; mb.innerHTML = (photos[0] ? '<span class="m"><img src="' + BASE + esc(photos[0]) + '" alt="" decoding="async"></span>' : '') + '<div class="t"><b></b><span></span></div><a target="_blank" rel="noopener">Enquire</a>';
     document.body.appendChild(mb);

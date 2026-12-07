@@ -34,33 +34,35 @@
   /* Sanity's image CDN resizes and crops on the fly; the crop follows the hotspot she sets */
   function url(o, w, h) {
     if (!o || !o.url) return '';
-    var u = o.url + '?auto=format&q=82&w=' + w;
+    var u = o.url + '?auto=format&q=88&w=' + w;
     if (h) {
       u += '&h=' + h + '&fit=crop';
       if (o.hotspot && o.hotspot.x != null) u += '&crop=focalpoint&fp-x=' + (+o.hotspot.x).toFixed(3) + '&fp-y=' + (+o.hotspot.y).toFixed(3);
     }
     return u;
   }
-  function one(u, w) { return u ? u + '?auto=format&q=82&w=' + w : ''; }
+  function one(u, w) { return u ? u + '?auto=format&q=90&fit=max&w=' + w : ''; }
+  /* product page photos: the whole photo, full quality, never enlarged past its real size */
+  function full(o) { return o && o.url ? one(o.url, 2400) : ''; }
   function uniq(a) { return a.filter(function (v, i) { return v && a.indexOf(v) === i; }); }
 
   function piece(d) {
     var ph = (d.photos || []).filter(function (x) { return x && x.url; });
     var p0 = ph[0] || {}, p1 = ph[1] || p0;
     var colours = (d.colours || []).filter(function (c) { return c && c.name; })
-      .map(function (c) { return { name: c.name, swatch: c.swatch || '', image: one(c.image, 1600), filter: c.filter || '' }; });
+      .map(function (c) { return { name: c.name, swatch: c.swatch || '', image: one(c.image, 2400), filter: c.filter || '' }; });
     var materials = (d.materials || []).filter(function (m) { return m && m.name; })
-      .map(function (m) { return { name: m.name, note: m.note || '', image: one(m.image, 1600) }; });
+      .map(function (m) { return { name: m.name, note: m.note || '', image: one(m.image, 2400) }; });
     return {
       slug: d.slug, name: d.name || '', cat: cat(d.cat),
       mat: d.materialLine || d.material || '', materialsText: d.materialDetail || '', materials: materials,
       price: egp(d.price), label: AV[d.availability] || '', statement: !!d.statement,
       collection: d.collection || '', maker: d.collection || '', supplier: d.supplier || '', blurb: '',
-      img: url(p0, 1600), imgs: ph.map(function (x) { return url(x, 1600); }),
-      photos: ph.map(function (x) { return { u: url(x, 1600), w: false }; }),
+      img: full(p0), imgs: ph.map(full),
+      photos: ph.map(function (x) { return { u: full(x), w: false, ar: x.w && x.h ? x.w / x.h : 0 }; }),
       v1: url(p0, 900, 1125), v2: url(p1, 900, 1125), sq: url(p0, 800, 800),
       bg: p0.bg || '', dk: !!p0.dark, sqdk: !!p0.dark, fit: 'cover', ar: p0.w && p0.h ? p0.w / p0.h : 1,
-      on: one(d.lit, 1600), off: one(d.unlit, 1600),
+      on: one(d.lit, 2400), off: one(d.unlit, 2400),
       sizes: (d.sizes || []).filter(function (s) { return s && s.label; }).map(function (s) { return { label: s.label, detail: s.dimensions || s.details || '', price: egp(s.price) }; }),
       colours: colours, finishes: [],
       color: uniq((d.filterColours || []).concat(colours.map(function (c) { return c.filter; }))).join(', '),
@@ -104,7 +106,7 @@
         return (j.result || []).map(function (c) {
           var k = cat(c.title);
           return { key: k, page: PAGE[k] || '', title: c.title || '', singular: c.singular || '',
-            cover: c.cover && c.cover.url ? { src: c.cover.url + '?auto=format&q=82&w=2400', pos: pos(c.cover), alt: c.cover.alt || '' } : null,
+            cover: c.cover && c.cover.url ? { src: c.cover.url + '?auto=format&q=90&fit=max&w=2400', pos: pos(c.cover), alt: c.cover.alt || '' } : null,
             image: c.image && c.image.url ? { src: url(c.image, 900, 1125), alt: c.image.alt || '' } : null };
         }).filter(function (c) { return c.page; });
       }).catch(function (err) { if (window.console) console.error('Maison Éclat: could not load the categories from Sanity.', err); return []; });
