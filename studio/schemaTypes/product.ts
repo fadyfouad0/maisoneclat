@@ -1,19 +1,45 @@
-import {defineType, defineField, defineArrayMember} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+
+/* One lamp. Everything the product page, the cards and the filters read comes from here.
+   Card crops, background colour and dark/light are worked out from the photos by the site,
+   so they are not fields.
+   Categories and subcategories are their own documents (editable in the Studio).
+   Price stays a number and availability keeps its full-text values, because the current site reads them that way. */
 
 export const AVAILABILITY = ['New', 'In the showroom', 'Made to order', 'Last piece']
 
-export default defineType({
+/* the shades the "Colour" filter on the collection pages offers */
+const FILTER_COLOURS = ['Clear', 'White', 'Black', 'Gold', 'Silver', 'Brown', 'Natural', 'Amber', 'Smoke', 'Red', 'Green', 'Blue', 'Yellow']
+
+const photo = (name: string, title: string, description?: string) =>
+  defineField({
+    name,
+    title,
+    description,
+    type: 'image',
+    options: {hotspot: true},
+    fields: [defineField({name: 'alt', title: 'Describe the photo', type: 'string'})],
+  })
+
+export const product = defineType({
   name: 'product',
   title: 'Product',
   type: 'document',
+  groups: [
+    {name: 'main', title: 'Main', default: true},
+    {name: 'photos', title: 'Photos'},
+    {name: 'options', title: 'Sizes, colours, materials'},
+    {name: 'details', title: 'Details'},
+  ],
   fields: [
-    defineField({name: 'name', title: 'Name', type: 'string', validation: (r) => r.required()}),
+    /* ---------- main ---------- */
+    defineField({name: 'name', title: 'Name', type: 'string', group: 'main', validation: (r) => r.required()}),
     defineField({
       name: 'slug',
       title: 'Web address',
-      description: 'Click Generate. This becomes the product page link.',
       type: 'slug',
-      options: {source: 'name', maxLength: 60},
+      group: 'main',
+      options: {source: 'name', maxLength: 80},
       validation: (r) => r.required(),
     }),
     defineField({
@@ -21,6 +47,7 @@ export default defineType({
       title: 'Category',
       description: 'Pick one. Add new ones under Categories.',
       type: 'reference',
+      group: 'main',
       to: [{type: 'category'}],
       options: {disableNew: true},
       validation: (r) => r.required(),
@@ -30,6 +57,7 @@ export default defineType({
       title: 'Subcategory',
       description: 'Optional. Only the subcategories of the chosen category are listed.',
       type: 'reference',
+      group: 'main',
       to: [{type: 'subcategory'}],
       hidden: ({document}) => !(document?.category as {_ref?: string} | undefined)?._ref,
       options: {
@@ -50,79 +78,147 @@ export default defineType({
     }),
     defineField({
       name: 'availability',
-      title: 'Availability label',
+      title: 'Availability',
       type: 'string',
+      group: 'main',
+      description: 'Shows as a label on the card, drives the filters and the homepage rows.',
       options: {list: AVAILABILITY, layout: 'radio'},
-      validation: (r) => r.required(),
     }),
-    defineField({name: 'material', title: 'Material', description: 'e.g. Crystal, chrome', type: 'string'}),
+    defineField({name: 'statement', title: 'Statement piece', type: 'boolean', group: 'main', initialValue: false}),
     defineField({
       name: 'price',
       title: 'Price (EGP)',
-      description: 'Numbers only, e.g. 96000. Leave empty to show "On request".',
       type: 'number',
+      group: 'main',
+      description: 'Numbers only, for example 85000. Leave empty to show "Upon request".',
       validation: (r) => r.min(0),
     }),
-    defineField({name: 'image', title: 'Main image', type: 'image', options: {hotspot: true}, validation: (r) => r.required()}),
+    defineField({name: 'collection', title: 'Brand or collection', type: 'string', group: 'main', description: 'For example Baccarat.'}),
+    defineField({name: 'supplier', title: 'Supplier', type: 'string', group: 'main'}),
     defineField({
-      name: 'gallery',
-      title: 'Gallery images',
-      description: 'Extra photos for the product page. The first one is shown as the cut-out.',
-      type: 'array',
-      of: [defineArrayMember({type: 'image', options: {hotspot: true}})],
+      name: 'materialLine',
+      title: 'Short material line',
+      type: 'string',
+      group: 'main',
+      description: 'Under the name on cards, for example "Glass, Metal".',
     }),
-    defineField({name: 'reference', title: 'Reference number', description: 'e.g. 021 (shown as No. 021)', type: 'string'}),
-    defineField({name: 'description', title: 'Description', type: 'text', rows: 4}),
+    defineField({
+      name: 'filterColours',
+      title: 'Colour filter',
+      type: 'array',
+      group: 'main',
+      description: 'Which "Colour" filters on the collection pages find this piece.',
+      of: [defineArrayMember({type: 'string'})],
+      options: {list: FILTER_COLOURS, layout: 'grid'},
+    }),
+    defineField({
+      name: 'materialDetail',
+      title: 'Materials in full',
+      type: 'string',
+      group: 'main',
+      description: 'Shown in the Materials section of the product page, for example "Clear crystal, stainless steel, brass".',
+    }),
+    defineField({name: 'hidden', title: 'Hide from the site', type: 'boolean', group: 'main', initialValue: false}),
+    defineField({name: 'order', title: 'Display order', type: 'number', group: 'main', description: 'Lower numbers show first.'}),
+
+    /* ---------- photos ---------- */
+    defineField({
+      name: 'photos',
+      title: 'Photos',
+      type: 'array',
+      group: 'photos',
+      description: 'Drag to reorder. The first is the main photo, the second shows when someone hovers a card.',
+      of: [defineArrayMember({type: 'image', options: {hotspot: true}, fields: [defineField({name: 'alt', title: 'Describe the photo', type: 'string'})]})],
+      validation: (r) => r.required().min(1),
+    }),
+    photo('unlit', 'Photo with the light off', 'Optional. Used by the light switch. Same angle as the lit photo.'),
+    photo('lit', 'Photo with the light on', 'Optional. Same angle as the unlit photo.'),
+
+    /* ---------- sizes, colours, materials ---------- */
     defineField({
       name: 'sizes',
       title: 'Sizes',
-      description: 'Leave empty if the piece comes in one size.',
       type: 'array',
+      group: 'options',
+      description: 'One size shows as a dimension. Two or more show as a size picker.',
       of: [
         defineArrayMember({
           type: 'object',
           name: 'size',
           fields: [
-            defineField({name: 'label', title: 'Size', description: 'e.g. 80 cm', type: 'string', validation: (r) => r.required()}),
-            defineField({name: 'details', title: 'Details', description: 'e.g. 80 × 120 cm high · 12 lights', type: 'string'}),
-            defineField({name: 'price', title: 'Price (EGP)', description: 'Empty = "Price on request"', type: 'number', validation: (r) => r.min(0)}),
+            defineField({name: 'label', title: 'Size name', type: 'string', description: 'For example "Small" or "D60".', validation: (r) => r.required()}),
+            defineField({name: 'dimensions', title: 'Dimensions', type: 'string', description: 'For example "D600 × H450 mm".'}),
+            defineField({name: 'price', title: 'Price for this size (EGP)', type: 'number', description: 'Optional, numbers only. Replaces the main price when chosen.', validation: (r) => r.min(0)}),
           ],
-          preview: {select: {title: 'label', subtitle: 'details'}},
+          preview: {select: {title: 'label', subtitle: 'dimensions'}},
         }),
       ],
     }),
     defineField({
-      name: 'specs',
-      title: 'Details accordion',
-      description: 'e.g. Materials & finish, Light, Lead time, Care.',
+      name: 'colours',
+      title: 'Colours',
       type: 'array',
+      group: 'options',
+      description: 'Each colour can have its own photo. Choosing the colour on the site shows that photo.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'colour',
+          fields: [
+            defineField({name: 'name', title: 'Colour name', type: 'string', validation: (r) => r.required()}),
+            defineField({name: 'swatch', title: 'Swatch colour', type: 'string', description: 'Optional hex, for example #B9975B. If empty, the site picks a shade from the name.', validation: (r) => r.regex(/^#([0-9a-fA-F]{6})$/, {name: 'hex'}).warning()}),
+            photo('image', 'Photo in this colour', 'The product photographed in this colour.'),
+            defineField({name: 'filter', title: 'Filter shade', type: 'string', description: 'Optional. Adds this shade to the Colour filter for the piece.', options: {list: FILTER_COLOURS}}),
+          ],
+          preview: {select: {title: 'name', media: 'image'}},
+        }),
+      ],
+    }),
+    defineField({
+      name: 'materials',
+      title: 'Material options',
+      type: 'array',
+      group: 'options',
+      description: 'Only when the piece comes in more than one material. Each can have a photo; choosing it on the site shows that photo.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'material',
+          fields: [
+            defineField({name: 'name', title: 'Material', type: 'string', description: 'For example "Alabaster" or "Brushed brass".', validation: (r) => r.required()}),
+            photo('image', 'Photo of this material', 'A close-up of the material, or the product made in it.'),
+            defineField({name: 'note', title: 'Short note', type: 'string', description: 'Optional, for example "Each slab is cut by hand".'}),
+          ],
+          preview: {select: {title: 'name', media: 'image'}},
+        }),
+      ],
+    }),
+
+    /* ---------- details ---------- */
+    defineField({
+      name: 'specs',
+      title: 'Light and technical details',
+      type: 'array',
+      group: 'details',
+      description: 'For example Bulb: E14, 6 × 40 W. Cable: adjustable to 200 cm.',
       of: [
         defineArrayMember({
           type: 'object',
           name: 'spec',
           fields: [
-            defineField({name: 'title', type: 'string', validation: (r) => r.required()}),
-            defineField({name: 'text', type: 'text', rows: 2}),
+            defineField({name: 'label', title: 'Label', type: 'string'}),
+            defineField({name: 'value', title: 'Value', type: 'string'}),
           ],
-          preview: {select: {title: 'title', subtitle: 'text'}},
+          preview: {select: {title: 'label', subtitle: 'value'}},
         }),
       ],
-    }),
-    defineField({
-      name: 'featured',
-      title: 'Show on the home page',
-      type: 'boolean',
-      initialValue: false,
-    }),
-    defineField({
-      name: 'order',
-      title: 'Display order',
-      description: 'Lower numbers appear first.',
-      type: 'number',
     }),
   ],
   orderings: [{title: 'Display order', name: 'order', by: [{field: 'order', direction: 'asc'}]}],
   preview: {
-    select: {title: 'name', subtitle: 'category.singular', media: 'image'},
+    select: {title: 'name', subtitle: 'category.singular', media: 'photos.0', hidden: 'hidden'},
+    prepare: ({title, subtitle, media, hidden}) => ({title: hidden ? `${title} (hidden)` : title, subtitle, media}),
   },
 })
+
+export default product
