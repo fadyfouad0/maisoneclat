@@ -212,3 +212,26 @@ html.spp-on .d3,html.spp-on body{background:#F4EFE7}
   .spp-mb a:active{opacity:.85}
 }
 @media (prefers-reduced-motion:reduce){.spp *{transition:none!important}}
+
+/* selected states follow the main button: Bordeaux, so the size switch, the colour ring and the save button
+   read as one family with "Ask about it on WhatsApp" */
+.spp .spp-sz .spp-tk{background:#51302C}
+.spp .spp-sw button[aria-pressed=true]{border-color:#51302C}
+.spp .spp-sw button.txt[aria-pressed=true]{border-color:#51302C;color:#51302C}
+html body .spp .spp-sv{border:1px solid rgba(81,48,44,.35)!important;color:#51302C}
+html body .spp .spp-sv:hover{border-color:#51302C!important;background:rgba(81,48,44,.08)}
+
+/* light switch (only on pieces with a light-off and a light-on photo): the lit photo fades in over the first one */
+.spp-lw{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .9s cubic-bezier(.16,1,.3,1)}
+.spp-lw img{width:100%;height:100%;object-fit:contain}
+.spp-fr.ls-here.lit .spp-lw{opacity:1}
+.spp .spp-lsw{position:absolute;top:16px;right:16px;z-index:3;display:none;align-items:center;gap:10px;height:42px;padding:0 8px 0 14px;border-radius:999px;background:rgba(244,239,231,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 3px rgba(13,9,7,.14);font-size:14px;font-weight:500;color:#33251A}
+.spp-fr.ls-here .spp-lsw{display:flex}
+.spp-lsw svg{width:16px;height:16px;flex:none;transition:color .4s}
+.spp-lsw .tk{position:relative;width:40px;height:24px;border-radius:999px;background:rgba(51,37,26,.22);transition:background .4s}
+.spp-lsw .tk i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#F4EFE7;box-shadow:0 1px 2px rgba(13,9,7,.25);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.spp-fr.lit .spp-lsw .tk{background:#51302C}
+.spp-fr.lit .spp-lsw .tk i{transform:translateX(16px)}
+.spp-fr.lit .spp-lsw svg{color:#51302C}
+.spp .spp-lsw:focus-visible{outline:2px solid #51302C;outline-offset:3px}
+@media (max-width:900px){.spp .spp-lsw{top:auto;bottom:14px;right:14px}}

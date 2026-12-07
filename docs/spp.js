@@ -27,6 +27,10 @@
 
   function build(p, all, wa) {
     var photos = (p.photos && p.photos.length ? p.photos.map(function (o) { return o.u; }) : (p.imgs && p.imgs.length ? p.imgs : [p.img])).filter(Boolean);
+    /* light switch: with both a light-off and a light-on photo in Sanity, the light-off one leads the gallery
+       and a switch on it turns the light on; pieces without the pair are left exactly as they are */
+    var pair = p.on && p.off ? { on: p.on, off: p.off } : null;
+    if (pair) photos = [pair.off].concat(photos.filter(function (u) { return u !== pair.off && u !== pair.on; }));
     var sizes = (p.sizes || []).filter(function (s) { return s && s.label; }).map(function (s) { return { label: dd(s.label), detail: dd(s.detail), price: s.price }; });
     /* colours: each can carry its own photo (from Sanity); older pieces list finishes without one */
     var fins = (p.colours && p.colours.length ? p.colours : (p.finishes || [])).filter(function (f) { return f && f.name; })
@@ -150,7 +154,7 @@
     var fr = root.querySelector('.spp-fr'), ims = fr.querySelectorAll(':scope>img');
     [].forEach.call(root.querySelectorAll('.spp-fr>img, .spp-th img'), fit);
     var th = root.querySelectorAll('.spp-th button'), ct = root.querySelector('.spp-ct'), i = 0;
-    function go(k) { i = (k + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); if (j === i && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); if (ct) ct.textContent = (i + 1) + ' / ' + n; }
+    function go(k) { i = (k + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); if (pair) fr.classList.toggle('ls-here', i === 0); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); if (j === i && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); if (ct) ct.textContent = (i + 1) + ' / ' + n; }
     fr.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { go(i + +b.dataset.s); }; });
     th.forEach(function (b) { b.onclick = function () { go(+b.dataset.k); }; });
     /* the column of thumbnails scrolls with a chevron under it when there are more than fit */
@@ -162,6 +166,19 @@
     fr.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     fr.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (n > 1 && Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); });
     go(0);
+    if (pair) {
+      var lw = document.createElement('span'); lw.className = 'spp-lw'; lw.setAttribute('aria-hidden', 'true');
+      lw.innerHTML = '<img crossorigin="anonymous" alt="" src="' + BASE + esc(pair.on) + '">';
+      fr.appendChild(lw); fit(lw.querySelector('img'));
+      var ls = document.createElement('button'); ls.type = 'button'; ls.className = 'spp-lsw'; ls.setAttribute('role', 'switch'); ls.setAttribute('aria-checked', 'false');
+      ls.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.6 11.2h4.8M6.2 13.4h3.6M8 1.8a4.3 4.3 0 0 0-2.6 7.7c.5.4.8 1 .8 1.7h3.6c0-.7.3-1.3.8-1.7A4.3 4.3 0 0 0 8 1.8z"/></svg><span class="lb">Light off</span><span class="tk"><i></i></span>';
+      fr.appendChild(ls);
+      var light = function (on) { fr.classList.toggle('lit', on); ls.setAttribute('aria-checked', on); ls.querySelector('.lb').textContent = on ? 'Light on' : 'Light off'; ims[0].alt = p.name + (on ? ', light on' : ', light off'); };
+      ls.addEventListener('click', function (e) { e.stopPropagation(); light(!fr.classList.contains('lit')); });
+      /* it opens with the light off, then switches on, as in the showroom */
+      var quiet = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      light(false); setTimeout(function () { if (ls.getAttribute('aria-checked') === 'false') light(true); }, quiet ? 0 : 1100);
+    }
 
     /* size and colour, carried into the price and the WhatsApp message */
     var si = 0, ci = 0, mi = 0, szb = root.querySelectorAll('.spp-sz button'), tk = root.querySelector('.spp-tk'), swb = root.querySelectorAll('.spp-sw:not(.spp-mt) button'), mtb = root.querySelectorAll('.spp-mt button');
