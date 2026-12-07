@@ -1,329 +1,114 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+
+<html class="cards" lang="en">
 <head>
-<meta charset="utf-8">
-<title>Maison Éclat | Collection</title>
-<script src="./support.js"></script>
-<script src="./sanity.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>All pieces | Maison Éclat</title>
+<meta content="Every piece we have photographed, lit on our floor in Cairo." name="description"/><meta content="website" property="og:type"/><meta content="Maison Éclat" property="og:site_name"/><meta content="All pieces | Maison Éclat" property="og:title"/><meta content="Every piece we have photographed, lit on our floor in Cairo." property="og:description"/><meta content="https://fadyfouad0.github.io/maisoneclatwebsite/assets/ba7bd4a4912631602a867c2ac174a03a.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/>
+<link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon-512.png" rel="icon" sizes="512x512" type="image/png"/>
+<link href="favicon-180.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="#E5D9C8" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="site.css" rel="stylesheet"/>
+<link href="cards.css" rel="stylesheet"/>
+<link href="drawer.css" rel="stylesheet"/>
+<link href="search.css" rel="stylesheet"/>
+<link href="phmenu.css" rel="stylesheet"/><link href="photos.css" rel="stylesheet"/>
+<link href="lights.css" rel="stylesheet"/>
+<script>window.BASE="";</script>
 </head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-.wm{display:block;aspect-ratio:1600/228;background:currentColor;-webkit-mask:url(assets/f6eef3b9aefa4bd32516d01c12bb87ef.png) center/contain no-repeat;mask:url(assets/f6eef3b9aefa4bd32516d01c12bb87ef.png) center/contain no-repeat}
-body{margin:0}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-img{display:block}
-
-.d3{--pa:#F4EFE7;--ln:rgba(0,0,0,.14);--bo:#51302C;--es:#33251A;--ec:#E5D9C8;--mu:rgba(0,0,0,.55);--ez:cubic-bezier(.16,.84,.24,1);width:100%;min-width:900px;background:var(--pa);color:#000;font-family:'Inter Tight',sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.px{padding-left:2.8vw;padding-right:2.8vw}
-/* nav (inside the hero) + compact bar after it */
-.d3-nav{position:absolute;left:0;right:0;top:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:28px;padding-bottom:28px;transition:color .5s ease}
-.d3-nav nav{display:flex;gap:2.6vw;justify-content:flex-end;font-size:15px}
-.d3-nav nav a,.d3-bar nav a{position:relative;padding:4px 0}
-.d3-nav nav a::after,.d3-bar nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ez)}
-.d3-nav nav a:hover::after,.d3-bar nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.d3-bar{position:fixed;left:0;right:0;top:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;background:rgba(244,239,231,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);transition:transform .7s var(--ez),opacity .5s ease}
-.d3-bar nav{display:flex;gap:2.2vw;justify-content:flex-end;font-size:14px}
-/* hero */
-.d3-hero{position:relative;background:var(--pa)}
-/* hero: the film beside the piece that is new on the floor */
-.hero3{position:relative;background:var(--pa);padding-bottom:2vw}
-.h3-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;border-bottom:1px solid var(--ln)}
-.h3-bar nav{display:flex;gap:2.2vw;justify-content:flex-end;font-size:14px}
-.h3-bar nav a{position:relative;padding:4px 0}
-.h3-bar nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ez)}
-.h3-bar nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.h3-g{display:grid;grid-template-columns:66fr 34fr;gap:16px;margin-top:2.2vw;height:min(74vh,700px);min-height:520px}
-.h3-film{position:relative;overflow:hidden;background:#0b0806;clip-path:inset(46% 0 46% 0);animation:h3open 1.5s var(--ez) .25s forwards}
-@keyframes h3open{to{clip-path:inset(0 0 0 0)}}
-.h3-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.12);animation:h3push 16s ease-out .25s forwards}
-@keyframes h3push{to{transform:scale(1)}}
-.h3-film::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,.5) 0%,rgba(10,7,5,0) 26%,rgba(10,7,5,0) 42%,rgba(10,7,5,.78) 100%)}
-.h3-top{position:absolute;left:24px;right:24px;top:20px;z-index:2;display:flex;justify-content:space-between;font-size:13px;color:rgba(244,239,231,.68)}
-.h3-in{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:3vw}
-.h3-in h1{margin:0;font-weight:500;font-size:3.9vw;line-height:1;letter-spacing:-.05em;color:#F4EFE7}
-.h3-in h1 span{display:block;overflow:hidden}
-.h3-in h1 b{display:block;font-weight:500;transform:translateY(105%);animation:h3up 1.1s var(--ez) 1.15s forwards}
-@keyframes h3up{to{transform:none}}
-.d3-btn.lt{flex:none;background:var(--pa);color:#000}
-.d3-btn.lt:hover{background:#000;color:var(--pa)}
-.h3-feat{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:#51302C;color:#F4EFE7;overflow:hidden;opacity:0;transform:translateY(20px);animation:h3feat 1s var(--ez) .9s forwards}
-@keyframes h3feat{to{opacity:1;transform:none}}
-.h3-feat h3{margin:16px 0 0;font-weight:500;font-size:1.8vw;line-height:1.15;letter-spacing:-.035em}
-.h3-im{position:relative;flex:1;display:flex;align-items:center;justify-content:center;margin:12px -8px}
-.h3-im::before{content:'';position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,160,.34),rgba(255,214,160,0))}
-.h3-im img{position:relative;width:100%;max-height:100%;object-fit:contain;animation:h3sway 7s ease-in-out infinite;transform-origin:50% 0}
-@keyframes h3sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
-.h3-bt{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
-.h3-pill{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;box-shadow:inset 0 0 0 1px rgba(244,239,231,.6);font-size:13px;transition:background .3s ease,color .3s ease,box-shadow .3s ease}
-.h3-feat:hover .h3-pill{background:var(--ec);color:#000;box-shadow:inset 0 0 0 1px var(--ec)}
-.d3-stage{position:sticky;top:0;overflow:hidden}
-.d3-win{position:absolute;inset:0;z-index:2;overflow:hidden;background:#1a130d}
-
-.me-lit{position:absolute;inset:0;width:100%;height:100%;filter:sepia(.12) saturate(1.04);pointer-events:none}
-.me-glow{position:absolute;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;pointer-events:none}
-.d3-win::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,9,.45) 0%,rgba(20,14,9,0) 18%,rgba(20,14,9,0) 70%,rgba(20,14,9,.55) 100%);pointer-events:none}
-.d3-wl{position:absolute;left:2.8vw;right:2.8vw;z-index:1;margin:0;font-weight:500;font-size:13.2vw;line-height:.8;letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
-.d3-wl span{display:block}
-.d3-wl:has(.lgw){line-height:0;overflow:hidden;padding:0}
-.lgw{display:block!important;height:min(13.4vw,20vh);background:currentColor;-webkit-mask-image:url(assets/f6eef3b9aefa4bd32516d01c12bb87ef.png);mask-image:url(assets/f6eef3b9aefa4bd32516d01c12bb87ef.png);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.lg-m{aspect-ratio:869/228;-webkit-mask-size:184.1% 100%;mask-size:184.1% 100%;-webkit-mask-position:0 0;mask-position:0 0}
-.lg-e{aspect-ratio:670/228;margin-left:auto;-webkit-mask-size:238.8% 100%;mask-size:238.8% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
-.d3-wl i{display:inline-block;width:.1em;height:.1em;margin-left:.03em;border-radius:50%;background:var(--bo);vertical-align:.04em}
-.d3-cap{position:absolute;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.d3-cap i{display:block;width:1px;height:28px;background:#000;transform-origin:top;animation:d3cue 2.2s var(--ez) infinite}
-@keyframes d3cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.d3-one{position:absolute;left:0;right:0;bottom:6vh;z-index:4;display:flex;justify-content:center;pointer-events:none}
-.d3-art{margin:0;font-weight:500;font-size:7.4vw;line-height:.9;letter-spacing:-.055em;color:#F4EFE7;text-align:center;text-shadow:0 2px 40px rgba(20,14,9,.7)}
-.d3-art i{display:inline-block;width:.1em;height:.1em;margin-left:.04em;border-radius:50%;background:#E5D9C8;vertical-align:.04em;box-shadow:0 0 18px 4px rgba(233,194,122,.55)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
-.d3-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;height:54px;padding:0 24px;background:#000;color:var(--pa);font-size:15px;transition:background .4s ease,color .4s ease}
-.d3-btn:hover{background:var(--bo)}
-.d3-btn.out{background:transparent;color:#000;border:1px solid #000}.d3-btn.out:hover{background:#000;color:var(--pa)}
-.d3-btn.lt{background:var(--ec);color:#000}.d3-btn.lt:hover{background:#fff}
-.d3-btn.ghost{background:transparent;color:var(--ec);border:1px solid rgba(229,217,200,.6)}.d3-btn.ghost:hover{background:var(--ec);color:#000}
-.d3-btn svg{transition:transform .4s var(--ez)}.d3-btn:hover svg{transform:translateX(4px)}
-/* reveal-once */
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease,transform 1.3s var(--ez)}
-.seen .rv,.rv.seen{opacity:1;transform:none}
-.ln{display:block;overflow:hidden;padding-bottom:.06em}
-.ln>span{display:block;transform:translateY(105%);transition:transform 1.3s var(--ez)}
-.seen .ln>span{transform:none}
-/* index */
-.d3-sec{padding-top:9vw}
-.d3-ih{display:flex;justify-content:space-between;align-items:flex-end;gap:3vw;padding-bottom:20px}
-.d3-ih h2{margin:0;font-weight:500;font-size:8.4vw;line-height:.82;letter-spacing:-.05em}
-.d3-ih h2 sup{font-size:.22em;letter-spacing:0;vertical-align:top;margin-left:8px;font-weight:400}
-.d3-rule{height:1px;background:#000;transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ez)}
-.seen .d3-rule{transform:none}
-.d3-f{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:44vw}
-.d3-f a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--ln);border-radius:100px;font-size:13px;transition:background .3s ease,color .3s ease,border-color .3s ease}
-.d3-f a:hover,.d3-f a.on{background:#000;color:var(--pa);border-color:#000}
-.d3-f a sup{font-size:9px;margin-left:3px}
-.d3-grid{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--ln)}
-.d3-cell{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:max(380px,30vw);padding:18px 20px 20px;box-sizing:border-box;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);transition:background .5s ease,opacity 1s ease,transform 1.2s var(--ez)}
-.d3-cell:hover{background:#EDE6DB}
-.d3-cell .t{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu)}
-.lb{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:100px;font-size:11.5px;letter-spacing:.01em;white-space:nowrap}
-.lb i{display:block;width:6px;height:6px;border-radius:50%;background:currentColor}
-.lb-new{background:#51302C;color:#F4EFE7}
-.lb-show{background:#000;color:#F4EFE7}.lb-show i{background:#E5D9C8;box-shadow:0 0 6px 1px rgba(229,217,200,.8)}
-.lb-order{border:1px solid rgba(0,0,0,.3);color:#000}.lb-order i{background:transparent;border:1px solid #000;width:5px;height:5px}
-.lb-last{background:#E5D9C8;color:#33251A}
-.d3-cell img{position:absolute;left:14%;top:13%;width:72%;height:56%;object-fit:contain;transition:transform 1.4s var(--ez),opacity 1.2s ease}
-.d3-grid:not(.seen) .d3-cell img{transform:translateY(50px) scale(.94);opacity:0}
-.d3-cell:hover img{transform:translateY(-8px) scale(1.04)}
-.d3-cell .b{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.d3-cell .b b{display:block;font-weight:500;font-size:clamp(18px,1.55vw,26px);letter-spacing:-.02em;line-height:1.1}
-.d3-cell .b small{font-size:13px;color:var(--mu)}
-.d3-cell .b em{font-style:normal;font-size:13px;white-space:nowrap}
-.d3-cell .go{position:absolute;right:18px;top:44px;opacity:0;transform:translate(-6px,6px);transition:opacity .4s ease,transform .5s var(--ez)}
-.d3-cell:hover .go{opacity:1;transform:none}
-/* product rows (home) */
-.pr-h{display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px 3vw;padding-bottom:26px;border-bottom:1px solid #000;margin-bottom:16px}
-.pr-k{grid-column:1 / -1;display:flex;gap:18px;font-size:13px;color:var(--mu)}
-.pr-k span:first-child{color:#000}
-.pr-h h2{margin:0;font-weight:500;font-size:4.2vw;line-height:.9;letter-spacing:-.045em}
-.d3 .ba h2{font-size:4.2vw;line-height:.92;letter-spacing:-.045em;margin:18px 0 20px}
-.pr-all{display:inline-flex;align-items:center;gap:12px;padding:6px 0;font-size:15px;border-bottom:1px solid #000}
-.pr-all svg{transition:transform .4s var(--ez)}.pr-all:hover svg{transform:translateX(4px)}
-.pr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.pc{display:flex;flex-direction:column;gap:14px;transition:opacity 1s ease,transform 1.2s var(--ez)}
-.pr-g:not(.seen) .pc{opacity:0;transform:translateY(40px)}
-.pc-m{position:relative;display:block;aspect-ratio:4 / 5;background:#EDE6DB;overflow:hidden;transition:background .5s ease}
-.pc:hover .pc-m{background:#E5D9C8}
-.pc-t{position:absolute;left:16px;right:16px;top:16px;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu)}
-.pc-m img{position:absolute;left:15%;top:16%;width:70%;height:68%;object-fit:contain;transition:transform 1.2s var(--ez)}
-.pc:hover .pc-m img{transform:translateY(-8px) scale(1.05)}
-.pc-go{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#000;color:var(--pa);opacity:0;transform:scale(.7);transition:opacity .4s ease,transform .5s var(--ez)}
-.pc:hover .pc-go{opacity:1;transform:none}
-.pc-b{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.pc-b b{font-weight:500;font-size:clamp(18px,1.5vw,24px);letter-spacing:-.02em;line-height:1.1}
-.pc-b em{font-style:normal;font-size:14px;color:var(--mu);white-space:nowrap}
-/* statement — pinned while it writes itself */
-.d3-stp{padding-top:10vw;padding-bottom:3vw}
-.d3-st .ch{opacity:0;animation:d3type 11s linear infinite both}
-.d3-st i{opacity:0;transform:scale(0);animation:d3dot 11s cubic-bezier(.16,.84,.24,1) infinite both}
-@keyframes d3type{0%{opacity:0}1.2%{opacity:1}76%{opacity:1}78%{opacity:0}100%{opacity:0}}
-@keyframes d3dot{0%{opacity:0;transform:scale(0)}4%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(1)}75%{opacity:0;transform:scale(0)}100%{opacity:0;transform:scale(0)}}
-/* visit */
-.vs-top{display:grid;grid-template-columns:5fr 7fr;gap:2.8vw;padding-top:28px}
-.vs-info{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.vs-k{display:flex;gap:18px;font-size:13px;color:var(--mu);margin-bottom:22px}.vs-k span:first-child{color:#000}
-.vs-h{margin:0 0 28px;font-weight:500;font-size:5.2vw;line-height:.88;letter-spacing:-.05em}
-.vs-now{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.vs-open{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 16px;border-radius:100px;background:#000;color:var(--pa);font-size:14px}
-.vs-open i{display:block;width:7px;height:7px;border-radius:50%;background:#9be29b;box-shadow:0 0 0 4px rgba(155,226,155,.18)}
-.vs-open.closed{background:transparent;color:#000;border:1px solid rgba(0,0,0,.3)}.vs-open.closed i{background:var(--bo);box-shadow:none}
-.vs-clock{font-size:14px;color:var(--mu)}
-.vs-addr{display:flex;flex-direction:column;gap:4px;padding:18px 0;border-top:1px solid var(--ln);font-size:17px}
-.vs-addr .mu{font-size:14px;color:var(--mu)}
-.vs-acts{display:flex;gap:8px;margin-top:10px}
-.vs-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:16px;border-top:1px solid #000;border-left:1px solid var(--ln)}
-.vs-d{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:18px 18px 16px;box-sizing:border-box;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);transition:background .4s ease}
-.vs-dn{font-weight:500;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.02em}
-.vs-dh{font-size:14px}
-.vs-dt{margin-top:auto;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
-.vs-d.today{background:#000;color:var(--pa)}.vs-d.today .vs-dt{color:#E5D9C8}
-.vs-d.off .vs-dn,.vs-d.off .vs-dh{color:rgba(0,0,0,.38)}
-.vs-d.today.off{background:var(--bo)}.vs-d.today.off .vs-dn,.vs-d.today.off .vs-dh{color:var(--pa)}
-/* visit — lounge photo behind the booking card */
-#d3-show.dk.ph.lo::before{background-position:center 38%;filter:brightness(.62) saturate(1.05)}
-/* statement — the lamp switches on (option B) */
-@property --lit{syntax:"<number>";inherits:true;initial-value:0}
-.st-b{position:relative;margin-top:8vw;padding:0 2.8vw 2vw;text-align:center;--lit:0;animation:stlit 4s ease-in-out infinite}
-.st-cord{display:block;width:1px;height:6vw;margin:0 auto;background:#000}
-.st-lamp{position:relative;width:120px;height:72px;margin:0 auto}
-.st-shade{position:absolute;left:0;top:0;z-index:1;display:block;width:120px;height:56px;border-radius:60px 60px 6px 6px;background:#33251A}
-.st-bulb{position:absolute;z-index:0;left:50%;top:40px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:color-mix(in srgb,#fff4dc calc(var(--lit) * 100%),#9d927f);box-shadow:0 0 calc(var(--lit) * 30px) calc(var(--lit) * 10px) rgba(255,214,150,.8)}
-.st-glow{position:absolute;left:50%;top:10px;z-index:0;width:70vw;height:40vw;margin-left:-35vw;background:radial-gradient(closest-side,rgba(255,206,140,.5),rgba(255,206,140,.12) 55%,rgba(255,206,140,0) 100%);pointer-events:none;opacity:var(--lit)}
-.st-big{position:relative;margin:3vw 0 0;font-weight:500;font-size:6vw;line-height:.95;letter-spacing:-.05em;color:color-mix(in srgb,#000 calc(var(--lit) * 100%),#cfc5b8)}
-.st-big .mu{opacity:.45}
-@keyframes stlit{0%,12%{--lit:0}22%,82%{--lit:1}92%,100%{--lit:0}}
-/* statement */
-.d3-st{margin:0;font-weight:500;font-size:8vw;line-height:.95;letter-spacing:-.05em}
-.d3-st .mu{color:rgba(0,0,0,.26)}
-.d3-st i{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--bo);margin-left:.04em;transition:transform .7s var(--ez)}
-.d3-st .tl{position:relative;display:block}
-.d3-st .wd{display:inline-block;white-space:nowrap}
-.d3-st .caret{position:absolute;top:.13em;width:.06em;height:.74em;background:var(--bo)}
-.d3-st .caret.on{animation:d3blink 1s steps(1) 4 forwards}
-@keyframes d3blink{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
-/* rooms reel */
-.d3-reel{position:relative}
-.d3-reel-st{position:sticky;top:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:3vw;box-sizing:border-box}
-.d3-track{display:flex;gap:16px;padding:0 2.8vw;will-change:transform}
-.d3-fr{position:relative;flex:none;overflow:hidden;background:#1a130d}
-.d3-fr img{position:absolute;top:0;height:100%;width:118%;object-fit:cover;will-change:transform}
-.d3-fr figcaption{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--ec);font-size:13px}
-.d3-fr figcaption b{display:block;font-weight:500;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em;line-height:1}
-.d3-fr::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,9,.7),rgba(20,14,9,0) 45%);pointer-events:none}
-.d3-fr figcaption{z-index:1}
-.d3-prog{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:13px}
-.d3-prog i{position:relative;display:block;width:22vw;height:1px;background:var(--ln)}
-.d3-prog i b{position:absolute;left:0;top:0;height:1px;background:#000}
-/* showroom */
-.d3-show{display:grid;grid-template-columns:7fr 5fr;gap:2.8vw;padding-top:28px}
-.d3-ph{position:relative;overflow:hidden}
-.d3-ph img{position:absolute;left:0;width:100%;height:118%;object-fit:cover;will-change:transform}
-.d3-row{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--ln);font-size:16px}
-.d3-row span:first-child{font-size:12px;color:var(--mu);padding-top:3px}
-.d3-big{font-weight:500;font-size:10.4vw;line-height:.8;letter-spacing:-.06em}
-/* footer */
-.d3-foot{padding-top:9vw;padding-bottom:30px}
-.d3-foot-t{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:4vw;font-size:14px}
-.d3-foot-t h4{margin:0 0 10px;font-weight:400;font-size:12px;color:var(--mu)}
-.d3-foot-t p{margin:0}
-.d3-wmw{overflow:hidden}
-.d3-wmw .wm{transform:translateY(102%);transition:transform 1.8s var(--ez)}
-.seen .d3-wmw .wm{transform:none}
-.d3-base{display:flex;justify-content:space-between;padding-top:18px;font-size:12px;color:var(--mu)}
-
-.sh-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;border-bottom:1px solid var(--ln)}
-.sh-bar nav{display:flex;gap:2.2vw;justify-content:flex-end;font-size:14px}
-.sh-bar nav a.on{border-bottom:1px solid #000}
-.sh-crumb{display:flex;gap:10px;padding-top:28px;font-size:13px;color:var(--mu)}
-.sh-crumb b{font-weight:400;color:#000}
-.d3-f button{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--ln);border-radius:100px;font-size:13px;transition:background .3s ease,color .3s ease,border-color .3s ease}
-.d3-f button:hover,.d3-f button[aria-pressed="true"]{background:#000;color:var(--pa);border-color:#000}
-.d3-f button sup{font-size:9px;margin-left:3px}
-.sh-meta{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:13px;color:var(--mu)}
-.sh-t{display:inline-flex;align-items:baseline;gap:.2em;white-space:nowrap}
-.sh-sec .d3-f{max-width:none;flex-wrap:nowrap}
-.sh-sec .d3-ih h2{font-size:7vw}
-/* search + filters */
-.sh-tools{display:block;padding:14px 0;border-bottom:1px solid var(--ln);transition:border-color .3s ease}
-.sh-tools:focus-within{border-bottom-color:#000}
-.sh-find{display:flex;align-items:center;gap:14px;min-width:0}
-.sh-find svg{flex:none;color:rgba(0,0,0,.45)}
-.sh-find input{flex:1;min-width:0;height:38px;padding:0;border:0;background:none;font:inherit;font-size:17px;letter-spacing:-.025em;color:#000}
-.sh-find input:focus{outline:none}
-.sh-find input::placeholder{color:rgba(0,0,0,.4)}
-.sh-find input::-webkit-search-cancel-button,.sh-find input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-.sh-x{display:none;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--ln);border-radius:100px;background:none;font:inherit;font-size:15px;line-height:1;color:rgba(0,0,0,.6);cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
-.sh-x.on{display:inline-flex}
-.sh-x:hover{background:#000;color:var(--pa);border-color:#000}
-.sh-av{justify-content:flex-end;max-width:none;align-items:center;gap:6px}
-.sh-k{margin-right:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
-.sh-clear{display:none;align-items:center;gap:8px;padding:0 0 3px;border:0;border-bottom:1px solid currentColor;background:none;font:inherit;font-size:13px;color:var(--mu);cursor:pointer;transition:color .3s ease}
-.sh-clear.on{display:inline-flex}
-.sh-clear:hover{color:#000}
-.d3-grid.off{display:none}
-.sh-none{display:none;padding:6vw 2vw;text-align:center;border-bottom:1px solid var(--ln)}
-.sh-none.on{display:block}
-.sh-none b{display:block;font-weight:500;font-size:2.4vw;letter-spacing:-.04em;line-height:1.05}
-.sh-none p{margin:14px auto 0;max-width:34em;font-size:15px;color:var(--mu)}
-
-</style>
-</helmet>
-<div class="d3">
-  <header class="sh-bar px">
-    <span style="font-size: 13px; color: rgba(0,0,0,.55)">Curated lighting, Cairo</span>
-    <a href="index.html" aria-label="Maison Éclat, home" style="color: #000"><span class="wm" style="width: 160px"></span></a>
-    <nav aria-label="Main"><a class="on" href="#" aria-current="page">Collection</a><a href="index.html#d3-order">Ready to order</a><a href="index.html#d3-show">Showroom</a></nav>
-  </header>
-  <section class="px seen sh-sec" aria-labelledby="sh-h" style="padding-bottom: 6vw">
-    <div class="sh-crumb"><a href="index.html">Home</a><span>/</span><b>Collection</b></div>
-    <div class="d3-ih" style="padding-top: 5vw"><h2 id="sh-h"><span class="ln"><span class="sh-t">The collection<sup>({{total}})</sup></span></span></h2>
-      <div class="d3-f" role="group" aria-label="Filter by category"><sc-for list="{{chips}}" as="c" hint-placeholder-count="7"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><span>{{c.label}}</span><sup>{{c.n}}</sup></button></sc-for></div></div>
-    <div class="d3-rule"></div>
-    <div class="sh-tools">
-      <div class="sh-find"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="5.2"></circle><path d="M10.8 10.8 15 15"></path></svg><label for="sh-q" class="vh">Search the collection</label><input id="sh-q" type="search" value="{{q}}" placeholder="Search by name, type or material" autoComplete="off" onInput="{{setQ}}" onChange="{{setQ}}"><button type="button" class="sh-x {{qCls}}" aria-label="Clear the search" onClick="{{clearQ}}">&times;</button></div>
-    </div>
-    <div class="sh-meta"><span aria-live="polite">{{showing}}</span><button type="button" class="sh-clear {{clearCls}}" onClick="{{clearAll}}"><span>Clear</span>&times;</button></div>
-    <div class="d3-grid seen {{gridCls}}"><sc-for list="{{items}}" as="p" hint-placeholder-count="18"><a class="d3-cell" href="{{p.href}}"><span class="t"><span class="lb {{p.lc}}"><i aria-hidden="true"></i><span>{{p.lt}}</span></span><span>{{p.cat}}</span></span><img src="{{p.img}}" alt="{{p.name}}"><span class="go"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"></path></svg></span><span class="b"><span><b>{{p.name}}</b><small>{{p.mat}}</small></span><em>{{p.price}}</em></span></a></sc-for></div>
-    <div class="sh-none {{noneCls}}"><b>Nothing here matches that.</b><p>This page shows a small selection of the floor. Tell us the room, the size or the look you are after and we will send photos of what fits.</p>
-      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 26px"><button type="button" class="d3-btn" onClick="{{clearAll}}"><span>Clear</span></button><a class="d3-btn" href="https://wa.me/201111863064" style="background: #33251A"><span>Ask on WhatsApp</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a></div></div>
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 4vw"><span style="max-width: 30em; font-size: 15px">Not sure which size or finish? Every piece can be seen switched on at the showroom, or sent to you as photos on WhatsApp.</span><a class="d3-btn" href="https://wa.me/201111863064">Ask about a piece <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a></div>
-  </section>
-  <footer class="d3-foot px seen">
-    <div class="d3-foot-t rv"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Intentional spaces.</p></div><div><h4>Pages</h4><p>Collection<br>Ready to order<br>Showroom<br><a href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20please%20send%20me%20the%202026%20catalogue.">Request the catalogue</a></p></div><div><h4>Visit</h4><p>[Street address], Cairo<br>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p>+20 111 186 3064<br>Instagram</p></div></div>
-    <div class="d3-wmw"><span class="wm" style="width: 100%; color: #000"></span></div>
-    <div class="d3-base"><span>© 2026 Maison Éclat</span></div>
-  </footer>
+<body class="has-phone">
+<div class="d3" data-dc-tpl="13" data-page="collection">
+<header class="sh-bar px">
+<div class="nv nv-cold"><div class="nv-top px"><div class="nv-u nv-u1"><button aria-expanded="false" aria-label="Open the menu" class="nb-mb" type="button"><i aria-hidden="true"></i><i aria-hidden="true"></i></button><a class="nv-ul" href="showroom.html">Contact</a></div><a aria-label="Maison Éclat, home" class="nv-wm" href="index.html"><span class="wm" style="width: 160px;"></span></a><div class="nv-u nv-u2"><button aria-label="Search the collection" class="nb-i nv-si" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="1.4" viewbox="0 0 16 16" width="17"><circle cx="7" cy="7" r="5.2"></circle><path d="M10.8 10.8 15 15"></path></svg></button><button aria-expanded="false" aria-label="Show your saved pieces" class="nb-sv" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16" width="18"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"></path></svg><sup><span class="sc-interp">0</span></sup></button></div></div><div class="nv-row px"><nav aria-label="Collection" class="nv-ls"><a class="nv-b nv-b2 on" href="collection.html">All pieces</a><span class="nv-i"><a class="nv-b" href="chandeliers.html">Chandeliers</a><div class="nv-p"><div class="nv-pw px"><div class="nv-col"><span class="nv-k">Collections</span><a href="chandeliers.html#baccarat">Baccarat</a></div><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=solstice-chandelier">Pyramide</a><a class="nv-pl" href="piece.html?p=linear-gold-branch-chandelier-with-crystal-icicle-drops">Goutte d'Or II</a><a class="nv-pl" href="piece.html?p=nenufar-bonsai">The Cascading Lily</a><a class="nv-pl" href="piece.html?p=vargov-sculptural-ribbon-composition">Ripple</a><a class="nv-all" href="chandeliers.html"><span>All chandeliers</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=solstice-chandelier"><span class="nv-sm"><img alt="Pyramide" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/solstice-chandelier-1.webp"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Pyramide</b></span></a><a class="nv-c nvpv" href="piece.html?p=solstice-chandelier"><span class="nv-sm"><img alt="Pyramide" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/solstice-chandelier-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Pyramide</b></span></a><a class="nv-c nvpv" href="piece.html?p=linear-gold-branch-chandelier-with-crystal-icicle-drops"><span class="nv-sm"><img alt="Goutte d'Or II" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/linear-gold-branch-chandelier-with-crystal-icicle-drops-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Goutte d'Or II</b></span></a><a class="nv-c nvpv" href="piece.html?p=nenufar-bonsai"><span class="nv-sm"><img alt="The Cascading Lily" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/nenufar-bonsai-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Cascading Lily</b></span></a><a class="nv-c nvpv" href="piece.html?p=vargov-sculptural-ribbon-composition"><span class="nv-sm"><img alt="Ripple" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/vargov-sculptural-ribbon-composition-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Ripple</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="pendants.html">Pendants</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=karman-leda-3-light">The Bamboo Drop</a><a class="nv-pl" href="piece.html?p=luce-sferica">Perle</a><a class="nv-pl" href="piece.html?p=dali">The Floating Glass</a><a class="nv-pl" href="piece.html?p=noctambule-suspension-lamp-with-bowl">The Glass Dome I</a><a class="nv-all" href="pendants.html"><span>All pendants</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=crinkled-gold-foil-sculptural-cloud"><span class="nv-sm"><img alt="Pointe d’Or" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/crinkled-gold-foil-sculptural-cloud-1.webp"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Pointe d’Or</b></span></a><a class="nv-c nvpv" href="piece.html?p=karman-leda-3-light"><span class="nv-sm"><img alt="The Bamboo Drop" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/karman-leda-3-light-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Bamboo Drop</b></span></a><a class="nv-c nvpv" href="piece.html?p=luce-sferica"><span class="nv-sm"><img alt="Perle" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/luce-sferica-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Perle</b></span></a><a class="nv-c nvpv" href="piece.html?p=dali"><span class="nv-sm"><img alt="The Floating Glass" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/dali-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Floating Glass</b></span></a><a class="nv-c nvpv" href="piece.html?p=noctambule-suspension-lamp-with-bowl"><span class="nv-sm"><img alt="The Glass Dome I" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/noctambule-suspension-lamp-with-bowl-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Glass Dome I</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="appliques.html">Appliques</a><div class="nv-p"><div class="nv-pw px"><div class="nv-col"><span class="nv-k">Collections</span><a href="appliques.html#baccarat">Baccarat</a></div><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=baccarat-mille-nuits-applique-wall-light">Prisme</a><a class="nv-pl" href="piece.html?p=alabaster-tube">Alabaster Pillar</a><a class="nv-pl" href="piece.html?p=organic-water-ripple">Luminating</a><a class="nv-pl" href="piece.html?p=gold-branch-icicle-glass">Frostfall</a><a class="nv-all" href="appliques.html"><span>All appliques</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=apparatus-horsehair-2-sconce"><span class="nv-sm"><img alt="Cavalier Twin" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/apparatus-horsehair-2-sconce-1.webp"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Cavalier Twin</b></span></a><a class="nv-c nvpv" href="piece.html?p=baccarat-mille-nuits-applique-wall-light"><span class="nv-sm"><img alt="Prisme" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/baccarat-mille-nuits-applique-wall-light-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Prisme</b></span></a><a class="nv-c nvpv" href="piece.html?p=alabaster-tube"><span class="nv-sm"><img alt="Alabaster Pillar" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/alabaster-tube-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Alabaster Pillar</b></span></a><a class="nv-c nvpv" href="piece.html?p=organic-water-ripple"><span class="nv-sm"><img alt="Luminating" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/organic-water-ripple-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Luminating</b></span></a><a class="nv-c nvpv" href="piece.html?p=gold-branch-icicle-glass"><span class="nv-sm"><img alt="Frostfall" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/gold-branch-icicle-glass-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Frostfall</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="table-lamps.html">Table lamps</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=rapanui">Inner Glow</a><a class="nv-pl" href="piece.html?p=sculptural-three-globe">The Cluster</a><a class="nv-pl" href="piece.html?p=snoopy">Minuit</a><a class="nv-pl" href="piece.html?p=iris">Glacier</a><a class="nv-all" href="table-lamps.html"><span>All table lamps</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=obj"><span class="nv-sm"><img alt="Disque" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/obj-1.webp"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Disque</b></span></a><a class="nv-c nvpv" href="piece.html?p=rapanui"><span class="nv-sm"><img alt="Inner Glow" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/rapanui-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Inner Glow</b></span></a><a class="nv-c nvpv" href="piece.html?p=sculptural-three-globe"><span class="nv-sm"><img alt="The Cluster" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/sculptural-three-globe-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Cluster</b></span></a><a class="nv-c nvpv" href="piece.html?p=snoopy"><span class="nv-sm"><img alt="Minuit" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/snoopy-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Minuit</b></span></a><a class="nv-c nvpv" href="piece.html?p=iris"><span class="nv-sm"><img alt="Glacier" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/iris-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Glacier</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="floor-lamps.html">Floor lamps</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=big-shadow">Ombra</a><a class="nv-pl" href="piece.html?p=bomma-pebbles-large">Sassi</a><a class="nv-pl" href="piece.html?p=brokis-mona">The Pixar</a><a class="nv-pl" href="piece.html?p=noctambule">The Glass Dome III</a><a class="nv-all" href="floor-lamps.html"><span>All floor lamps</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=baccarat-zenith-12-light-candelabra"><span class="nv-sm"><img alt="The Noble" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/baccarat-zenith-12-light-candelabra-1.webp"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>The Noble</b></span></a><a class="nv-c nvpv" href="piece.html?p=big-shadow"><span class="nv-sm"><img alt="Ombra" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/big-shadow-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Ombra</b></span></a><a class="nv-c nvpv" href="piece.html?p=bomma-pebbles-large"><span class="nv-sm"><img alt="Sassi" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/bomma-pebbles-large-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Sassi</b></span></a><a class="nv-c nvpv" href="piece.html?p=brokis-mona"><span class="nv-sm"><img alt="The Pixar" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/brokis-mona-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Pixar</b></span></a><a class="nv-c nvpv" href="piece.html?p=noctambule"><span class="nv-sm"><img alt="The Glass Dome III" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/noctambule-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Glass Dome III</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="outdoor.html">Outdoor</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=led-teardrop-cone-floor-lamp">Teardrop</a><a class="nv-pl" href="piece.html?p=aura-column">Cone</a><a class="nv-pl" href="piece.html?p=nit-outdoor-illuminated-side-tables">Tavola</a><a class="nv-pl" href="piece.html?p=waterproof-simulated-stone">Rock</a><a class="nv-all" href="outdoor.html"><span>All outdoor</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=led-teardrop-cone-floor-lamp"><span class="nv-sm"><img alt="Teardrop" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/led-teardrop-cone-floor-lamp-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Teardrop</b></span></a><a class="nv-c nvpv" href="piece.html?p=led-teardrop-cone-floor-lamp"><span class="nv-sm"><img alt="Teardrop" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/led-teardrop-cone-floor-lamp-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Teardrop</b></span></a><a class="nv-c nvpv" href="piece.html?p=aura-column"><span class="nv-sm"><img alt="Cone" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/aura-column-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Cone</b></span></a><a class="nv-c nvpv" href="piece.html?p=nit-outdoor-illuminated-side-tables"><span class="nv-sm"><img alt="Tavola" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/nit-outdoor-illuminated-side-tables-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Tavola</b></span></a><a class="nv-c nvpv" href="piece.html?p=waterproof-simulated-stone"><span class="nv-sm"><img alt="Rock" class="rp" decoding="async" loading="lazy" data-src="assets/p/v/waterproof-simulated-stone-1.webp"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Rock</b></span></a></div></div></div></span></nav></div></div>
+</header>
+<section aria-labelledby="sh-h" class="seen ct ch">
+<div class="ch-ph"><img alt="The showroom floor, every piece switched on" src="assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg"/>
+<div class="ch-in px">
+<div class="ct-crumb ch-crumb"><a href="index.html">Home</a><span>/</span><span class="ct-mid"><a href="collection.html">All pieces</a><span>/</span></span><b><span class="sc-interp">All pieces</span></b></div>
+<div class="ch-t"><h1 id="sh-h"><span class="ln"><span><span class="sc-interp">All pieces</span></span></span></h1></div>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
-class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { q: '', cat: 'All', all: null, cats: [], failed: false }; }
+</div>
+<div class="px">
 
-  componentDidMount() {
-    window.Sanity.products().then((all) => this.setState({ all }), () => this.setState({ failed: true }));
-    window.Sanity.categories().then((cats) => this.setState({ cats }), () => {});
-  }
-
-  renderVals() {
-    const s = this.state;
-    return {
-      ...(() => {
-        const ALL = s.all || [];
-        const CATS = ['All'].concat(s.cats.map((x) => x.key)), PL = { 'All': 'All' };
-        s.cats.forEach((x) => { PL[x.key] = x.label; });
-        const q = (s.q || '').trim().toLowerCase(), cat = s.cat || 'All';
-        const hit = (p) => !q || (p.name + ' ' + p.mat + ' ' + p.cat + ' ' + p.catPl + ' ' + p.lt).toLowerCase().includes(q);
-        const list = ALL.filter((p) => (cat === 'All' || p.cat === cat) && hit(p));
-        const on = q !== '' || cat !== 'All';
-        const bits = [];
-        if (cat !== 'All') bits.push(PL[cat]);
-        if (q) bits.push('"' + (s.q || '').trim() + '"');
-        return {
-          total: '600+', items: list.map((p) => p),
-          showing: s.failed ? 'The collection could not be loaded. Please refresh.' : s.all === null ? 'Loading the collection…' : !on ? 'A selection from more than 600 pieces'
-            : (list.length === 0 ? 'No matches in this selection' : list.length + (list.length === 1 ? ' match' : ' matches') + ' in this selection') + ' · ' + bits.join(' · '),
-          chips: CATS.map((c) => ({ label: PL[c], n: c === 'All' ? '600+' : '', on: String(cat === c), pick: () => this.setState({ cat: c }) })),
-          q: s.q || '', qCls: q ? 'on' : '', setQ: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }),
-          clearCls: on ? 'on' : '', clearAll: () => this.setState({ q: '', cat: 'All' }),
-          gridCls: list.length === 0 ? 'off' : '', noneCls: s.all !== null && list.length === 0 ? 'on' : '',
-        };
-      })(),
-    };
-  }
-}
-</script>
+<div class="sh-tools">
+<div class="sh-find"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.4" viewbox="0 0 16 16" width="16"><circle cx="7" cy="7" r="5.2"></circle><path d="M10.8 10.8 15 15"></path></svg><label class="sh-vh" for="sh-q">Search the collection</label><input autocomplete="off" id="sh-q" placeholder="Search by name, type or material" type="search" value=""/><button aria-label="Clear the search" class="sh-x" type="button">×</button></div>
+<div class="sh-meta"><span aria-live="polite"><span class="sc-interp">Showing </span></span><button class="sh-clear" type="button"><span>Clear</span>×</button></div>
+</div>
+</div>
+</section>
+<section aria-label="Filter and sort" class="cf px seen">
+<div class="cf-bar">
+<button aria-expanded="true" class="cf-b on" type="button">
+<svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-width="1.3" viewbox="0 0 15 13" width="15"><path d="M0 2.5h15M0 6.5h15M0 10.5h15"></path><circle cx="4.5" cy="2.5" fill="currentColor" r="1.8" stroke="none"></circle><circle cx="10" cy="6.5" fill="currentColor" r="1.8" stroke="none"></circle><circle cx="6" cy="10.5" fill="currentColor" r="1.8" stroke="none"></circle></svg>
+<span>Filter</span><i class=""></i></button>
+<label class="cf-s"><span>Sort</span><select aria-label="Sort the pieces"><option value="featured"><span class="sc-interp">Featured</span></option><option value="low"><span class="sc-interp">Price, low to high</span></option><option value="high"><span class="sc-interp">Price, high to low</span></option><option value="az"><span class="sc-interp">Name, A to Z</span></option></select>
+<svg aria-hidden="true" fill="none" height="6" stroke="currentColor" stroke-width="1.3" viewbox="0 0 10 6" width="10"><path d="M1 1l4 4 4-4"></path></svg></label>
+</div>
+<div class="cf-p on">
+<div class="cf-g"><span class="cf-k">Material</span><div class="cf-cs"><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Alabaster</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Amber crystal</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Amber glass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Art glass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Blackened wood</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Blown glass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Brass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Bronze</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Chrome</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Coloured crystal</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Coloured glass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Crystal</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Fabric shades</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Gilded metal</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Glass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Marble</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Metal</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Moulded acrylic</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Opal diffuser</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Opal glass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Polished chrome</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Smoked glass</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Stone composite</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Textile shade</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Textured plaster</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Travertine</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Wood</span></button></div></div>
+<div class="cf-g"><span class="cf-k">Availability</span><div class="cf-cs"><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">New</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">In the showroom</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Made to order</span></button><button aria-pressed="false" class="cf-c" type="button"><span class="sc-interp">Last piece</span></button></div></div>
+<button class="cf-x" type="button"><span>Clear all</span>×</button>
+</div>
+</section>
+<section aria-label="Pieces" class="px seen sh-sec" style="padding-bottom: 6vw;">
+<div class="d3-grid seen"></div>
+<div class="sh-none"><b>Nothing here matches that.</b><p>Tell us about the room, the size or the look you have in mind, and we'll send photographs of pieces that suit it. Our showroom holds far more than the site.</p>
+<div style="display: flex; justify-content: center; gap: 10px; margin-top: 26px;"><button class="d3-btn" type="button"><span>Clear</span></button><a class="d3-btn" href="https://wa.me/201111863064" style="background: rgb(51, 37, 26);"><span>Enquire about a piece</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a></div></div>
+</section>
+<section aria-labelledby="d3-show-h" class="shb seen" id="d3-show">
+<img alt="" aria-hidden="true" class="shb-ph" decoding="async" loading="lazy" src="assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg"/>
+<div class="shb-in rv">
+<h2 id="d3-show-h">Visit the showroom.</h2>
+<p>No photograph can capture how a lamp warms a room. In our showroom, every piece is lit and shown at full scale. You are welcome any time, no appointment needed.</p>
+<div class="shb-rw"><span>[Street address], Cairo</span><i aria-hidden="true"></i><span>Saturday to Thursday, 11:00–21:00</span></div>
+<a class="d3-btn shb-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Maison%20%C3%89clat%20Cairo" rel="noopener" target="_blank"><span>Get directions</span></a>
+</div>
+</section>
+<footer class="d3-foot px seen">
+<div class="d3-foot-t rv"><div><h4>Maison Éclat</h4><p>Curated lighting.<br/>Intentional spaces.</p></div><div><h4>Pages</h4><p><a href="collection.html">Collection</a><br/><a href="collection.html#made-to-order">Made to order</a><br/><a href="showroom.html">Showroom</a><br/><a href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20please%20send%20me%20the%202026%20catalogue.">Request the catalogue</a></p></div><div><h4>Visit</h4><p>[Street address], Cairo<br/>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br/>Instagram</p></div></div>
+<div class="d3-wmw"><span class="wm" style="width: 100%; color: rgb(0, 0, 0);"></span></div>
+<div class="d3-base"><span>© 2026 Maison Éclat</span></div>
+</footer>
+</div>
+<div class="ph" data-dc-tpl="13" data-page="collection"><div class="bar bar-l"><button aria-label="Open the menu" class="ic" type="button"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.5" viewbox="0 0 19 12" width="19"><path d="M0 1h19M0 11h19"></path></svg></button><span class="wm" style="width: 124px;"></span><span class="acts"><button aria-label="Search the collection" class="ic" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 18 18" width="18"><circle cx="8" cy="8" r="6"></circle><path d="M12.4 12.4 17 17"></path></svg></button><button aria-label="Saved pieces" class="ic" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16" width="18"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"></path></svg></button></span></div><div class="cb"><a href="index.html">Home</a><span>/</span><b>All pieces</b></div><div class="pt"><h1>All pieces</h1></div><section aria-label="Browse by category" class="sec seen"><div class="cr" style="margin-top: 26px;"><a class="cr-c" href="chandeliers.html"><img alt="" decoding="async" loading="lazy" src="assets/p/v/linear-gold-branch-chandelier-with-crystal-icicle-drops-1.webp"/><span class="cr-t"><b>Chandeliers</b></span></a><a class="cr-c" href="pendants.html"><img alt="" decoding="async" loading="lazy" src="assets/p/v/liberty-curved-alabaster-linear-1.webp"/><span class="cr-t"><b>Pendants</b></span></a><a class="cr-c" href="appliques.html"><img alt="" decoding="async" loading="lazy" src="assets/p/v/alabaster-tube-1.webp"/><span class="cr-t"><b>Appliques</b></span></a><a class="cr-c" href="floor-lamps.html"><img alt="" decoding="async" loading="lazy" src="assets/p/v/big-shadow-1.webp"/><span class="cr-t"><b>Floor lamps</b></span></a><a class="cr-c" href="table-lamps.html"><img alt="" decoding="async" loading="lazy" src="assets/p/v/sculptural-three-globe-1.webp"/><span class="cr-t"><b>Table lamps</b></span></a><a class="cr-c" href="outdoor.html"><img alt="" decoding="async" loading="lazy" src="assets/p/v/led-teardrop-cone-floor-lamp-1.webp"/><span class="cr-t"><b>Outdoor</b></span></a></div></section><div class="fl"><button class="fl-b" type="button"><svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-width="1.3" viewbox="0 0 15 13" width="15"><path d="M0 2.5h15M0 6.5h15M0 10.5h15"></path><circle cx="4.5" cy="2.5" fill="currentColor" r="1.8" stroke="none"></circle><circle cx="10" cy="6.5" fill="currentColor" r="1.8" stroke="none"></circle><circle cx="6" cy="10.5" fill="currentColor" r="1.8" stroke="none"></circle></svg><span>Filter</span></button><button class="fl-s" type="button"><span>Featured</span><svg aria-hidden="true" fill="none" height="6" stroke="currentColor" stroke-width="1.3" viewbox="0 0 10 6" width="10"><path d="M1 1l4 4 4-4"></path></svg></button></div><div class="g2 g2-t"></div><section aria-labelledby="ph-ask-h" class="ph-ask"><div class="ph-ask-in"><h2 id="ph-ask-h">Can't find the right piece?</h2><p>Tell us about the room, the size or the look you have in mind, and we'll send photographs of pieces that suit it.</p><a class="ph-ask-go" href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20I%27m%20looking%20for%20a%20piece%20for%20my%20room." rel="noopener" target="_blank">Ask on WhatsApp</a></div></section><section aria-labelledby="s-vs" class="vs seen"><div class="vs-ph"><img alt="The showroom front at night, lit from inside" decoding="async" loading="lazy" src="assets/04d29e2bd0bf024ecdc8126327efef15.jpg"/></div><div class="vs-in"><span class="vs-open"><i aria-hidden="true"></i>Open now, until 21:00</span><h2 id="s-vs">Visit the showroom.</h2><p>No photograph can capture how a lamp warms a room. In our showroom, every piece is lit and shown at full scale.</p><div class="vs-r"><span>[Street address], Cairo</span><span>Saturday to Thursday, 11:00–21:00. No appointment needed.</span></div><a class="btn lt" href="https://www.google.com/maps/search/?api=1&amp;query=Maison%20%C3%89clat%20Cairo"><span>Get directions</span></a></div></section><footer class="ft"><div class="ft-g"><div><h4>Pages</h4><p><a href="collection.html">Collection</a><br/><a href="showroom.html">Showroom</a><br/><a href="showroom.html">Contact</a><br/><a href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20please%20send%20me%20the%202026%20catalogue." rel="noopener" target="_blank">Request the catalogue</a></p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br/>[hello@maisoneclat.eg]<br/>Instagram</p></div></div><div class="ft-wm"><span class="wm" style="width: 100%; color: rgb(0, 0, 0);"></span></div><div class="ft-b"><span>© 2026 Maison Éclat</span><span>Cairo</span></div></footer></div>
+<template id="t-card-d"><div class="d3-cw"><a class="d3-cell" href="collection.html"><span class="t"><span class="lb lb-new"><i aria-hidden="true"></i><span><span class="sc-interp">New</span></span></span><span><span class="sc-interp">Chandelier</span></span></span><img alt="Desert Rose" decoding="async" loading="lazy" src="assets/161d7544adaf3555a5c7c3f9e8e49911.webp"/><span class="go"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.3" viewbox="0 0 12 12" width="12"><path d="M2 10 10 2M4 2h6v6"></path></svg></span><span class="b"><span><b><span class="sc-interp">Desert Rose</span></b><small><span class="sc-interp">Glass, gilded metal</span></small></span><em><span class="sc-interp">From EGP 148,000</span></em></span></a><button aria-label="Save Desert Rose to your list" aria-pressed="false" class="sv-b" type="button"><svg aria-hidden="true" class="svm" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16" width="18"><path class="svh" d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"></path></svg></button></div></template>
+<template id="t-card-p"><a class="pc" href="piece.html?p=desert-rose"><span class="pc-m"><span class="pc-lb">New</span><button aria-label="Save Desert Rose" class="pc-sv" type="button"><span><svg aria-hidden="true" class="svm" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16" width="18"><path class="svh" d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"></path></svg></span></button><img alt="Desert Rose" decoding="async" loading="lazy" src="assets/161d7544adaf3555a5c7c3f9e8e49911.webp"/></span><span class="pc-t"><b>Desert Rose</b><em>Chandelier</em></span><span class="pc-p">From EGP 148,000</span></a></template>
+<div aria-hidden="true" class="mn">
+<div class="mn-top px"><a aria-label="Maison Éclat, home" class="mn-wm" href="index.html"><span class="wm" style="width: 136px;"></span></a><button aria-label="Close the menu" class="mn-x" type="button"><i aria-hidden="true"></i><i aria-hidden="true"></i></button></div>
+<div class="mn-in px">
+<div class="mn-cols">
+<div class="mn-main"><span class="mn-k">Collection</span>
+<div class="mn-rs-w"><div class="mn-r"><a class="mn-rn" href="chandeliers.html"><span>Chandeliers</span><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.3" viewbox="0 0 12 12" width="12"><path d="M2 10 10 2M4 2h6v6"></path></svg></a><span class="mn-rs"><a href="chandeliers.html#baccarat">Baccarat</a></span></div><div class="mn-r"><a class="mn-rn" href="pendants.html"><span>Pendants</span><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.3" viewbox="0 0 12 12" width="12"><path d="M2 10 10 2M4 2h6v6"></path></svg></a><span class="mn-rs"></span></div><div class="mn-r"><a class="mn-rn" href="appliques.html"><span>Appliques</span><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.3" viewbox="0 0 12 12" width="12"><path d="M2 10 10 2M4 2h6v6"></path></svg></a><span class="mn-rs"><a href="appliques.html#baccarat">Baccarat</a></span></div><div class="mn-r"><a class="mn-rn" href="table-lamps.html"><span>Table lamps</span><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.3" viewbox="0 0 12 12" width="12"><path d="M2 10 10 2M4 2h6v6"></path></svg></a><span class="mn-rs"></span></div><div class="mn-r"><a class="mn-rn" href="floor-lamps.html"><span>Floor lamps</span><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.3" viewbox="0 0 12 12" width="12"><path d="M2 10 10 2M4 2h6v6"></path></svg></a><span class="mn-rs"></span></div><div class="mn-r"><a class="mn-rn" href="outdoor.html"><span>Outdoor</span><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.3" viewbox="0 0 12 12" width="12"><path d="M2 10 10 2M4 2h6v6"></path></svg></a><span class="mn-rs"></span></div></div>
+<a class="mn-all" href="collection.html"><span>Every piece</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a>
+</div>
+<div class="mn-side">
+<span class="mn-k">Visit</span>
+<p class="mn-ad">[Street address]<br/>Cairo, Egypt<br/>Saturday to Thursday, 11:00–21:00</p>
+<a class="mn-lk" href="index.html#d3-show"><span>See it at the showroom</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a>
+<span class="mn-k mn-k2">Reach us</span>
+<a class="mn-lk" href="showroom.html"><span>Contact</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a>
+<a class="mn-lk" href="tel:+201111863064"><span>+20 111 186 3064</span></a>
+<a class="d3-btn mn-wa" href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20I%20have%20a%20question%20about%20a%20piece." rel="noopener" target="_blank"><span>Enquire</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a>
+</div>
+</div>
+</div>
+</div><div aria-live="polite" class="sv-bar none">
+<div class="sv-head"><button class="sv-tog" type="button"><b><span class="sc-interp">0</span></b><span><span class="sc-interp">Saved pieces</span></span><svg aria-hidden="true" class="sv-cv" fill="none" height="11" stroke="currentColor" stroke-width="1.4" viewbox="0 0 12 12" width="11"><path d="M2.5 7.5 6 4l3.5 3.5"></path></svg></button><a class="sv-go" href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20I%20have%20a%20few%20pieces%20saved%20from%20your%20collection%20page%3A%20.%20Could%20you%20send%20me%20sizes%2C%20finishes%20and%20what%20is%20on%20the%20floor%3F" rel="noopener" target="_blank"><span>Enquire about your list</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a></div>
+<div class="sv-list"><div class="sv-empty">Nothing saved yet. Tap the heart on any piece to keep it here, ready to share with us.</div>
+<div class="sv-foot"><button class="sv-clear" type="button"><span>Clear the list</span></button><span class="sv-note">We'll reply on WhatsApp with photographs, sizes and what is on display.</span></div>
+</div>
+</div><script defer="" src="lights.js"></script>
+<script defer src="sanity.js"></script>
+<script defer="" src="site.js"></script>
+<script defer="" src="cards.js"></script>
+<script defer="" src="drawer.js"></script>
+<script defer="" src="search.js"></script>
+<script defer="" src="phmenu.js"></script>
 </body>
 </html>

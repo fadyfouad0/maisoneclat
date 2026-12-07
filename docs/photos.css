@@ -1,0 +1,110 @@
+/* The client's own photographs, backgrounds kept, filling every frame they sit in.
+   The statement pieces are the one exception: cut out, hanging from the cord. */
+img.rp{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;padding:0;box-sizing:border-box;object-fit:cover!important;object-position:50% 50%}
+
+/* collection and category grids */
+.cards :is(.d3) .d3-cell img.rp,.d3 .d3-cell img.rp{height:auto;aspect-ratio:4 / 5;padding:0;transform:none;opacity:1}
+.cards :is(.d3) .d3-cw:hover .d3-cell img.rp{transform:none;filter:brightness(1.06)}
+.d3 .d3-cell{overflow:hidden}
+.cards .ph .pc-m img.rp,.ph .pc-m img.rp,:is(.d3,.mn,.sv-bar) .pc-m img.rp{left:0;top:0;width:100%;height:100%}
+:is(.d3,.mn,.sv-bar) .pc:hover .pc-m img.rp{transform:scale(1.03)}
+
+/* labels and the save heart over a dark photograph */
+.pdk .d3-cell .t,.pdk .d3-cell .t .lb,.pdk .pc-m .pc-t,.pdk .pc-m .pc-t span,.pdk .pc-m .pc-sv,.pdk .pc-m .pc-lb,.pc-w.pdk>.sv-b,.d3-cw.pdk .sv-b{color:rgba(244,239,231,.9)!important}
+
+/* the small pictures: menus, statement cards, room cards */
+:is(.d3,.mn,.sv-bar) .nv-sm img.rp,:is(.d3,.mn,.sv-bar) .sp-ci img.rp,:is(.d3,.mn,.sv-bar) .lk-ci img.rp,.rx-pm img.rp{inset:0;left:0;top:0;width:100%;height:100%}
+.rx-pm{position:relative;overflow:hidden}
+:is(.d3,.mn,.sv-bar) .nv-c:hover .nv-sm img.rp{transform:scale(1.03)}
+
+.srp-t{position:relative;overflow:hidden}
+
+/* "See them in a room": on the same four-column grid as the cards above it.
+   The photograph fills the first two columns, the piece card sits in the middle of the space beside it,
+   with the dots centred under the card. */
+@media (min-width:900px){
+  :is(.d3,.mn,.sv-bar) #d3-room .lk-g{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;align-items:end}
+  :is(.d3,.mn,.sv-bar) #d3-room .lk-ph{grid-column:1 / 3;justify-self:stretch;max-width:none;max-height:calc(100vh - 140px);aspect-ratio:4 / 5}
+  :is(.d3,.mn,.sv-bar) #d3-room .lk-r{grid-column:3 / 5;align-self:center;justify-self:center;align-items:center;width:100%;max-width:min(400px,100%)}
+  :is(.d3,.mn,.sv-bar) #d3-room .lk-cards{max-width:none}
+}
+
+/* "See them in a room": a short note under the card and its dots, the same for every room */
+:is(.d3,.mn,.sv-bar) #d3-room .lk-tx{width:100%;max-width:none;margin-top:10px;padding-top:0;border-top:0;text-align:left}
+:is(.d3,.mn,.sv-bar) #d3-room .lk-rn{margin:0 0 8px;font-size:22px;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:#0d0907}
+:is(.d3,.mn,.sv-bar) #d3-room .lk-sub{margin:0;font-size:15px;line-height:1.6;color:rgba(13,9,7,.62);max-width:none;text-wrap:pretty}
+:is(.d3,.mn,.sv-bar) #d3-room .lk-cards{height:418px}
+:is(.d3,.mn,.sv-bar) #d3-room .lk-ct{padding:16px 20px 20px}
+
+/* menu: one tall still of the piece, running up to the nav line, that fades between pieces on hover */
+:is(.d3,.mn,.sv-bar) .nv-pw{grid-template-columns:1fr 1fr 300px}
+:is(.d3,.mn,.sv-bar) .nv-pw.two{grid-template-columns:2fr 300px}
+:is(.d3,.mn,.sv-bar) .nv-pv{height:438px;margin-top:-2.2vw}
+:is(.d3,.mn,.sv-bar) .nv-c{display:block;height:auto;transition:opacity .6s ease,visibility .6s}
+:is(.d3,.mn,.sv-bar) .nv-sm{width:100%;height:auto;aspect-ratio:4 / 5;background:#EAE3D8}
+:is(.d3,.mn,.sv-bar) .nv-sm img,:is(.d3,.mn,.sv-bar) .nv-sm img.rp{position:absolute;left:0;top:0;width:100%;height:100%;padding:0;object-fit:cover!important;transform:scale(1.03);transition:transform 1.4s var(--ez)}
+:is(.d3,.mn,.sv-bar) .nv-c.def .nv-sm img,:is(.d3,.mn,.sv-bar) .nv-p:has(.nv-pl:hover) .nv-c .nv-sm img{transform:none}
+:is(.d3,.mn,.sv-bar) .nv-c:hover .nv-sm img{transform:none}
+:is(.d3,.mn,.sv-bar) .nv-sx{display:block;margin-top:14px}
+:is(.d3,.mn,.sv-bar) .nv-sx b{margin-top:6px;font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* "See all" links beside New arrivals and In the showroom now: open All pieces with that filter on */
+.hm-all{justify-self:end;align-self:end;display:inline-flex;align-items:center;padding:0 0 4px;border-bottom:1px solid #0d0907;background:none;color:#0d0907!important;font-size:15px;letter-spacing:.005em;text-decoration:none;white-space:nowrap;transition:color .35s cubic-bezier(.16,1,.3,1),border-color .35s cubic-bezier(.16,1,.3,1)}
+.hm-all:hover{color:#51302C!important;border-color:#51302C}
+.hm-all:focus-visible{outline:2px solid #51302C;outline-offset:4px}
+.ph .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ph .sh .hm-all{padding:10px 0 3px;font-size:13.5px;background-clip:content-box}
+
+/* ---------- phone fixes, Dec 2026 ---------- */
+/* the bar stays at the top */
+.ph .bar{position:sticky;top:0;z-index:60;transition:background-color .3s,box-shadow .3s,color .3s}
+.ph .bar-l.bar-sc{box-shadow:0 1px 0 var(--ln),0 8px 24px rgba(51,37,26,.06)}
+.ph .bar-d.bar-on{background:#F4EFE7;color:#0d0907;box-shadow:0 1px 0 var(--ln)}
+.ph .bar-d.bar-on .wm{color:#0d0907}
+/* category rails swipe */
+.ph .cr{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ph .cr::-webkit-scrollbar{display:none}
+.ph .cr>*{scroll-snap-align:start;flex-shrink:0}
+.ph .cr::after{content:"";flex:0 0 6px}
+/* end of the collection pages: one quiet ask, not two big buttons */
+.cards .ph .v2-cat{padding-bottom:8px}
+.ph .ph-ask{padding:40px 16px 56px}
+.ph .ph-ask-in{padding:28px 22px 24px;border-radius:4px;background:#EAE3D8;color:#33251A}
+.ph .ph-ask h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.1;color:#0d0907;text-wrap:balance}
+.ph .ph-ask p{margin:10px 0 22px;font-size:14px;line-height:1.55;color:rgba(51,37,26,.72)}
+.ph .ph-ask-go{display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;background:#0d0907;color:#F4EFE7;font-size:14px;font-weight:500;text-decoration:none}
+.ph .ph-ask-go:active{opacity:.85}
+.ph .ph-ask-all{display:block;width:max-content;margin:16px auto 0;padding:4px 0;font-size:13.5px;color:#33251A;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* homepage, phone: See them in a room, one room at a time like the desktop */
+.ph .prm .sh{align-items:baseline}
+.ph .prm-n{font-size:12px;letter-spacing:.08em;color:var(--mu);font-variant-numeric:tabular-nums}
+.ph .prm-ph{position:relative;margin:0 16px;aspect-ratio:4/5;overflow:hidden;background:#EAE3D8;touch-action:pan-y}
+.ph .prm-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
+.ph .prm-im.on{opacity:1}
+.ph .prm-ph::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,rgba(13,9,7,0),rgba(13,9,7,.55));pointer-events:none}
+.ph .prm-cap{position:absolute;left:16px;bottom:16px;z-index:2;color:#F4EFE7;display:flex;flex-direction:column;gap:4px}
+.ph .prm-cap em{font-style:normal;font-size:11px;letter-spacing:.12em;opacity:.75}
+.ph .prm-cap b{font-weight:400;font-size:22px;letter-spacing:-.02em}
+.ph .prm-hs{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;display:none;place-items:center;cursor:pointer}
+.ph .prm-hs.on{display:grid}
+.ph .prm-hs i{display:block;width:14px;height:14px;border-radius:50%;background:#F4EFE7;box-shadow:0 0 0 6px rgba(244,239,231,.28),0 2px 8px rgba(0,0,0,.3);animation:prmp 2.4s ease-in-out infinite}
+@keyframes prmp{50%{box-shadow:0 0 0 11px rgba(244,239,231,.12),0 2px 8px rgba(0,0,0,.3)}}
+.ph .prm-ar{position:absolute;z-index:3;bottom:12px;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(244,239,231,.9);color:#0d0907;cursor:pointer}
+.ph .prm-pv{right:60px}.ph .prm-nx{right:12px}
+.ph .prm-ar:active{background:#E5D9C8}
+.ph .prm-cards{display:grid;margin:12px 16px 0}
+.ph .prm-card{grid-area:1/1;display:flex;align-items:center;gap:14px;padding:10px;background:#fff;color:#0d0907;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.ph .prm-card.on{opacity:1;visibility:visible;transition:opacity .4s}
+.ph .prm-card.ping{animation:prmg .9s}
+@keyframes prmg{30%{box-shadow:0 0 0 2px #51302C}}
+.ph .prm-ci{flex:none;width:64px;height:64px;background:#EAE3D8;overflow:hidden}
+.ph .prm-ci img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .prm-ct{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ph .prm-ct em{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--mu)}
+.ph .prm-ct b{font-weight:500;font-size:16px;letter-spacing:-.015em}
+.ph .prm-ct span{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:#33251A}
+.ph .prm-dots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.ph .prm-dot{width:28px;height:28px;border:0;padding:0;background:none;display:grid;place-items:center;cursor:pointer}
+.ph .prm-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(51,37,26,.3);transition:all .3s}
+.ph .prm-dot[aria-pressed="true"]::before{width:18px;border-radius:3px;background:#0d0907}
+@media (prefers-reduced-motion:reduce){.ph .prm-hs i{animation:none}.ph .prm-im,.ph .prm-card{transition:none}}

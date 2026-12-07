@@ -1,0 +1,111 @@
+/* All pieces: 4:5 cards, the piece's best photograph, a second one on hover */
+:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .d3-cell::before{aspect-ratio:4 / 5!important}
+:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .d3-cell img.rp{aspect-ratio:4 / 5!important;object-fit:cover!important}
+.ph:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .g2 .pc-m{aspect-ratio:4 / 5!important}
+:is(.d3,.ph) .kc2 :is(.d3-cell,.pc-m) img.rp.im2{opacity:0;transform:none!important;transition:opacity .7s ease!important}
+.kc2 img.im1{transition:none!important}
+:is(.d3,.ph) .kc2:hover img.rp.im1{transform:none!important;filter:none!important}
+:is(.d3,.ph) .kc2:hover :is(.d3-cell,.pc-m) img.rp.im2.im2{opacity:1;transform:none!important}
+.kc2 .kd{display:none}
+.ph .kc2 .pc-sv,.d3 .kc2 .sv-b{z-index:4}
+@media (hover:none){
+  .kc2 .pc-m,.kc2 .d3-cell{overflow:hidden}
+  .ph .kc2 .pc-m{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .ph .kc2 .pc-m::-webkit-scrollbar{display:none}
+  .ph .kc2 .pc-m img.rp{position:relative!important;flex:0 0 100%;scroll-snap-align:start;opacity:1!important;transform:none!important}
+  .ph .kc2 .kd{position:absolute;z-index:3;left:50%;bottom:8px;display:flex;gap:5px;transform:translateX(-50%)}
+  .kc2 .kd i{width:5px;height:5px;border-radius:50%;background:rgba(244,239,231,.95);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .kc2 .kd i+i{opacity:.5}
+}
+/* the heart sits in a small cream circle, readable on black and white photographs alike */
+:is(.d3,.ph) .kc2 .sv-b,:is(.d3,.ph) a.kc2>.pc-sv{position:absolute!important;z-index:4;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;display:grid!important;place-items:center;width:34px!important;height:34px!important;padding:0!important;border-radius:50%!important;background:rgba(244,239,231,.92)!important;color:#000!important;opacity:1!important}
+:is(.d3,.ph) .kc2 .sv-b svg,:is(.d3,.ph) a.kc2>.pc-sv svg{width:17px;height:17px}
+
+
+
+/* ---- All pieces: filters by availability, material and colour ---- */
+:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-p .cf-g{display:grid;grid-template-columns:120px 1fr;gap:12px 20px;align-items:start;width:100%;padding:16px 0;border-top:1px solid rgba(0,0,0,.08)}
+:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-p .cf-g:first-child{border-top:0}
+:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-p.on{flex-direction:column;gap:0;padding-top:6px}
+:is(.d3) :is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-c,.d3:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-c{display:inline-flex;align-items:center;gap:7px}
+.d3:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-c small{font-size:11px;color:rgba(0,0,0,.42);font-variant-numeric:tabular-nums}
+.d3:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-c.on small{color:rgba(244,239,231,.6)}
+.d3:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-c.nil{opacity:.35;cursor:default}
+.d3:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-c.nil:hover{box-shadow:inset 0 0 0 1px var(--ln)}
+.d3:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-b i{display:none;min-width:18px;height:18px;width:auto;padding:0 5px;border-radius:9px;background:#33251A;color:#F4EFE7;font-style:normal;font-size:11px;line-height:18px;text-align:center}
+.d3:is(:is([data-page="collection"],[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]),[data-page="Chandelier"],[data-page="Pendant"],[data-page="Applique"],[data-page="Table lamp"],[data-page="Floor lamp"],[data-page="Outdoor"]) .cf-b i.on{display:inline-block}
+/* availability label on a card: a small cream tag, readable on any photograph */
+:is(.d3,.ph) .kc2 .pc-lb,:is(.d3,.ph) .kc2 .d3-cell .t .lb:not(.lb-none){position:absolute;z-index:4;top:12px;left:12px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgba(244,239,231,.92)!important;color:#33251A!important;font-size:12.5px;letter-spacing:0;text-transform:none;opacity:1}
+:is(.d3,.ph) .kc2 .d3-cell .t{position:static}
+
+/* ---- the filter bar: Availability, Material, Colour as dropdowns, sort on the right ---- */
+.has-fb .d3 section.cf,.has-fb .ph .fl{display:none!important}
+:is(.d3,.ph) .fb{position:relative;z-index:20;margin-bottom:26px}
+:is(.d3,.ph) .fb button{font:inherit;color:inherit;cursor:pointer}
+.fb-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-top:1px solid #000;border-bottom:1px solid rgba(0,0,0,.14)}
+.fb-dds{display:flex;flex-wrap:wrap;gap:10px}
+.fb-dd{position:relative}
+:is(.d3,.ph) .fb .fb-tg{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border:1px solid rgba(0,0,0,.2);border-radius:999px;background:none;font-size:14px;transition:border-color .2s,background .2s,color .2s}
+:is(.d3,.ph) .fb .fb-tg:hover,:is(.d3,.ph) .fb .fb-tg[aria-expanded="true"]{border-color:#000}
+:is(.d3,.ph) .fb .fb-tg.on{background:#000;color:#F4EFE7;border-color:#000}
+.fb-tg i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#F4EFE7;color:#000;font-size:11px;line-height:18px;text-align:center}
+.fb-tg svg{width:10px;height:6px;transition:transform .25s}
+.fb-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.fb-pop{position:absolute;z-index:30;top:calc(100% + 8px);left:0;min-width:250px;max-height:min(420px,60vh);overflow:auto;padding:8px;border-radius:14px;background:#fff;box-shadow:0 14px 40px rgba(51,37,26,.16),0 0 0 1px rgba(0,0,0,.06);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}
+.fb-dd.open .fb-pop{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s}
+.fb-pop.cols{display:grid;grid-template-columns:1fr 1fr;min-width:360px;column-gap:4px}
+:is(.d3,.ph) .fb .fb-it{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;font-size:14px;text-align:left}
+:is(.d3,.ph) .fb .fb-it:hover,:is(.d3,.ph) .fb .fb-it:focus-visible{background:#F4EFE7;outline:none}
+.fb-it em{margin-left:auto;font-style:normal;font-size:12px;color:rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+.fb-it[aria-checked="true"] span{font-weight:500}
+.fb-it[aria-checked="true"]::after{content:"";flex:none;width:9px;height:5px;margin-left:6px;border:1.6px solid #000;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+:is(.d3,.ph) .fb .fb-it:disabled{opacity:.35;cursor:default}
+.fb-sw{flex:none;display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.fb-sw.clear{background:conic-gradient(#fff 0 25%,#dcd6cc 0 50%,#fff 0 75%,#dcd6cc 0) 0 0/8px 8px}
+.fb-sp{flex:1}
+.fb-n{font-size:13px;color:rgba(0,0,0,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fb-s{position:relative;display:inline-flex;align-items:center;gap:8px;margin-left:18px;font-size:13px;color:rgba(0,0,0,.55)}
+.fb-s select{appearance:none;-webkit-appearance:none;border:0;background:none;padding:6px 18px 6px 0;font:inherit;font-size:14px;color:#000;cursor:pointer}
+.fb-s svg{position:absolute;right:0;width:10px;height:6px;pointer-events:none;color:#000}
+.fb-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.fb-pills[hidden]{display:none}
+:is(.d3,.ph) .fb .fb-pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px 0 12px;border:0;border-radius:999px;background:#E5D9C8;color:#33251A;font-size:13px}
+:is(.d3,.ph) .fb .fb-pill:hover{background:#d9cab4}
+.fb-pill svg{width:9px;height:9px}
+:is(.d3,.ph) .fb .fb-clr{border:0;background:none;padding:0 4px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.fb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:is(.d3,.ph) .fb :focus-visible{outline:2px solid #51302C;outline-offset:2px}
+/* phone: the three buttons scroll sideways, count and sort sit under them, each menu opens as a sheet from the bottom */
+.fb-ph{margin:0 16px 16px}
+.fb-ph .fb-row{flex-wrap:wrap;gap:10px 8px}
+.fb-ph .fb-dds{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.fb-ph .fb-dds::-webkit-scrollbar{display:none}
+.fb-ph .fb-dd{position:static}
+:is(.ph) .fb-ph .fb-tg{height:38px;padding:0 14px;font-size:14px;white-space:nowrap}
+.fb-ph .fb-sp{display:none}
+.fb-ph .fb-n{flex:1}
+.fb-ph .fb-s{margin-left:0}
+.fb-ph .fb-pop,.fb-ph .fb-pop.cols{position:fixed;left:0;right:0;top:auto;bottom:0;min-width:0;max-height:70vh;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(24px)}
+.fb-ph .fb-pop.cols{grid-template-columns:1fr 1fr}
+@media (prefers-reduced-motion: reduce){.fb-pop,.fb-tg svg{transition:none}}
+.fb-ph .fb-pop::before{content:attr(aria-label);grid-column:1 / -1;display:block;padding:4px 10px 12px;font-size:18px;letter-spacing:-.02em;border-bottom:1px solid rgba(0,0,0,.08);margin-bottom:6px}
+.fb-ph .fb-dd.open::before{content:"";position:fixed;inset:0;z-index:29;background:rgba(13,9,7,.36)}
+/* one line under the filter bar, then the grid */
+.has-fb :is(.d3,.ph) .fb .fb-row{border-top:0}
+.has-fb .d3 .fb{margin-bottom:0}
+.has-fb .d3 .fb + section.cf + section,.has-fb .d3 section.cg{border-top:0!important;padding-top:24px!important}
+/* category heroes: wide room photographs, a taller band so they are not over-cropped */
+:is(.d3,.mn,.sv-bar) .ch-ph{height:clamp(420px,38vw,600px)}
+
+/* the piece count beside the filters: read out to screen readers, not shown */
+.fb .fb-n{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+
+/* phone sheet: above the sticky bar, a Done button, and the shade closes it */
+.fb-ph .fb-dd.open::before{z-index:79;cursor:pointer}
+.fb-ph .fb-pop,.fb-ph .fb-pop.cols{z-index:80}
+.fb-ph .fb-pop::before{padding-right:84px}
+.fb-done{display:none}
+.fb-ph .fb-done{display:inline-flex;align-items:center;position:absolute;top:12px;right:14px;height:34px;padding:0 16px;border-radius:999px;background:#0d0907;color:#F4EFE7!important;font-family:inherit;font-size:13px;font-weight:500;line-height:1;border:0;cursor:pointer}
+.fb-ph .fb-pop{position:fixed}
+.ph:has(.fb-ph .fb-dd.open) .bar{z-index:1}
+html:has(.fb-ph .fb-dd.open){overflow:hidden}
