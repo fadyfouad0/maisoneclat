@@ -81,6 +81,8 @@
       + '<div class="spp-by"><span class="spp-crm"><a href="' + BASE + 'collection.html">Collection</a> / <a href="' + BASE + cat[0] + '">' + esc(cat[1]) + '</a></span>'
       + '<div class="spp-nm"><h1>' + esc(p.name) + '</h1><p class="spp-pr">' + priceHTML(p.price) + '</p></div>'
       + '<p class="spp-mk"><b>' + esc(p.cat) + '</b><span>' + esc(p.mat) + '</span>' + (p.supplier ? '<span class="spp-su">Supplier <b>' + esc(p.supplier) + '</b></span>' : '') + '</p>'
+      /* the description, when the client writes one in Sanity: a few lines, with Read more for longer text */
+      + (p.description ? '<div class="spp-ds"><p>' + esc(p.description).replace(/\n\s*\n/g, '</p><p>') + '</p><button class="spp-dsm" type="button" hidden>Read more</button></div>' : '')
       + (sizes.length > 1 ? '<div><div class="spp-lab">Size</div><div class="spp-sz" role="group" aria-label="Size"><span class="spp-tk" aria-hidden="true" style="width:calc((100% - 8px) / ' + sizes.length + ')"></span>'
         + sizes.map(function (s, k) { return '<button type="button" data-k="' + k + '">' + esc(s.label) + '</button>'; }).join('') + '</div><p class="spp-dm"></p></div>' : '')
       + (fins.length > 1 ? '<div><div class="spp-lab">Colour <span class="spp-cl"></span></div><div class="spp-sw" role="group" aria-label="Colour">'
@@ -166,6 +168,13 @@
     fr.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     fr.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (n > 1 && Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); });
     go(0);
+    var ds = root.querySelector('.spp-ds');
+    if (ds) {
+      var dm = ds.querySelector('.spp-dsm');
+      var long = function () { ds.classList.add('cl'); var over = ds.scrollHeight > ds.clientHeight + 2; dm.hidden = !over && !ds.classList.contains('op'); if (ds.classList.contains('op')) ds.classList.remove('cl'); };
+      dm.addEventListener('click', function () { var op = ds.classList.toggle('op'); ds.classList.toggle('cl', !op); dm.textContent = op ? 'Read less' : 'Read more'; });
+      long(); addEventListener('resize', long); if (document.fonts && document.fonts.ready) document.fonts.ready.then(long);
+    }
     if (pair) {
       var lw = document.createElement('span'); lw.className = 'spp-lw'; lw.setAttribute('aria-hidden', 'true');
       lw.innerHTML = '<img crossorigin="anonymous" alt="" src="' + BASE + esc(pair.on) + '">';

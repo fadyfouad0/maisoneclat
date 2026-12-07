@@ -11,7 +11,7 @@
     + ' "photos": coalesce(photos, [image] + coalesce(gallery, []))[defined(asset)]{"url": asset->url, "w": asset->metadata.dimensions.width,'
     + ' "h": asset->metadata.dimensions.height, hotspot, "bg": asset->metadata.palette.dominant.background,'
     + ' "dark": asset->metadata.palette.dominant.foreground == "#fff", alt},'
-    + ' "lit": lit.asset->url, "unlit": unlit.asset->url,'
+    + ' "lit": lit.asset->url, "unlit": unlit.asset->url, description,'
     + ' sizes[]{label, dimensions, details, price},'
     + ' colours[]{name, swatch, filter, "image": image.asset->url},'
     + ' materials[]{name, note, "image": image.asset->url},'
@@ -57,7 +57,7 @@
       slug: d.slug, name: d.name || '', cat: cat(d.cat),
       mat: d.materialLine || d.material || '', materialsText: d.materialDetail || '', materials: materials,
       price: egp(d.price), label: AV[d.availability] || '', statement: !!d.statement,
-      collection: d.collection || '', maker: d.collection || '', supplier: d.supplier || '', blurb: '',
+      collection: d.collection || '', maker: d.collection || '', supplier: d.supplier || '', blurb: '', description: d.description || '',
       img: full(p0), imgs: ph.map(full),
       photos: ph.map(function (x) { return { u: full(x), w: false, ar: x.w && x.h ? x.w / x.h : 0 }; }),
       v1: url(p0, 900, 1125), v2: url(p1, 900, 1125), sq: url(p0, 800, 800),

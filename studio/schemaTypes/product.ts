@@ -118,6 +118,14 @@ export const product = defineType({
       group: 'main',
       description: 'Shown in the Materials section of the product page, for example "Clear crystal, stainless steel, brass".',
     }),
+    defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 5,
+      group: 'main',
+      description: 'Optional. A few sentences about the piece, shown on its page under the type and materials. Leave a blank line to start a new paragraph.',
+    }),
     defineField({name: 'hidden', title: 'Hide from the site', type: 'boolean', group: 'main', initialValue: false}),
     defineField({name: 'order', title: 'Display order', type: 'number', group: 'main', description: 'Lower numbers show first.'}),
 

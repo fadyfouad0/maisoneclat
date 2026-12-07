@@ -235,3 +235,16 @@ html body .spp .spp-sv:hover{border-color:#51302C!important;background:rgba(81,4
 .spp-fr.lit .spp-lsw svg{color:#51302C}
 .spp .spp-lsw:focus-visible{outline:2px solid #51302C;outline-offset:3px}
 @media (max-width:900px){.spp .spp-lsw{top:auto;bottom:14px;right:14px}}
+
+/* description (from Sanity, when written): calm reading text under the type and materials, four lines then Read more */
+.spp-ds{position:relative;margin-top:22px;max-width:56ch;font-size:15.5px;line-height:1.65;color:rgba(20,16,16,.78)}
+.spp-ds p{margin:0}.spp-ds p+p{margin-top:10px}
+.spp-ds.cl{max-height:calc(1.65em * 4);overflow:hidden}
+.spp-ds.cl p+p{margin-top:0}
+.spp-ds .spp-dsm{position:absolute;right:0;bottom:0;padding-left:56px;background:linear-gradient(90deg,rgba(244,239,231,0),#F4EFE7 40%);font-size:14px;font-weight:500;color:#51302C;text-decoration:underline;text-underline-offset:3px}
+.spp-ds.op{max-height:none;padding-bottom:26px}
+.spp-ds.op .spp-dsm{padding-left:0;background:none;left:0;right:auto}
+
+/* a shorter step from the piece to "More ..." */
+@media (min-width:901px){.spp-main{padding-bottom:32px}.spp .spp-rel{padding-top:64px}}
+@media (max-width:900px){.spp .spp-rel{padding-top:48px}}

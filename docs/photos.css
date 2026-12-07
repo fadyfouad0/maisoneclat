@@ -144,3 +144,9 @@ html body .spp .spp-sv{width:56px!important;height:56px!important;border-radius:
   html body .spp-mb a{height:44px!important;padding:0 18px!important;font-size:14px!important}
 }
 html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-all,.sv-pill,.spp-pill,.tr-l,main .r>a):focus-visible{outline:2px solid #33251A!important;outline-offset:3px!important}
+
+/* Statement pieces: a quicker turn from one piece to the next */
+:is(.d3,.ph) .sp-bars i.on b{animation-duration:3.2s!important}
+:is(.d3,.ph) .sp-l{transition:opacity .35s ease,transform .55s var(--ez),filter .4s ease!important}
+:is(.d3,.ph) .sp-s.on{transition-delay:.2s!important}
+:is(.d3,.ph) .sp-card.on{transition-delay:.25s!important}

@@ -761,7 +761,7 @@
     var lamps = $$('.d3 .sp-l'), words = $$('.d3 .sp-w'), metas = $$('.d3 .sp-s'), cards = $$('.d3 .sp-card');
     if (lamps.length) {
       slider({
-        dots: '.d3 .sp-dots .sp-dot', every: 5200,
+        dots: '.d3 .sp-dots .sp-dot', every: 3200,
         apply: function (i) { setOnly(lamps, i); setOnly(words, i); setOnly(metas, i); setOnly(cards, i); }
       });
     }
@@ -797,7 +797,7 @@
     /* the phone has the same two, with its own markup */
     var pl = $$('.ph .sp-l'), pw = $$('.ph .sp-w'), ps = $$('.ph .sp-s'), pc = $$('.ph .sp-card');
     if (pl.length) {
-      slider({ dots: '.ph .sp-dots .sp-dot', every: 5200,
+      slider({ dots: '.ph .sp-dots .sp-dot', every: 3200,
         apply: function (i) { setOnly(pl, i); setOnly(pw, i); setOnly(ps, i); setOnly(pc, i); } });
     }
     var rim = $$('.ph .rm-im'), rcap = $$('.ph .rm-cap b'), rset = $$('.ph .rm-set');
