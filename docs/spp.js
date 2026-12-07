@@ -73,7 +73,7 @@
       + '</div></div>'
       + '<div class="spp-by"><span class="spp-crm"><a href="' + BASE + 'collection.html">Collection</a> / <a href="' + BASE + cat[0] + '">' + esc(cat[1]) + '</a></span>'
       + '<div class="spp-nm"><h1>' + esc(p.name) + '</h1><p class="spp-pr">' + priceHTML(p.price) + '</p></div>'
-      + '<p class="spp-mk"><b>' + esc(p.cat) + '</b><span>' + esc(p.mat) + '</span><span class="spp-su">Supplier <b>' + esc(p.supplier || '[Supplier name]') + '</b></span></p>'
+      + '<p class="spp-mk"><b>' + esc(p.cat) + '</b><span>' + esc(p.mat) + '</span>' + (p.supplier ? '<span class="spp-su">Supplier <b>' + esc(p.supplier) + '</b></span>' : '') + '</p>'
       + (sizes.length > 1 ? '<div><div class="spp-lab">Size</div><div class="spp-sz" role="group" aria-label="Size"><span class="spp-tk" aria-hidden="true" style="width:calc((100% - 8px) / ' + sizes.length + ')"></span>'
         + sizes.map(function (s, k) { return '<button type="button" data-k="' + k + '">' + esc(s.label) + '</button>'; }).join('') + '</div><p class="spp-dm"></p></div>' : '')
       + (fins.length > 1 ? '<div><div class="spp-lab">Colour <span class="spp-cl"></span></div><div class="spp-sw" role="group" aria-label="Colour">'

@@ -90,6 +90,44 @@
     return cache.then(function (s) { return JSON.parse(s); });
   };
 
+  /* categories: names, order and the two photos (cover = the top of the category page,
+     image = the card under "Discover other categories") */
+  var PAGE = { 'Chandelier': 'chandeliers.html', 'Pendant': 'pendants.html', 'Applique': 'appliques.html', 'Table lamp': 'table-lamps.html', 'Floor lamp': 'floor-lamps.html', 'Outdoor': 'outdoor.html' };
+  var CQ = '*[_type == "category"] | order(coalesce(order, 99) asc){title, singular,'
+    + ' "cover": coverImage{"url": asset->url, hotspot, alt}, "image": image{"url": asset->url, hotspot, alt}}';
+  function pos(o) { return o && o.hotspot && o.hotspot.x != null ? Math.round(o.hotspot.x * 100) + '% ' + Math.round(o.hotspot.y * 100) + '%' : ''; }
+  var ccache = null;
+  window.ME_categories = function () {
+    if (!ccache) {
+      var u = 'https://' + PROJECT + '.apicdn.sanity.io/' + VERSION + '/data/query/' + DATASET + '?perspective=published&query=' + encodeURIComponent(CQ);
+      ccache = fetch(u).then(function (r) { if (!r.ok) throw new Error('sanity ' + r.status); return r.json(); }).then(function (j) {
+        return (j.result || []).map(function (c) {
+          var k = cat(c.title);
+          return { key: k, page: PAGE[k] || '', title: c.title || '', singular: c.singular || '',
+            cover: c.cover && c.cover.url ? { src: c.cover.url + '?auto=format&q=82&w=2400', pos: pos(c.cover), alt: c.cover.alt || '' } : null,
+            image: c.image && c.image.url ? { src: url(c.image, 900, 1125), alt: c.image.alt || '' } : null };
+        }).filter(function (c) { return c.page; });
+      }).catch(function (err) { if (window.console) console.error('Maison Éclat: could not load the categories from Sanity.', err); return []; });
+    }
+    return ccache;
+  };
+
+  /* a category page's top photo comes from its Cover image in Sanity */
+  function heroes() {
+    var here = location.pathname.split('/').pop();
+    var ims = document.querySelectorAll('.ch-ph > img[data-cat-cover], .ph-band > img[data-cat-cover]');
+    if (!ims.length) return;
+    window.ME_categories().then(function (cs) {
+      var c = cs.filter(function (x) { return x.page === here; })[0];
+      [].forEach.call(ims, function (im) {
+        if (c && c.cover) { im.src = c.cover.src; if (c.cover.pos) im.style.objectPosition = c.cover.pos; if (c.cover.alt) im.alt = c.cover.alt; }
+        else im.src = im.getAttribute('data-cat-cover');   /* nothing uploaded yet: the photo the page shipped with */
+        im.removeAttribute('data-cat-cover');
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', heroes); else heroes();
+
   /* homepage rows (New arrivals, In the showroom now, Made to order) follow the availability set in Sanity */
   function rows() {
     var R = [['#d3-new', 'new'], ['#d3-now', 'show'], ['#d3-order', 'order'],
