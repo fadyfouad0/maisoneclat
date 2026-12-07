@@ -83,6 +83,11 @@
   window.ME_catalog = function () {
     if (!cache) {
       cache = fromSanity().then(function (j) { window.ME_source = 'sanity'; return JSON.stringify(j); }, function (err) {
+        /* the design preview on claude.ai can't reach Sanity, so it carries its own copy (preview-data.json).
+           That file is never deployed: on the live site this request finds nothing and the error stands. */
+        return fetch(BASE + 'preview-data.json').then(function (r) { if (!r.ok) throw err; return r.json(); })
+          .then(function (j) { window.ME_source = 'preview'; j.source = 'preview'; return JSON.stringify(j); });
+      }).catch(function (err) {
         window.ME_source = 'error';
         if (window.console) console.error('Maison Éclat: could not load the pieces from Sanity.', err);
         return JSON.stringify({ pieces: [], source: 'error' });

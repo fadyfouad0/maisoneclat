@@ -108,3 +108,39 @@ img.rp{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;padding:0;b
 .ph .prm-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(51,37,26,.3);transition:all .3s}
 .ph .prm-dot[aria-pressed="true"]::before{width:18px;border-radius:3px;background:#0d0907}
 @media (prefers-reduced-motion:reduce){.ph .prm-hs i{animation:none}.ph .prm-im,.ph .prm-card{transition:none}}
+
+/* ================================================================ one CTA style for the whole site
+   Every button: a full pill, 15px Inter Tight medium, no arrows. Three colourings only:
+   main      Bordeaux, cream text; Espresso on hover
+   second    Bordeaux outline and text; a soft Bordeaux tint on hover
+   on dark   (over photos and the dark hero) cream, Noir text; Écru on hover */
+html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.spp-mb a,.svd-go,.svd-f .svd-all,.sv-pill,.spp-pill,.tr-l,main .r>a.a,main .r>a.b):not(.pdp-sv){
+  box-sizing:border-box!important;max-width:100%;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  height:56px!important;padding:0 28px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;
+  font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif!important;font-size:15px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-transform:none!important;
+  text-decoration:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:background-color .35s cubic-bezier(.16,1,.3,1),color .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)!important}
+/* no arrows inside a CTA */
+html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-all,.sv-pill,.spp-pill,.tr-l):not(.pdp-sv) svg{display:none!important}
+
+/* main: Bordeaux, cream text; Espresso on hover */
+html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.spp-mb a,.svd-go,main .r>a.a):not(.out):not(.lt):not(.shb-btn):not(.ct-dir):not(.pdp-sv){background:#51302C!important;color:#F4EFE7!important}
+html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.spp-mb a,.svd-go,main .r>a.a):not(.out):not(.lt):not(.shb-btn):not(.ct-dir):not(.pdp-sv):hover{background:#33251A!important;color:#F4EFE7!important}
+
+/* second: Bordeaux outline and text; a soft Bordeaux tint on hover */
+html body :is(.d3-btn.out,.btn.out,.svd-f .svd-all,main .r>a.b):not(.pdp-sv){background:transparent!important;color:#51302C!important;box-shadow:inset 0 0 0 1px #51302C!important}
+html body :is(.d3-btn.out,.btn.out,.svd-f .svd-all,main .r>a.b):not(.pdp-sv):hover{background:rgba(81,48,44,.08)!important;color:#51302C!important}
+
+/* on dark */
+html body :is(.sv-pill,.spp-pill,.tr-l,.shb-btn,.ct-dir,.btn.lt){background:#F4EFE7!important;color:#0d0907!important;box-shadow:none!important}
+html body :is(.sv-pill,.spp-pill,.tr-l,.shb-btn,.ct-dir,.btn.lt):hover{background:#E5D9C8!important;color:#0d0907!important}
+
+/* the save heart beside a CTA matches its height, as a circle */
+html body .spp .spp-sv{width:56px!important;height:56px!important;border-radius:50%!important}
+/* phone: a little lower; the sticky bar keeps its compact button */
+@media (max-width:900px){
+  html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-f .svd-all,.sv-pill,.spp-pill,.tr-l,main .r>a.a,main .r>a.b):not(.pdp-sv){height:52px!important;padding:0 24px!important}
+  html body .spp .spp-sv{width:52px!important;height:52px!important}
+  html body .spp-mb a{height:44px!important;padding:0 18px!important;font-size:14px!important}
+}
+html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-all,.sv-pill,.spp-pill,.tr-l,main .r>a):focus-visible{outline:2px solid #33251A!important;outline-offset:3px!important}

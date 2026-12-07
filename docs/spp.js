@@ -64,12 +64,15 @@
     rel = rel.slice(0, 4);
 
     var h = '<main class="spp-main spp-px">'
-      + '<div class="spp-ph"><div class="spp-fr" aria-roledescription="carousel" aria-label="Photographs">'
-      + photos.map(function (u, k) { return '<img' + (k ? '' : ' class="on"') + ' src="' + BASE + esc(u) + '" alt="' + esc(p.name) + (k ? ', view ' + (k + 1) : '') + '"' + (k ? ' loading="lazy"' : '') + '>'; }).join('')
+      /* thumbnails in a column beside the photo, as on a shop's product page */
+      + '<div class="spp-ph' + (n > 1 ? ' has-th' : '') + '">'
+      + (n > 1 ? '<div class="spp-tc"><div class="spp-th" role="group" aria-label="Choose a photograph">'
+        + photos.map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photograph ' + (k + 1) + '"><img crossorigin="anonymous" src="' + BASE + esc(u) + '" alt=""></button>'; }).join('') + '</div><button type="button" class="spp-dn" aria-label="More photographs" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l5 5 5-5"/></svg></button></div>' : '')
+      + '<div class="spp-fr" aria-roledescription="carousel" aria-label="Photographs">'
+      + photos.map(function (u, k) { return '<img crossorigin="anonymous"' + (k ? '' : ' class="on"') + ' src="' + BASE + esc(u) + '" alt="' + esc(p.name) + (k ? ', view ' + (k + 1) : '') + '"' + (k ? ' loading="lazy"' : '') + '>'; }).join('')
       + (n > 1 ? '<button class="spp-ar p" type="button" data-s="-1" aria-label="Previous photograph"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>'
         + '<button class="spp-ar n" type="button" data-s="1" aria-label="Next photograph"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>'
-        + '<span class="spp-ct" aria-hidden="true">1 / ' + n + '</span><div class="spp-th" role="group" aria-label="Choose a photograph">'
-        + photos.map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photograph ' + (k + 1) + '"><img src="' + BASE + esc(u) + '" alt=""></button>'; }).join('') + '</div>' : '')
+        + '<span class="spp-ct" aria-hidden="true">1 / ' + n + '</span>' : '')
       + '</div></div>'
       + '<div class="spp-by"><span class="spp-crm"><a href="' + BASE + 'collection.html">Collection</a> / <a href="' + BASE + cat[0] + '">' + esc(cat[1]) + '</a></span>'
       + '<div class="spp-nm"><h1>' + esc(p.name) + '</h1><p class="spp-pr">' + priceHTML(p.price) + '</p></div>'
@@ -80,14 +83,16 @@
         + fins.map(function (f, k) { return swatch ? '<button type="button" data-k="' + k + '" aria-label="' + esc(f.name) + '"><i style="--c:' + esc(f.hex) + '"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(f.name) + '</button>'; }).join('') + '</div></div>' : '')
       + (mtl.length > 1 ? '<div><div class="spp-lab">Material <span class="spp-ml"></span></div><div class="spp-sw spp-mt" role="group" aria-label="Material">'
         + mtl.map(function (m, k) { return mtlPh ? '<button type="button" class="mi" data-k="' + k + '" aria-label="' + esc(m.name) + '"><i style="background-image:url(\'' + BASE + esc(m.img) + '\')"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(m.name) + '</button>'; }).join('') + '</div><p class="spp-dm spp-mn"></p></div>' : '')
-      + '<div class="spp-cta"><a class="spp-go" target="_blank" rel="noopener">Enquire on WhatsApp</a><button type="button" class="pdp-sv spp-sv" data-slug="' + esc(p.slug) + '" aria-pressed="false" aria-label="Save ' + esc(p.name) + '"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"/></svg></button></div><p class="spp-pick"></p>'
+      + '<div class="spp-cta"><a class="spp-go" target="_blank" rel="noopener">Ask about it on WhatsApp</a><button type="button" class="pdp-sv spp-sv" data-slug="' + esc(p.slug) + '" aria-pressed="false" aria-label="Save ' + esc(p.name) + '"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"/></svg></button></div><p class="spp-pick"></p>'
       + '<ul class="spp-facts"><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 4.5h9.5v7.5H1.5zM11 7.5h3.2l2.3 2.5v2h-5.5"/><circle cx="4.5" cy="13.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/></svg><span>Delivered and set up by our team in Cairo. <a href="' + BASE + 'showroom.html">Other cities</a></span></li>'
       + '<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 16V7l6-4 6 4v9"/><path d="M7 16v-5h4v5"/></svg><span>Showroom open Sat to Thu, 11:00 to 21:00</span></li></ul>'
       + '<div class="spp-acc">' + secs.map(function (s, k) { return '<details' + (k === 0 ? ' open' : '') + '><summary>' + s[0] + '<i aria-hidden="true"></i></summary><div class="spp-bd">' + (s[1].indexOf('<p') === 0 || s[1].indexOf('<dl') === 0 ? s[1] : '<dl>' + s[1] + '</dl>') + '</div></details>'; }).join('') + '</div>'
       + '</div></main>'
       + '<section class="spp-rel spp-px" aria-labelledby="spp-rl"><div class="spp-rel-t"><h2 id="spp-rl">More ' + esc(cat[1].toLowerCase()) + '</h2><a href="' + BASE + cat[0] + '">All ' + esc(cat[1].toLowerCase()) + '</a></div><div class="spp-cards">'
       + rel.map(function (x) { return '<a href="' + BASE + 'piece.html?p=' + esc(x.slug) + '"><div class="im"><img src="' + BASE + esc(x.img) + '" alt="" loading="lazy"></div><p>' + esc(x.name) + '</p><small>' + esc(x.mat) + '</small></a>'; }).join('') + '</div></section>'
-      + '<section class="spp-shb" aria-labelledby="spp-vs"><img class="spp-shb-ph" src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="" aria-hidden="true" loading="lazy"><div class="spp-shb-in">'
+      + '<section class="spp-shb" aria-labelledby="spp-vs"><img class="spp-shb-ph" src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="" aria-hidden="true" loading="lazy">'
+      + '<div class="spp-shb-top"><img src="' + BASE + 'assets/04d29e2bd0bf024ecdc8126327efef15.jpg" alt="The showroom front at night, lit from inside" loading="lazy"></div><div class="spp-shb-in">'
+      + '<span class="spp-open"><i aria-hidden="true"></i><span></span></span>'
       + '<h2 id="spp-vs">Visit the showroom.</h2><p>No photograph can capture how a lamp warms a room. In our showroom, every piece is lit and shown at full scale. You are welcome any time, no appointment needed.</p>'
       + '<div class="spp-shb-rw"><span>[Street address], Cairo</span><i aria-hidden="true"></i><span>Saturday to Thursday, 11:00–21:00</span></div><a class="spp-pill" href="' + MAP + '" target="_blank" rel="noopener">Get directions</a></div></section>'
       + '<footer class="spp-ft"><div class="spp-ft-t"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Intentional spaces.</p></div>'
@@ -98,11 +103,32 @@
 
     var root = document.createElement('div');
     root.className = 'spp'; root.innerHTML = h;
-    /* the frame takes the first photo's own shape, so every photo shows whole and fills it */
-    var ar = (p.photos && p.photos[0] && p.photos[0].ar) || p.ar || 0.8;
-    root.style.setProperty('--spp-ar', Math.min(Math.max(ar, 0.6), 1.5).toFixed(4));
+    /* every product page has the same 4:5 frame. A photo shot on a plain background shows whole, and the frame
+       around it takes that background's colour, so it reads as one photo with nothing cut off. A room shot fills the frame. */
+    function fit(im) {
+      function run() {
+        var w = im.naturalWidth, h = im.naturalHeight; if (!w || !h) return;
+        var plain = null, edge = '', read = true;
+        try {
+          var c = document.createElement('canvas'); c.width = 24; c.height = 30;
+          var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 24, 30);
+          var pts = [[0, 0], [23, 0], [0, 29], [23, 29], [12, 0], [12, 29], [0, 15], [23, 15]].map(function (q) { return x.getImageData(q[0], q[1], 1, 1).data; });
+          var avg = [0, 1, 2].map(function (k) { return Math.round(pts.reduce(function (s, d) { return s + d[k]; }, 0) / pts.length); });
+          var spread = Math.max.apply(null, [0, 1, 2].map(function (k) { var v = pts.map(function (d) { return d[k]; }); return Math.max.apply(null, v) - Math.min.apply(null, v); }));
+          edge = 'rgb(' + avg.join(',') + ')';
+          if (spread < 26) plain = edge;
+        } catch (e) { read = false; }
+        /* plain background: whole photo on its own colour. A 4:5 room shot: fills the frame exactly.
+           Any other shape: whole, on its own edge colour, so nothing is ever cut off. */
+        var shaped = Math.abs(w / h - 0.8) < 0.05;   /* already 4:5 */   /* already 4:5 */
+        var fill = !!im.closest('.spp-th');   /* the big photo always shows whole, scaled to fit the box */
+        im.style.objectFit = fill ? 'cover' : 'contain';
+        im.style.backgroundColor = plain && !fill ? plain : '';   /* only a plain backdrop is carried to the frame's edges */
+      }
+      if (im.complete && im.naturalWidth) run(); else im.addEventListener('load', run, { once: true });
+    }
     var mb = document.createElement('div');
-    mb.className = 'spp spp-mb'; mb.innerHTML = (photos[0] ? '<span class="m"><img src="' + BASE + esc(photos[0]) + '" alt="" decoding="async"></span>' : '') + '<div class="t"><b></b><span></span></div><a target="_blank" rel="noopener">Enquire</a>';
+    mb.className = 'spp spp-mb'; mb.innerHTML = (photos[0] ? '<span class="m"><img src="' + BASE + esc(photos[0]) + '" alt="" decoding="async"></span>' : '') + '<div class="t"><b></b><span></span></div><a target="_blank" rel="noopener">Ask on WhatsApp</a>';
     document.body.appendChild(mb);
     document.documentElement.classList.add('spp-on');
 
@@ -121,10 +147,17 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(wrap);
 
     /* photographs */
-    var fr = root.querySelector('.spp-fr'), ims = fr.querySelectorAll(':scope>img'), th = root.querySelectorAll('.spp-th button'), ct = root.querySelector('.spp-ct'), i = 0;
-    function go(k) { i = (k + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); }); if (ct) ct.textContent = (i + 1) + ' / ' + n; }
+    var fr = root.querySelector('.spp-fr'), ims = fr.querySelectorAll(':scope>img');
+    [].forEach.call(root.querySelectorAll('.spp-fr>img, .spp-th img'), fit);
+    var th = root.querySelectorAll('.spp-th button'), ct = root.querySelector('.spp-ct'), i = 0;
+    function go(k) { i = (k + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); if (j === i && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); if (ct) ct.textContent = (i + 1) + ' / ' + n; }
     fr.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { go(i + +b.dataset.s); }; });
     th.forEach(function (b) { b.onclick = function () { go(+b.dataset.k); }; });
+    /* the column of thumbnails scrolls with a chevron under it when there are more than fit */
+    var tl = root.querySelector('.spp-th'), dn = root.querySelector('.spp-dn');
+    function more() { if (tl && dn) dn.hidden = tl.scrollHeight <= tl.clientHeight + 2 || getComputedStyle(tl).display === 'none'; }
+    if (dn) dn.onclick = function () { var end = tl.scrollTop + tl.clientHeight >= tl.scrollHeight - 2; tl.scrollTo({ top: end ? 0 : tl.scrollTop + tl.clientHeight * .7, behavior: 'smooth' }); };
+    more(); addEventListener('resize', more); addEventListener('load', more);
     var x0 = null;
     fr.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     fr.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (n > 1 && Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); });
@@ -147,8 +180,10 @@
       var name = s ? (s.label.indexOf(p.name) === 0 ? s.label : p.name + ' (' + s.label + ')') : p.name;
       var opt = [f ? f.name.toLowerCase() : '', m ? m.name.toLowerCase() : ''].filter(Boolean).join(', ');
       var what = name + ' ' + catWord + (opt ? ' in ' + opt : '');
-      root.querySelector('.spp-pick').textContent = 'We’ll reply about the ' + name + (opt ? ' in ' + opt : '') + '.';
-      var u = wa + '?text=' + encodeURIComponent('Hello Maison Éclat, I’m interested in the ' + what + '.');
+      /* "the Retro", but "The Floating Glass" (no doubled "the") */
+      var the = /^the\s/i.test(name) ? '' : 'the ';
+      root.querySelector('.spp-pick').textContent = 'We’ll reply about ' + the + name + (opt ? ' in ' + opt : '') + '.';
+      var u = wa + '?text=' + encodeURIComponent('Hello Maison Éclat, I’m interested in ' + the + what + '.');
       root.querySelector('.spp-go').href = u; mb.querySelector('a').href = u;
       mb.querySelector('b').textContent = name;
       mb.querySelector('.t span').textContent = onReq(price) ? 'Price upon request' : price;
@@ -163,6 +198,17 @@
     var sv = root.querySelector('.spp-sv');
     function svPaint() { var on = false; try { on = (JSON.parse(localStorage.getItem('maison-eclat.saved') || '[]') || []).indexOf(p.slug) > -1; } catch (e) {} sv.classList.toggle('on', on); sv.setAttribute('aria-pressed', on); sv.setAttribute('aria-label', (on ? 'Remove ' : 'Save ') + p.name); }
     svPaint(); sv.addEventListener('click', function () { setTimeout(svPaint, 0); });
+
+    /* showroom: open or closed right now, in Cairo time (Saturday to Thursday, 11:00 to 21:00) */
+    (function () {
+      var el = root.querySelector('.spp-open span'); if (!el) return;
+      var d = new Date(), day = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+      try { var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(d), g = {};
+        f.forEach(function (x) { g[x.type] = x.value; }); day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g.weekday); h = +g.hour + (+g.minute) / 60; } catch (e) {}
+      var open = day !== 5 && h >= 11 && h < 21;
+      el.textContent = open ? 'Open now, until 21:00' : (day !== 5 && h < 11 ? 'Opens today at 11:00' : (day === 4 || day === 5 ? 'Closed now, opens Saturday at 11:00' : 'Closed now, opens tomorrow at 11:00'));
+      root.querySelector('.spp-open').classList.toggle('off', !open);
+    })();
 
     /* the phone bar once the main button has gone by */
     var btn = root.querySelector('.spp-go');

@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 
 <html class="v-t" lang="en">
@@ -262,7 +263,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
 </style>
 <style id="tour-css">
 /* ---- the house tour: a walk through the rooms, driven by the scroll ---- */
-.v-t :is(.d3) .hero3{height:460vh;background:#0d0907}
+.v-t :is(.d3) .hero3{height:680vh;background:#0d0907}   /* desktop: a slower walk, each room holds longer */
 .v-t :is(.d3) .h3-g{position:sticky;top:0;height:100vh;min-height:560px;opacity:var(--xe,1)}
 .v-t :is(.d3) .h3-film{background:#0d0907}
 .v-t :is(.d3) .h3-film::after{display:none}
@@ -327,7 +328,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
 
 
 /* how far into the walk you are: a hairline along the bottom and the room number */
-.tr-pg{position:absolute;left:0;right:0;bottom:0;z-index:4;height:2px;background:rgba(244,239,231,.16);opacity:var(--sk,0);pointer-events:none}
+.tr-pg{display:none!important;position:absolute;left:0;right:0;bottom:0;z-index:4;height:2px;background:rgba(244,239,231,.16);opacity:var(--sk,0);pointer-events:none}
 .tr-pg i{display:block;height:100%;background:#E5D9C8;transform-origin:0 50%;transform:scaleX(var(--pr,0))}
 .tr-ct{position:absolute;right:calc(28px + var(--skw,120px) + 18px);bottom:28px;z-index:4;height:44px;display:flex;align-items:center;font-size:13px;letter-spacing:.14em;color:rgba(244,239,231,.85);font-variant-numeric:tabular-nums;opacity:var(--sk,0);pointer-events:none}
 .tr-ct b{font-weight:500;color:#F4EFE7}
@@ -548,7 +549,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
       var b = document.createElement('button'); b.type = 'button'; b.className = 'tr-skip'; b.textContent = 'Skip intro'; b.tabIndex = -1;
       b.addEventListener('click', jump); o.el.appendChild(b); o.skip = b; b.tabIndex = 0;
       var pg = document.createElement('span'); pg.className = 'tr-pg'; pg.setAttribute('aria-hidden', 'true'); pg.innerHTML = '<i></i>'; o.el.appendChild(pg);
-      var ct = document.createElement('span'); ct.className = 'tr-ct'; ct.setAttribute('aria-hidden', 'true'); o.el.appendChild(ct); o.ct = ct;
+      /* no step counter on the hero */
       requestAnimationFrame(function(){ o.el.style.setProperty('--skw', b.offsetWidth + 'px'); });
     });
     if (tours.length) requestAnimationFrame(tick);
@@ -723,10 +724,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <span aria-hidden="true" class="tr-sh"></span>
 <div class="tr-in"><h1 class="tr-t" id="d3-h1"><span><b>The art of light</b></span></h1></div>
 <ol class="tr-ch">
-<li class="tr-k" data-a=".04" data-b=".15"><span class="tr-n">01 · The garden walk</span><p class="tr-h">Light the way in.</p><p class="tr-s">Uplights and step lights that walk you to the door.</p></li>
-<li class="tr-k" data-a=".19" data-b=".35"><span class="tr-n">02 · The hall</span><p class="tr-h">One lamp changes a corner.</p><p class="tr-s">Table and floor lamps, every one switched on in the showroom.</p></li>
-<li class="tr-k" data-a=".39" data-b=".50"><span class="tr-n">03 · The dining room</span><p class="tr-h">A softer light for dinner.</p><p class="tr-s">Table lamps and appliques that keep the room low and warm.</p></li>
-<li class="tr-k" data-a=".54" data-b=".66"><span class="tr-n">04 · The corridor</span><p class="tr-h">Warm the walls.</p><p class="tr-s">Sconces that guide you from one room to the next.</p></li>
+<li class="tr-k" data-a=".04" data-b=".15"><span class="tr-n">The garden walk</span><p class="tr-h">Light the way in.</p><p class="tr-s">Uplights and step lights that walk you to the door.</p></li>
+<li class="tr-k" data-a=".19" data-b=".35"><span class="tr-n">The hall</span><p class="tr-h">One lamp changes a corner.</p><p class="tr-s">Table and floor lamps, every one switched on in the showroom.</p></li>
+<li class="tr-k" data-a=".39" data-b=".50"><span class="tr-n">The dining room</span><p class="tr-h">A softer light for dinner.</p><p class="tr-s">Table lamps and appliques that keep the room low and warm.</p></li>
+<li class="tr-k" data-a=".54" data-b=".66"><span class="tr-n">The corridor</span><p class="tr-h">Warm the walls.</p><p class="tr-s">Sconces that guide you from one room to the next.</p></li>
 </ol>
 <div class="tr-end"><h2 class="tr-eh"><span><b>The light makes the room.</b></span></h2><div class="tr-bt"><a class="tr-l" href="collection.html">Explore the collection</a></div></div>
 <div aria-hidden="true" class="tr-rl"><i class="tr-fl"></i><span>Garden walk</span><span>Hall</span><span>Dining room</span><span>Corridor</span><span>Living room</span></div>
@@ -802,10 +803,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <span aria-hidden="true" class="tr-sh"></span>
 <div class="tr-in"><h1 class="tr-t"><span><b>The art of light</b></span></h1></div>
 <ol class="tr-ch">
-<li class="tr-k" data-a=".04" data-b=".15"><span class="tr-n">01 · The garden walk</span><p class="tr-h">Light the way in.</p><p class="tr-s">Uplights and step lights that walk you to the door.</p></li>
-<li class="tr-k" data-a=".19" data-b=".35"><span class="tr-n">02 · The hall</span><p class="tr-h">One lamp changes a corner.</p><p class="tr-s">Table and floor lamps, every one switched on in the showroom.</p></li>
-<li class="tr-k" data-a=".39" data-b=".50"><span class="tr-n">03 · The dining room</span><p class="tr-h">A softer light for dinner.</p><p class="tr-s">Table lamps and appliques that keep the room low and warm.</p></li>
-<li class="tr-k" data-a=".54" data-b=".66"><span class="tr-n">04 · The corridor</span><p class="tr-h">Warm the walls.</p><p class="tr-s">Sconces that guide you from one room to the next.</p></li>
+<li class="tr-k" data-a=".04" data-b=".15"><span class="tr-n">The garden walk</span><p class="tr-h">Light the way in.</p><p class="tr-s">Uplights and step lights that walk you to the door.</p></li>
+<li class="tr-k" data-a=".19" data-b=".35"><span class="tr-n">The hall</span><p class="tr-h">One lamp changes a corner.</p><p class="tr-s">Table and floor lamps, every one switched on in the showroom.</p></li>
+<li class="tr-k" data-a=".39" data-b=".50"><span class="tr-n">The dining room</span><p class="tr-h">A softer light for dinner.</p><p class="tr-s">Table lamps and appliques that keep the room low and warm.</p></li>
+<li class="tr-k" data-a=".54" data-b=".66"><span class="tr-n">The corridor</span><p class="tr-h">Warm the walls.</p><p class="tr-s">Sconces that guide you from one room to the next.</p></li>
 </ol>
 <div class="tr-end"><h2 class="tr-eh"><span><b>The light makes</b></span><span><b>the room.</b></span></h2><div class="tr-bt"><a class="tr-l" href="collection.html">Explore the collection</a></div></div>
 <div aria-hidden="true" class="tr-rl"><i class="tr-fl"></i><span>Garden walk</span><span>Hall</span><span>Dining room</span><span>Corridor</span><span>Living room</span></div>
@@ -852,3 +853,5 @@ ph.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedT
 <script defer="" src="phmenu.js"></script>
 </body>
 </html>
+
+</body></html>

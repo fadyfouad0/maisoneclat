@@ -1,6 +1,7 @@
 /* phone menu: the list in a sheet. Takes over the phone menu button only; the desktop menu stays as it was. */
 (function(){
   var CATS = [
+    ['collection.html', 'All pieces'],
     ['chandeliers.html', 'Chandeliers', [['chandeliers.html#baccarat', 'Baccarat']]],
     ['pendants.html', 'Pendants'],
     ['appliques.html', 'Appliques', [['appliques.html#baccarat', 'Baccarat']]],
@@ -44,7 +45,6 @@
         '<div class="pms-gr" aria-hidden="true"><i></i></div>' +
         '<div class="pms-h"><h2 id="pms-t">Collection</h2><button class="pms-x" type="button" data-x><span>Close</span>' + I.x + '</button></div>' +
         '<nav class="pms-b" aria-label="Collection">' + rows +
-          '<a class="pms-all rv" style="--d:8" href="collection.html"' + (here === 'collection.html' ? ' aria-current="page"' : '') + '>Every piece ' + I.arr + '</a>' +
         '</nav>' +
         '<div class="pms-f">' +
           '<button type="button" data-do="search"><span class="pms-o">' + I.search + '</span>Search</button>' +

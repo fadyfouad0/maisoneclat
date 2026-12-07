@@ -65,3 +65,14 @@
 
 /* the gap under "Discover other categories" matches the homepage rhythm before the showroom band */
 .cards .d3 .v2-cat{padding-bottom:0}
+
+/* spacing on the collection and category pages: the filters sit clear of the photo with no rule under them,
+   then one even step down the page (grid, Load more, Discover other categories, the showroom) */
+.cards .d3 .fb .fb-row{padding:32px 0 0;border-top:0;border-bottom:0}
+.cards .d3 section:has(> .d3-grid){padding-bottom:24px!important}
+.cards .d3 .d3-grid{margin-top:16px}
+.cards .d3 .v2-cat{padding-top:96px}
+.cards .d3 .v2-cat + .shb,.cards .d3 .shb{margin-top:120px}
+.cards .ph .fb .fb-row{padding-bottom:0;border-top:0;border-bottom:0}
+.cards .ph .fb{margin-bottom:28px}
+.cards .ph .v2-cat{padding-bottom:24px}
