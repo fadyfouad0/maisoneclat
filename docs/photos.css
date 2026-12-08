@@ -192,7 +192,7 @@ html body .ph .tr .tr-skip{left:50%!important;right:auto!important;transform:tra
 .ph .ph-band{height:auto;margin-top:0;padding:28px 16px 4px;background:none;color:#0d0907}
 .ph .ph-band img,.ph .ph-band::after{display:none}
 .ph .ph-band .ph-in{position:static}
-.ph .ph-band .ph-in h1 sup{color:rgba(13,9,7,.5)}
+.ph .ph-band .ph-in :is(h1,[data-h1]) sup{color:rgba(13,9,7,.5)}
 .ph .ph-band .ph-in p{color:rgba(13,9,7,.6)}
 
 /* phone: "Can't find the right piece?" sits close to the sections around it */
@@ -244,3 +244,55 @@ html body .ph .cr .cr-t b,html body .ph .cr-big .cr-t b{display:block;font-size:
 .ph .st-bulb{top:calc(var(--fs) * .47);width:calc(var(--fs) * .37);height:calc(var(--fs) * .37);margin-left:calc(var(--fs) * -.185);box-shadow:0 0 calc(var(--lit) * 16px) calc(var(--lit) * 5px) rgba(255,214,150,.8)}
 .ph .st-glow{width:110vw;height:64vw;margin-left:-55vw}
 .ph .st-big{margin-top:calc(var(--fs) * .55)}
+
+/* phone "See them in a room": the piece's card sits on the photo, bottom right; the arrows sit halfway down the photo's sides */
+html body .ph .prm-ph{position:relative}
+html body .ph .prm-ar{position:absolute;top:50%;bottom:auto;transform:translateY(-50%);width:44px;height:44px;margin:0;background:rgba(244,239,231,.92);color:#0d0907;border-radius:50%;z-index:5}
+html body .ph .prm-pv{left:12px;right:auto}
+html body .ph .prm-nx{right:12px;left:auto}
+html body .ph .prm-cap{top:auto;bottom:20px;left:20px;right:auto;max-width:calc(100% - 238px)}
+html body .ph .prm-cap b{font-size:19px;line-height:1.1}
+html body .ph .prm-ph .prm-cards{position:absolute;left:auto;right:12px;bottom:12px;width:auto;max-width:190px;margin:0;z-index:6}
+html body .ph .prm-card{align-items:center;gap:10px;padding:10px 14px 10px 10px;background:#F4EFE7;border-radius:4px;box-shadow:0 10px 28px -12px rgba(13,9,7,.6);border:0}
+html body .ph .prm-card.on{display:flex}
+html body .ph .prm-ci{flex:none;width:48px;height:60px;aspect-ratio:auto;border-radius:2px;overflow:hidden;background:#EAE3D8}
+html body .ph .prm-ci img{width:100%;height:100%;object-fit:cover}
+html body .ph .prm-ct{display:flex;flex-direction:column;gap:3px;min-width:0}
+html body .ph .prm-ct em{display:block;font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(13,9,7,.55)}
+html body .ph .prm-ct b{display:block;font-size:15px;font-weight:500;line-height:1.2;letter-spacing:-.01em;margin:0;color:#0d0907}
+html body .ph .prm-ct span{display:block;font-size:12.5px;color:#51302C;text-decoration:none;border:0;padding:0}
+html body .ph .prm-dots{margin-top:16px}
+
+/* phone "Visit the showroom": the shop front without the sign, the words and button centred on it */
+.ph .vs .vs-ph img{object-position:76% 50%}
+.ph .vs .vs-ph::after{background:radial-gradient(90% 70% at 50% 50%,rgba(11,8,6,.62) 0%,rgba(11,8,6,.38) 70%,rgba(11,8,6,.5) 100%)}
+.ph .vs .vs-in{top:50%;bottom:auto;transform:translateY(-50%);text-align:center}
+
+/* ---------- audit fixes ---------- */
+/* anchors land below the sticky bar */
+html{scroll-padding-top:80px}
+@media (max-width:1024px){html{scroll-padding-top:68px}}
+/* the showroom band starts below the bar that follows you down the page */
+@media (min-width:1025px){:is(.d3,.mn) .shb{padding-top:calc(9vw + 62px)}}
+/* All pieces: a lighter shop front, and a deeper shade behind the title */
+:is(.d3,.mn) .ch-ph>img[src*="ecc6c0a2"]{filter:brightness(1.5) saturate(1.05)}
+:is(.d3,.mn) .ch-ph:has(>img[src*="ecc6c0a2"])::after{background:linear-gradient(180deg,rgba(10,7,5,.45) 0%,rgba(10,7,5,.05) 34%,rgba(10,7,5,.35) 62%,rgba(10,7,5,.88) 100%)}
+/* phone, All pieces: a shorter version of the same hero */
+.ph .ph-band.ph-all{position:relative;height:200px;margin:14px 16px 0;padding:0;background:#0b0806;color:#F4EFE7;overflow:hidden}
+.ph .ph-band.ph-all img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;filter:brightness(1.5)}
+.ph .ph-band.ph-all::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,.1) 30%,rgba(10,7,5,.82))}
+.ph .ph-band.ph-all .ph-in{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.ph .ph-band.ph-all .ph-in :is(h1,[data-h1]){margin:0;color:#E5D9C8;font-weight:500;font-size:40px;line-height:.96;letter-spacing:-.05em}
+/* phone cards: the name, then the kind of piece under it */
+.ph .kc-cap{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px}
+.ph .kc-cap span{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.14em}
+/* footer: three columns of the same links on the phone, and one line at the foot */
+.ph .ft .ft-g{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+.ph .ft .ft-g>div:first-child{grid-column:1/-1}
+.ph .ft .ft-b,.d3-base{justify-content:flex-start;gap:0}
+.ph .ft .ft-b span+span::before,.d3-base span+span::before{content:"·";margin:0 8px}
+@media (max-width:1024px){.d3-base{flex-direction:row}}
+/* contact page: tighter spacing around the tiles and before the footer */
+.d3 .ct-w{min-height:170px}
+.d3 .ct-faq{padding-bottom:3.5vw}
+.d3 .ct-faq + footer.d3-foot,.d3 .ct-faq ~ .d3-foot{padding-top:64px}

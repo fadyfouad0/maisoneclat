@@ -52,3 +52,9 @@ html.pms-lock,html.pms-lock body{overflow:hidden}
   .pms-r > a{min-height:56px;font-size:27px}
   .pms-f{padding:16px 22px calc(18px + env(safe-area-inset-bottom,0px))}
 }
+
+/* the same pages as the footer, under the collection */
+.pms-more{flex:none;display:flex;flex-wrap:wrap;gap:10px 20px;padding:14px 18px;border-top:1px solid rgba(0,0,0,.12)}
+.pms-more a{font-size:14.5px;color:#0d0907;text-decoration:none}
+.pms-more a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:600px){.pms-more{padding:16px 28px}}

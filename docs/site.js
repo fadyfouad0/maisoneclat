@@ -947,7 +947,7 @@
     }
 
     /* the phone copy of the same piece */
-    txt($('.ph .pk h1'), p.name);
+    txt($('.ph .pk :is(h1,[data-h1])'), p.name);
     txt($('.ph .pk-mat'), p.mat);
     txt($('.ph .pk-pr b'), p.price);
     txt($('.ph .pk p'), p.blurb || (p.mat + '.'));
@@ -1067,7 +1067,7 @@
       at.parentNode.insertBefore(box, at);
     });
     var hs = $$('.ac-none h1'); hs.forEach(function (h, j) { if (j) { var h2 = document.createElement('h2'); h2.textContent = h.textContent; h.replaceWith(h2); } });
-    $$('.d3 .pb-w, .ph .pk h1').forEach(function (h) { if (h.tagName === 'H1') { var d = document.createElement('p'); d.className = h.className; d.innerHTML = h.innerHTML; h.replaceWith(d); } });
+    $$('.d3 .pb-w, .ph .pk :is(h1,[data-h1])').forEach(function (h) { if (h.tagName === 'H1') { var d = document.createElement('p'); d.className = h.className; d.innerHTML = h.innerHTML; h.replaceWith(d); } });
     /* the row below offers real pieces instead of the template's */
     var row = $('.d3 .pr-g'), td = tplNode('t-card-d');
     if (row && td) { row.innerHTML = ''; DATA.pieces.slice(0, 4).forEach(function (o) { row.appendChild(fillCardD(td.cloneNode(true), o)); }); row.classList.add('seen'); }
@@ -1299,4 +1299,17 @@
     document.querySelectorAll('.ph .sh .hm-all').forEach(function (a) { if (/^See all/.test(a.textContent.trim())) a.textContent = 'See all'; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* the atelier: one more link at the end of the desktop collection row */
+(function(){
+  function add(){
+    [].forEach.call(document.querySelectorAll('.nv-ls'), function(n){
+      if (n.querySelector('a[href$="customize.html"]')) return;
+      var a = document.createElement('a'); a.className = 'nv-b nv-at'; a.href = (window.BASE || '') + 'customize.html'; a.textContent = 'Make your own';
+      if (/customize\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page');
+      n.appendChild(a);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();

@@ -9,15 +9,36 @@
     'Table lamp': ['table-lamps.html', 'Table lamps'], 'Floor lamp': ['floor-lamps.html', 'Floor lamps'], 'Outdoor': ['outdoor.html', 'Outdoor'] };
   var HEX = { red: '#8E3B2F', green: '#5F6B4B', beige: '#CDB894', black: '#141010', white: '#F4F1EC', brown: '#6B4A33', grey: '#8D8A85', gray: '#8D8A85', gold: '#B9975B', brass: '#B08D57', chrome: '#C3C7C9', silver: '#C3C7C9', bronze: '#7A5A3C', blue: '#3E5A78', 'navy blue': '#25324A', orange: '#C8743A', yellow: '#D9B441', mustard: '#C89B2E', pink: '#D9A3A6', burgundy: '#5E1F26', maroon: '#5E1F26', terracotta: '#B5603E', almond: '#E3D3BC', clear: '#E9EEF0', amber: '#C88A3A', smoked: '#6C6862', plum: '#5A3150', 'matte black': '#1c1a18', 'matte bronze': '#6E5641', 'matte white': '#EEEAE4', 'matte gold': '#B39560', 'glossy chrome': '#C3C7C9', 'glossy black': '#141010', 'glossy white': '#F4F1EC', 'glossy green': '#3E5A3A', 'light blue': '#9DB7CF', 'dark plum': '#4A2742', 'dark grey': '#4C4A47', 'light grey': '#BDBAB4', 'grey blue': '#6F8293', 'navy': '#25324A', 'fumé': '#6C6862', 'transparent': '#E9EEF0', 'steel': '#9EA3A6', 'stainless steel': '#B7BBBD', 'smoky grey': '#6C6862', 'smoky gold': '#9C8457', 'blue smoked': '#5D6E80', 'white smoked': '#D9D6D0' };
   var MAP = 'https://www.google.com/maps/search/?api=1&query=Maison%20%C3%89clat%20Cairo';
-  var WM = 'assets/f6eef3b9aefa4bd32516d01c12bb87ef.png';
+  var WM = 'assets/wordmark.png';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function dd(s) { return String(s == null ? '' : s).replace(/Ø\s*/g, 'D'); }
+  /* sizes in the catalogue are in millimetres; say so when no unit is written */
+  function mm(s) { s = String(s == null ? '' : s).trim(); return /\d$/.test(s) && !/(mm|cm|m|in|")$/i.test(s) ? s + ' mm' : s; }
   function onReq(s) { return !s || /request/i.test(s); }
 
   window.ME_catalog().then(function (D) {
     var all = D.pieces || [], p = all.filter(function (x) { return x.slug === slug; })[0];
-    if (p) build(p, all, D.whatsapp || WA);
-  }).catch(function () {});
+    if (p) build(p, all, D.whatsapp || WA); else missing();
+  }).catch(function () { missing(); });
+
+  /* a link to a piece that is not in the catalogue: say so, and point to the collection */
+  function missing() {
+    if (document.querySelector('.spp-nf')) return;
+    var root = document.createElement('div');
+    root.className = 'spp';
+    root.innerHTML = '<main class="spp-main spp-px spp-nf"><div><p class="spp-crm"><a href="' + BASE + 'collection.html">Collection</a></p>'
+      + '<h1>We could not find this piece.</h1><p>It may have left the collection, or the link is not quite right. Everything we show is on the collection page.</p>'
+      + '<a class="spp-go" href="' + BASE + 'collection.html">See all pieces</a></div></main>';
+    document.documentElement.classList.add('spp-on');
+    document.title = 'Piece not found | Maison Éclat';
+    var d3 = document.querySelector('.d3'), ph = document.querySelector('.ph');
+    function place() {
+      var phone = ph && (!d3 || getComputedStyle(d3).display === 'none');
+      var tree = phone ? ph : d3, top = phone ? ph.querySelector('.bar') : d3.querySelector('header') || d3.querySelector('.nv');
+      if (tree && top && top.nextSibling !== root) tree.insertBefore(root, top.nextSibling);
+    }
+    place(); addEventListener('resize', place);
+  }
 
   function priceHTML(s) {
     if (onReq(s)) return '<span>Price</span><b>Upon request</b>';
@@ -26,12 +47,13 @@
   }
 
   function build(p, all, wa) {
+    var cn = document.querySelector('link[rel=canonical]'); if (cn) cn.href = cn.href.split('?')[0] + '?p=' + encodeURIComponent(p.slug);
     var photos = (p.photos && p.photos.length ? p.photos.map(function (o) { return o.u; }) : (p.imgs && p.imgs.length ? p.imgs : [p.img])).filter(Boolean);
     /* light switch: with both a light-off and a light-on photo in Sanity, the light-off one leads the gallery
        and a switch on it turns the light on; pieces without the pair are left exactly as they are */
     var pair = p.on && p.off ? { on: p.on, off: p.off } : null;
     if (pair) photos = [pair.off].concat(photos.filter(function (u) { return u !== pair.off && u !== pair.on; }));
-    var sizes = (p.sizes || []).filter(function (s) { return s && s.label; }).map(function (s) { return { label: dd(s.label), detail: dd(s.detail), price: s.price }; });
+    var sizes = (p.sizes || []).filter(function (s) { return s && s.label; }).map(function (s) { return { label: dd(s.label), detail: mm(dd(s.detail)), price: s.price }; });
     /* colours: each can carry its own photo (from Sanity); older pieces list finishes without one */
     var fins = (p.colours && p.colours.length ? p.colours : (p.finishes || [])).filter(function (f) { return f && f.name; })
       .map(function (f) { return { name: f.name, hex: f.swatch || f.hex || HEX[f.name.toLowerCase()] || '', img: f.image || '' }; });
@@ -51,7 +73,7 @@
     function rows(list) { return list.filter(function (r) { return r && r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join(''); }
     var secs = [];
     var dims = sizes.length > 1 ? sizes.map(function (s) { return [s.label, s.detail]; }) : [];
-    dims = dims.concat((sizes.length === 1 ? [[sizes[0].label, sizes[0].detail]] : []).concat(specs.filter(function (r) { return dimK.test(r.k); }).map(function (r) { return [r.k, r.v]; })));
+    dims = dims.concat((sizes.length === 1 ? [[sizes[0].label, sizes[0].detail]] : []).concat(specs.filter(function (r) { return dimK.test(r.k); }).map(function (r) { return [r.k, mm(dd(r.v))]; })));
     if (dims.length) secs.push(['Dimensions', rows(dims)]);
     var mats = [['Material', matLine]].concat(specs.filter(function (r) { return matK.test(r.k) && r.v !== p.mat; }).map(function (r) { return [r.k, r.v]; }));
     if (fins.length) mats.push(['Colours', fins.map(function (f) { return f.name; }).join(', ')]);
@@ -90,20 +112,20 @@
       + (mtl.length > 1 ? '<div><div class="spp-lab">Material <span class="spp-ml"></span></div><div class="spp-sw spp-mt" role="group" aria-label="Material">'
         + mtl.map(function (m, k) { return mtlPh ? '<button type="button" class="mi" data-k="' + k + '" aria-label="' + esc(m.name) + '"><i style="background-image:url(\'' + BASE + esc(m.img) + '\')"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(m.name) + '</button>'; }).join('') + '</div><p class="spp-dm spp-mn"></p></div>' : '')
       + '<div class="spp-cta"><a class="spp-go" target="_blank" rel="noopener">Ask about it on WhatsApp</a><button type="button" class="pdp-sv spp-sv" data-slug="' + esc(p.slug) + '" aria-pressed="false" aria-label="Save ' + esc(p.name) + '"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"/></svg></button></div><p class="spp-pick"></p>'
-      + '<ul class="spp-facts"><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 4.5h9.5v7.5H1.5zM11 7.5h3.2l2.3 2.5v2h-5.5"/><circle cx="4.5" cy="13.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/></svg><span>Delivered and set up by our team in Cairo. <a href="' + BASE + 'showroom.html">Other cities</a></span></li>'
+      + '<ul class="spp-facts"><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 4.5h9.5v7.5H1.5zM11 7.5h3.2l2.3 2.5v2h-5.5"/><circle cx="4.5" cy="13.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/></svg><span>Delivered and set up by our team in Cairo. For other cities, <a class="spp-oc" href="' + WA + '" target="_blank" rel="noopener">ask us on WhatsApp</a>.</span></li>'
       + '<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 16V7l6-4 6 4v9"/><path d="M7 16v-5h4v5"/></svg><span>Showroom open Sat to Thu, 11:00 to 21:00</span></li></ul>'
-      + '<div class="spp-acc">' + secs.map(function (s, k) { return '<details' + (k === 0 ? ' open' : '') + '><summary>' + s[0] + '<i aria-hidden="true"></i></summary><div class="spp-bd">' + (s[1].indexOf('<p') === 0 || s[1].indexOf('<dl') === 0 ? s[1] : '<dl>' + s[1] + '</dl>') + '</div></details>'; }).join('') + '</div>'
+      + '<div class="spp-acc">' + secs.map(function (s, k) { return '<details><summary>' + s[0] + '<i aria-hidden="true"></i></summary><div class="spp-bd">' + (s[1].indexOf('<p') === 0 || s[1].indexOf('<dl') === 0 ? s[1] : '<dl>' + s[1] + '</dl>') + '</div></details>'; }).join('') + '</div>'
       + '</div></main>'
       + '<section class="spp-rel spp-px" aria-labelledby="spp-rl"><div class="spp-rel-t"><h2 id="spp-rl">More ' + esc(cat[1].toLowerCase()) + '</h2><a href="' + BASE + cat[0] + '">All ' + esc(cat[1].toLowerCase()) + '</a></div><div class="spp-cards">'
       + rel.map(function (x) { return '<a href="' + BASE + 'piece.html?p=' + esc(x.slug) + '"><div class="im"><img src="' + BASE + esc(x.img) + '" alt="" loading="lazy"></div><p>' + esc(x.name) + '</p><small>' + esc(x.mat) + '</small></a>'; }).join('') + '</div></section>'
       + '<section class="spp-shb" aria-labelledby="spp-vs"><img class="spp-shb-ph" src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="" aria-hidden="true" loading="lazy">'
-      + '<div class="spp-shb-top"><img src="' + BASE + 'assets/04d29e2bd0bf024ecdc8126327efef15.jpg" alt="The showroom front at night, lit from inside" loading="lazy"></div><div class="spp-shb-in">'
+      + '<div class="spp-shb-top"><img src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="The showroom front at night, lit from inside" loading="lazy"></div><div class="spp-shb-in">'
       + '<span class="spp-open"><i aria-hidden="true"></i><span></span></span>'
       + '<h2 id="spp-vs">Visit the showroom.</h2><p>No photograph can capture how a lamp warms a room. In our showroom, every piece is lit and shown at full scale. You are welcome any time, no appointment needed.</p>'
       + '<div class="spp-shb-rw"><span>[Street address], Cairo</span><i aria-hidden="true"></i><span>Saturday to Thursday, 11:00–21:00</span></div><a class="spp-pill" href="' + MAP + '" target="_blank" rel="noopener">Get directions</a></div></section>'
       + '<footer class="spp-ft"><div class="spp-ft-t"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Intentional spaces.</p></div>'
-      + '<div><h4>Pages</h4><p><a href="' + BASE + 'collection.html">Collection</a><br><a href="' + BASE + 'showroom.html">Showroom</a><br><a href="' + WA + '?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.') + '" target="_blank" rel="noopener">Request the catalogue</a></p></div>'
-      + '<div><h4>Visit</h4><p>[Street address], Cairo<br>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p>+20 111 186 3064<br>Instagram</p></div></div>'
+      + '<div><h4>Pages</h4><p><a href="' + BASE + 'collection.html">Collection</a><br><a href="' + BASE + 'collection.html#made-to-order">Made to order</a><br><a href="' + BASE + 'customize.html">Make your own</a><br><a href="' + BASE + 'showroom.html">Showroom</a><br><a href="' + WA + '?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.') + '" target="_blank" rel="noopener">Request the catalogue</a></p></div>'
+      + '<div><h4>Visit</h4><p>[Street address], Cairo<br>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br>[hello@maisoneclat.eg]<br>Instagram</p></div></div>'
       + '<span class="spp-wm" role="img" aria-label="Maison Éclat" style="display:block;width:100%;aspect-ratio:1600/228;background:#141010;-webkit-mask:url(' + BASE + WM + ') left center/contain no-repeat;mask:url(' + BASE + WM + ') left center/contain no-repeat"></span>'
       + '<div class="spp-ft-b"><span>© 2026 Maison Éclat</span><span>Cairo</span></div></footer>';
 
@@ -210,7 +232,7 @@
       var the = /^the\s/i.test(name) ? '' : 'the ';
       root.querySelector('.spp-pick').textContent = 'We’ll reply about ' + the + name + (opt ? ' in ' + opt : '') + '.';
       var u = wa + '?text=' + encodeURIComponent('Hello Maison Éclat, I’m interested in ' + the + what + '.');
-      root.querySelector('.spp-go').href = u; mb.querySelector('a').href = u;
+      root.querySelector('.spp-go').href = u; mb.querySelector('a').href = u; var oc = root.querySelector('.spp-oc'); if (oc) oc.href = u;
       mb.querySelector('b').textContent = name;
       mb.querySelector('.t span').textContent = onReq(price) ? 'Price upon request' : price;
     }
