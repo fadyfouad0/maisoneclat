@@ -422,7 +422,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
     var p = v.play(); if (p && p.then) p.then(function(){ v.pause(); }).catch(function(){});
   }
   /* ---- phones: phone browsers often refuse to show a paused video's frames, so the film comes as image sheets ---- */
-  var SH = { n: 113, per: 16, cols: 4, fw: 420, fh: 581, count: 8 };   /* lighter: every third frame, smaller, blended in between */
+  var SH = { n: 113, per: 16, cols: 4, fw: 540, fh: 748, count: 8 };   /* lighter: every third frame, smaller, blended in between */
   function sheets(o){
     o.mode = 'sheet'; o.v.style.display = 'none'; o.v.removeAttribute('src');
     var c = document.createElement('canvas'); c.className = 'tr-c tr-cs'; c.setAttribute('aria-hidden', 'true');
@@ -435,7 +435,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
           var im = new Image(); im.decoding = 'async'; live++;
           im.onload = function(){ o.imgs[si] = im; live--; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); next(); };
           im.onerror = function(){ live--; next(); };
-          im.src = 'assets/tour/m3/s' + ('0' + si).slice(-2) + '.webp';
+          im.src = 'assets/tour/m4/s' + ('0' + si).slice(-2) + '.webp';
         })(order[k++]);
       }
     })();
@@ -455,7 +455,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
     o.ctx.drawImage(f.im, (f.c % SH.cols) * SH.fw, Math.floor(f.c / SH.cols) * SH.fh, SH.fw, SH.fh, (W - w) / 2, (H - h) / 2, w, h);
   }
   function drawSheet(o, f){
-    var r = Math.min(window.devicePixelRatio || 1, 1.5), W = Math.round(o.c.clientWidth * r), H = Math.round(o.c.clientHeight * r);
+    var r = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(o.c.clientWidth * r), H = Math.round(o.c.clientHeight * r);
     if (o.c.width !== W || o.c.height !== H) { o.c.width = W; o.c.height = H; o.last = -1; }
     var x = f * (SH.n - 1), i = Math.floor(x), fr = x - i, key = Math.round(x * 24);
     if (key === o.last) return; o.last = key;
@@ -562,7 +562,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
 <link as="image" href="assets/tour/poster-d.jpg" rel="preload"/>
 <style id="tour-light">
 /* phone walk: lighter and smoother. No moving grain over the frames, the room on its own layer */
-.ph .tr-gr{display:none}
+.tr-gr{display:none}   /* no moving grain over the film on any screen: it read as low quality */
 /* the closing line stays fully hidden until its turn: no tops of letters peeking out of their lines */
 .tr-eh span:first-child b{opacity:var(--e2,0)}
 .tr-eh span:nth-child(n+2) b{opacity:var(--e3,0)}
@@ -749,28 +749,34 @@ html.pl-go .d3 #d3-hero .h3-bar :is(.nv-u,.nv-row){animation:pldrop .9s cubic-be
 /* the header's wordmark waits under the flying one, then takes over in the same frame: no gap, no blink */
 html.pl-wait:not(.pl-land) .d3 #d3-hero .nv-wm{opacity:0}
 html.pl-land .pl-wm{opacity:0;transition:opacity .45s ease!important}
-/* the opening line starts well below its line, so no tops of letters peek out before it rises */
-.tr-t b{transform:translateY(140%)}
+/* the opening line stays fully hidden until it rises, so no tops of letters peek out first */
+.tr-t b{transform:translateY(140%);opacity:0;animation-name:trupo;animation-fill-mode:both}
+@keyframes trupo{from{opacity:0;transform:translateY(105%)}12%{opacity:1}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tr-t b{animation:none;opacity:1;transform:none}}
+/* phones: the same, over the phone bar */
+html.pl-hold .ph *{animation-play-state:paused!important}
+html.pl-wait:not(.pl-land) .ph .bar .wm{opacity:0}
+html.pl-go .ph .bar :is(.ic,.acts){animation:pldrop .9s cubic-bezier(.16,.84,.24,1) .55s both}
+@media (max-width:599px){.pl-wm{width:62vw}}
 /* hold every entrance while the film loads */
 html.pl-hold .d3 *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.pl-f{animation:none}}
 </style>
 <script id="pl-js">
 (function(){
-  if (!window.fetch || !(window.matchMedia && matchMedia('(min-width: 600px)').matches)) return;
-  var root = document.documentElement, U = 'assets/tour/tour-d.mp4', done = false, fin = false, shown = 0;
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.fetch) return;
+  var root = document.documentElement, phone = !(window.matchMedia && matchMedia('(min-width: 600px)').matches);
+  var U = 'assets/tour/tour-d.mp4', done = false, fin = false, shown = 0;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('pl-wait', 'pl-hold', 'pl-used');
-  /* the number eases toward the real progress, so it never jumps */
+  /* the lit part of the wordmark eases toward the real progress, so it never jumps */
   var target = 0, raf = 0;
   function paint(){ raf = 0; shown += (target - shown) * .18; if (Math.abs(target - shown) < .002) shown = target;
-    root.style.setProperty('--plp', shown.toFixed(4));
-    var n = document.querySelector('.pl-n'); if (n) n.textContent = ('00' + Math.round(shown * 100)).slice(-3);
-    if (shown !== target) raf = requestAnimationFrame(paint); }
+    root.style.setProperty('--plp', shown.toFixed(4)); if (shown !== target) raf = requestAnimationFrame(paint); }
   function prog(f){ target = Math.max(target, Math.min(1, f)); if (!raf) raf = requestAnimationFrame(paint); }
   window.ME_plDone = function(){
     if (fin) return; fin = true; prog(1);
-    var wm = document.querySelector('.pl-wm'), to = document.querySelector('.d3 #d3-hero .nv-wm .wm');
+    var wm = document.querySelector('.pl-wm'), to = document.querySelector(phone ? '.ph .bar .wm' : '.d3 #d3-hero .nv-wm .wm');
     setTimeout(function(){
       root.classList.add('pl-lit');
       setTimeout(function(){
@@ -793,6 +799,18 @@ html.pl-hold .d3 *{animation-play-state:paused!important}
       }, still ? 0 : 450);
     }, 380);
   };
+  setTimeout(function(){ window.ME_plDone(); }, 26000);  /* never keep the page closed */
+  if (phone) {
+    /* phones: the walk is eight image sheets; all of them are in before the page opens */
+    var N = 8, got = 0;
+    window.ME_preSheets = [];
+    for (var i = 0; i < N; i++) (function(i){
+      var im = new Image(); im.decoding = 'async';
+      im.onload = im.onerror = function(){ got++; prog(got / N); if (got === N) setTimeout(window.ME_plDone, 120); };
+      im.src = 'assets/tour/m4/s0' + i + '.webp'; window.ME_preSheets[i] = im;
+    })(i);
+    return;
+  }
   window.ME_pre = new Promise(function(res){
     function out(src){ if (done) return; done = true; res(src); }
     setTimeout(function(){ out(U); }, 20000);             /* a very slow line: stream it instead of waiting */
@@ -805,7 +823,6 @@ html.pl-hold .d3 *{animation-play-state:paused!important}
       }); })();
     }).then(function(b){ out(URL.createObjectURL(b)); }).catch(function(){ out(U); });
   });
-  setTimeout(function(){ window.ME_plDone(); }, 26000);  /* never keep the page closed */
 })();
 </script>
 </head>
