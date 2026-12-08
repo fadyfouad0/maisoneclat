@@ -1286,3 +1286,17 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* phone: the name in the bar goes home, and the row links stay short so each heading keeps to one line */
+(function () {
+  var B = window.BASE || '';
+  function go() {
+    document.querySelectorAll('.ph .bar .wm').forEach(function (w) {
+      if (w.closest('a')) return;
+      var a = document.createElement('a'); a.href = B + 'index.html'; a.setAttribute('aria-label', 'Maison \u00c9clat, home'); a.className = 'wm-a';
+      w.parentNode.insertBefore(a, w); a.appendChild(w);
+    });
+    document.querySelectorAll('.ph .sh .hm-all').forEach(function (a) { if (/^See all/.test(a.textContent.trim())) a.textContent = 'See all'; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();

@@ -150,3 +150,97 @@ html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-all,.sv-pill,.spp-pil
 :is(.d3,.ph) .sp-l{transition:opacity .35s ease,transform .55s var(--ez),filter .4s ease!important}
 :is(.d3,.ph) .sp-s.on{transition-delay:.2s!important}
 :is(.d3,.ph) .sp-card.on{transition-delay:.25s!important}
+
+/* phone "Visit the showroom": the lit storefront fills the section; the name, one line of where and when,
+   and one button sit at its foot. Nothing else. */
+.ph .vs{position:relative;height:360px;padding:0!important;overflow:hidden;background:#0b0806}
+.ph .vs .vs-ph{position:absolute;inset:0;height:auto}
+.ph .vs .vs-ph::after{background:linear-gradient(180deg,rgba(11,8,6,.05) 25%,rgba(11,8,6,.86) 100%)}
+.ph .vs .vs-in{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:18px;z-index:2;padding:0}
+.ph .vs .vs-open,.ph .vs .vs-in>p{display:none!important}
+.ph .vs .vs-in h2{margin:0;font-size:34px;line-height:1;letter-spacing:-.045em;color:#E5D9C8}
+.ph .vs .vs-r{display:block!important;margin:8px 0 16px!important;padding:0!important;font-size:14px;line-height:1.45;color:rgba(244,239,231,.8)}
+.ph .vs .vs-r span:last-child{display:none}
+.ph .vs .vs-r span:first-child::after{content:" \00B7  Sat to Thu, 11:00 to 21:00"}
+.ph .vs .sv-acts{display:block;margin:0!important}
+html body .ph .vs :is(.sv-pill,.btn.lt){display:flex!important;width:100%}
+
+/* ---------------- phone ---------------- */
+/* the name in the bar is a link home */
+.ph .bar .wm-a{display:inline-flex;align-items:center;color:inherit}
+/* homepage rows: the heading stays on one line beside a short "See all" */
+.ph .sh{align-items:baseline;flex-wrap:nowrap}
+.ph .sh h2{white-space:nowrap}
+.ph .sh .hm-all{flex:none;white-space:nowrap}
+/* Skip intro: centred at the very bottom of the screen, which follows the browser's own bar as it shows and hides */
+.v-t .ph .ha{height:100dvh}
+html body .ph .tr .tr-skip{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
+/* One switch, and the room is different. */
+.ph .st-b{position:relative;margin-top:64px;padding:0 16px 8px;text-align:center;--lit:0;animation:stlit 4s ease-in-out infinite;overflow:hidden}
+.ph .st-cord{display:block;width:1px;height:56px;margin:0 auto;background:#000}
+.ph .st-lamp{position:relative;width:96px;height:58px;margin:0 auto}
+.ph .st-shade{position:absolute;left:0;top:0;z-index:1;display:block;width:96px;height:45px;border-radius:48px 48px 5px 5px;background:#33251A}
+.ph .st-bulb{position:absolute;z-index:0;left:50%;top:32px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:color-mix(in srgb,#fff4dc calc(var(--lit) * 100%),#9d927f);box-shadow:0 0 calc(var(--lit) * 26px) calc(var(--lit) * 8px) rgba(255,214,150,.8)}
+.ph .st-glow{position:absolute;left:50%;top:10px;z-index:0;width:150vw;height:90vw;margin-left:-75vw;background:radial-gradient(closest-side,rgba(255,206,140,.5),rgba(255,206,140,.12) 55%,rgba(255,206,140,0) 100%);pointer-events:none;opacity:var(--lit)}
+.ph .st-big{position:relative;margin:26px 0 0;font-weight:500;font-size:11vw;line-height:1;letter-spacing:-.05em;color:color-mix(in srgb,#000 calc(var(--lit) * 100%),#cfc5b8)}
+.ph .st-big .mu{opacity:.45}
+@media (prefers-reduced-motion:reduce){.ph .st-b{animation:none;--lit:1}}
+/* Browse by category: smaller cards */
+.ph .cr-big .cr-c{width:46vw;max-width:200px}
+.ph .cr-big .cr-t b{font-size:17px}
+/* category pages: no cover photo, just the name */
+.ph .ph-band{height:auto;margin-top:0;padding:28px 16px 4px;background:none;color:#0d0907}
+.ph .ph-band img,.ph .ph-band::after{display:none}
+.ph .ph-band .ph-in{position:static}
+.ph .ph-band .ph-in h1 sup{color:rgba(13,9,7,.5)}
+.ph .ph-band .ph-in p{color:rgba(13,9,7,.6)}
+
+/* phone: "Can't find the right piece?" sits close to the sections around it */
+.ph .v2-cat{padding-bottom:0}
+.ph .ph-ask{padding:16px 16px 16px}
+.ph .ph-ask + .vs{margin-top:0}
+
+/* phone: "One switch, and the room is different." on the page's beige with the desktop lamp; the words on two lines */
+.ph .st-big{margin:26px auto 0;font-size:min(8.6vw,36px);line-height:1.02}
+.ph .st-big br{display:block}
+.ph .st-b{overflow:visible;overflow-x:clip}
+
+/* phone card hearts: the same centred heart in its circle on every page */
+.ph .pc-sv>span{display:grid;place-items:center}
+.ph .pc-sv svg{display:block;width:17px;height:17px}
+
+/* phone "Can't find the right piece?": both actions full width and stacked, the main one on top */
+.ph .ph-ask-in{padding:24px 20px 20px}
+.ph .ph-ask p{margin:10px 0 20px}
+html body .ph .ph-ask .ph-ask-go{display:flex!important;width:100%}
+.ph .ph-ask .ph-ask-all{display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin:10px 0 0;padding:0;border-radius:999px;box-shadow:inset 0 0 0 1px #51302C;color:#51302C;font-size:15px;font-weight:500;text-decoration:none;box-sizing:border-box}
+.ph .ph-ask .ph-ask-all:active{background:rgba(81,48,44,.08)}
+
+/* phone "Discover other categories": round photos in a row with the name under each, swiped sideways */
+html body .ph .v2-cat .v2-tr{gap:12px;padding-bottom:4px}
+html body .ph .v2-cat .v2-cc{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:10px;aspect-ratio:auto;overflow:visible;background:none;color:#0d0907}
+html body .ph .v2-cat .v2-cc::after{display:none}
+html body .ph .v2-cat .v2-cc img{position:static;width:84px;height:84px;border-radius:50%;object-fit:cover;background:#EAE3D8;box-shadow:0 0 0 1px rgba(13,9,7,.08);transform:none}
+html body .ph .v2-cat .v2-cat-t{position:static;text-align:center}
+html body .ph .v2-cat .v2-cat-t b{font-size:13.5px;font-weight:500;letter-spacing:0;line-height:1.2}
+html body .ph .v2-cat .v2-cat-t span{display:none}
+html body .ph .v2-cat .v2-cat-h{margin-bottom:16px}
+
+/* phone: every "browse by category" row uses the round photos (option C), bigger */
+html body .ph .v2-cat .v2-cc{flex:0 0 108px}
+html body .ph .v2-cat .v2-cc img{width:108px;height:108px}
+html body .ph .cr,html body .ph .cr.cr-big{gap:14px;padding:0 16px 4px}
+html body .ph .cr .cr-c,html body .ph .cr-big .cr-c{width:108px;max-width:none;height:auto;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:visible;background:none;color:#0d0907}
+html body .ph .cr .cr-c::after{display:none}
+html body .ph .cr .cr-c img{position:static;width:108px;height:108px;border-radius:50%;object-fit:cover;background:#EAE3D8;box-shadow:0 0 0 1px rgba(13,9,7,.08);transform:none}
+html body .ph .cr .cr-t,html body .ph .cr-big .cr-t{position:static;text-align:center}
+html body .ph .cr .cr-t b,html body .ph .cr-big .cr-t b{display:block;font-size:14px;font-weight:500;letter-spacing:0;line-height:1.2}
+
+/* phone: the lamp above "One switch…" in the same proportion to the words as on desktop (shade about 1.4× the type size) */
+.ph .st-b{--fs:min(8.6vw,36px)}
+.ph .st-cord{height:calc(var(--fs) * 1.1)}
+.ph .st-lamp{width:calc(var(--fs) * 1.4);height:calc(var(--fs) * .84)}
+.ph .st-shade{width:100%;height:calc(var(--fs) * .65);border-radius:calc(var(--fs) * .7) calc(var(--fs) * .7) 3px 3px}
+.ph .st-bulb{top:calc(var(--fs) * .47);width:calc(var(--fs) * .37);height:calc(var(--fs) * .37);margin-left:calc(var(--fs) * -.185);box-shadow:0 0 calc(var(--lit) * 16px) calc(var(--lit) * 5px) rgba(255,214,150,.8)}
+.ph .st-glow{width:110vw;height:64vw;margin-left:-55vw}
+.ph .st-big{margin-top:calc(var(--fs) * .55)}

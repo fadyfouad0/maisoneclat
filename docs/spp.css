@@ -248,3 +248,17 @@ html body .spp .spp-sv:hover{border-color:#51302C!important;background:rgba(81,4
 /* a shorter step from the piece to "More ..." */
 @media (min-width:901px){.spp-main{padding-bottom:32px}.spp .spp-rel{padding-top:64px}}
 @media (max-width:900px){.spp .spp-rel{padding-top:48px}}
+
+/* phone "Visit the showroom": the same storefront section as the rest of the site */
+@media (max-width:900px){
+  .spp-shb{height:360px}
+  .spp-shb-top{position:absolute;inset:0;height:100%}
+  .spp-shb-top::after{background:linear-gradient(180deg,rgba(11,8,6,.05) 25%,rgba(11,8,6,.86) 100%)}
+  .spp-shb-in{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:18px;z-index:2;padding:0}
+  .spp .spp-open,.spp-shb-in>p{display:none!important}
+  .spp-shb h2{margin:0;font-size:34px;line-height:1;color:var(--spp-ecru)}
+  .spp-shb-rw{display:block;margin:8px 0 16px;padding:0;font-size:14px;line-height:1.45;color:rgba(244,239,231,.8)}
+  .spp-shb-rw span:last-child{display:none}
+  .spp-shb-rw span:first-child::after{content:" \00B7  Sat to Thu, 11:00 to 21:00"}
+  .spp .spp-pill{width:100%;margin-top:0}
+}
