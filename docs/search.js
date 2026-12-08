@@ -4,7 +4,7 @@
   var BASE = window.BASE || '', PIECES = [], root, scrim, input, body, lastFocus, kb = -1, timer;
   var RKEY = 'me.recent', QKEY = 'me.q';
   var SUGGEST = ['Chandeliers', 'Alabaster', 'Crystal', 'Brass', 'Travertine', 'Appliques', 'Baccarat'];
-  var LB = { 'new': 'New', show: 'In the showroom', order: 'Made to order', last: 'Last piece' };
+  var LB = { 'new': 'New', show: 'On display', order: 'In stock', last: 'Last piece' };
   var ICON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="7" r="5.2"/><path d="M10.8 10.8 15 15"/></svg>';
   var ARR = '<svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 5h15M11 1l4 4-4 4"/></svg>';
   var X = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2l10 10M12 2 2 12"/></svg>';
@@ -32,7 +32,7 @@
     var href = BASE + (p.href || ('piece.html?p=' + p.slug));
     return '<a class="srp-c rv ' + (cls || '') + '" style="--d:' + i + '" href="' + href + '">'
       + '<span class="srp-t">' + (LB[p.label] ? '<span class="srp-lb">' + LB[p.label] + '</span>' : '') + '<img alt="" loading="lazy" decoding="async" class="rp' + (p.fit === 'contain' ? ' rpc' : '') + '" style="background-color:' + esc(p.bg || '') + '" src="' + BASE + esc(p.img) + '"></span>'
-      + '<b>' + mark(p.name, q) + '</b><small>' + esc(p.mat) + '</small><em>' + esc(p.price) + '</em></a>';
+      + '<b>' + mark(p.name, q) + '</b><small>' + esc(p.cat) + '</small><em>' + esc(p.price) + '</em></a>';
   }
 
   function build() {

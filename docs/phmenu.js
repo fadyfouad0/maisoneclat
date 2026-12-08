@@ -10,7 +10,7 @@
     ['outdoor.html', 'Outdoor']
   ];
   /* the same pages as the footer */
-  var MORE = [['collection.html#made-to-order', 'Made to order'], ['customize.html', 'Make your own'], ['showroom.html', 'Showroom'], [WA_C(), 'Request the catalogue', 1]];
+  var MORE = [['collection.html#in-stock', 'In stock'], ['customize.html', 'Make your own'], ['showroom.html', 'Showroom'], [WA_C(), 'Request the catalogue', 1]];
   function WA_C(){ return 'https://wa.me/201111863064?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.'); }
   var WA = 'https://wa.me/201111863064';
   var phone = window.matchMedia('(max-width: 1024px)');

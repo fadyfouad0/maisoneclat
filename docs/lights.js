@@ -28,7 +28,7 @@
 
 
   /* ---------------------------------------------------------------- the filter bar (option B) */
-  var AVN = { 'New': 'new', 'In the showroom': 'show', 'Made to order': 'order', 'Last piece': 'last' };
+  var AVN = { 'New': 'new', 'On display': 'show', 'In stock': 'order', 'Last piece': 'last' };
   var GROUPS = [['av', 'Availability'], ['mat', 'Material'], ['clr', 'Colour']];
   var SW = { Amber: '#c8873a', Black: '#141414', Blue: '#3e5f8a', Brown: '#6b4a32', Clear: 'clear', Gold: '#c9a24a', Green: '#5d7a4f', Natural: '#cbb48f', Red: '#a8322d', Silver: '#c3c3c3', Smoke: '#6e6a66', White: '#ffffff', Yellow: '#e3c33a' };
   var DN = '<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
@@ -104,7 +104,7 @@
     F = window.ME_filter; if (!F) return;
     load();
     /* a link from the homepage (collection.html#new, #in-the-showroom) arrives with that availability picked in the bar */
-    var HAV = { 'new': 'new', 'in-the-showroom': 'show', 'made-to-order': 'order', 'last-piece': 'last' }[(location.hash || '').slice(1)];
+    var HAV = { 'new': 'new', 'on-display': 'show', 'in-stock': 'order', 'in-the-showroom': 'show', 'made-to-order': 'order', 'last-piece': 'last' }[(location.hash || '').slice(1)];
     if (HAV) { F.state.av = 'All'; F.state.multi.av = [HAV]; F.state.multi.mat = []; F.state.multi.clr = []; save(); }
     var cf = document.querySelector('.d3 section.cf');
     if (cf) { var d = build(false); cf.parentNode.insertBefore(d.el, cf); bars.push(d); }

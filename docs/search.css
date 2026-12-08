@@ -86,3 +86,6 @@
    The field stays in the page, hidden, so "See all results" can still filter the grid. */
 .d3 .sh-find{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;margin:0!important;border:0!important}
 .d3 .sh-tools{border-bottom:0!important;padding:0!important}
+
+/* descenders (g, y, p) were cut off by the tight line box */
+.srp-q{line-height:1.3;padding:0 0 .08em;overflow:visible}

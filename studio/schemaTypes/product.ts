@@ -7,6 +7,8 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
    Price stays a number and availability keeps its full-text values, because the current site reads them that way. */
 
 export const AVAILABILITY = ['New', 'In the showroom', 'Made to order', 'Last piece']
+/* the stored values stay the same; the site and the Studio show them as On display and In stock */
+const AVAILABILITY_LIST = [{title: 'New', value: 'New'}, {title: 'On display', value: 'In the showroom'}, {title: 'In stock', value: 'Made to order'}, {title: 'Last piece', value: 'Last piece'}]
 
 /* the shades the "Colour" filter on the collection pages offers */
 const FILTER_COLOURS = ['Clear', 'White', 'Black', 'Gold', 'Silver', 'Brown', 'Natural', 'Amber', 'Smoke', 'Red', 'Green', 'Blue', 'Yellow']
@@ -82,7 +84,7 @@ export const product = defineType({
       type: 'string',
       group: 'main',
       description: 'Shows as a label on the card, drives the filters and the homepage rows.',
-      options: {list: AVAILABILITY, layout: 'radio'},
+      options: {list: AVAILABILITY_LIST, layout: 'radio'},
     }),
     defineField({name: 'statement', title: 'Statement piece', type: 'boolean', group: 'main', initialValue: false}),
     defineField({

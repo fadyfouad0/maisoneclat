@@ -288,8 +288,8 @@
   function phoneView() { var p = $('.ph'); return !!(p && p.offsetParent !== null && getComputedStyle(p).display !== 'none'); }
   function hasGrid() { return PAGE === 'collection' || !!CAT_OF_PAGE[PAGE]; }
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var LB = { 'new': ['New', 'lb-new'], 'show': ['In the showroom', 'lb-show'],
-             'order': ['Made to order', 'lb-order'], 'last': ['Last piece', 'lb-last'] };
+  var LB = { 'new': ['New', 'lb-new'], 'show': ['On display', 'lb-show'],
+             'order': ['In stock', 'lb-order'], 'last': ['Last piece', 'lb-last'] };
   var state = { q: '', av: 'All', mat: 'All', clr: 'All', sort: 'feat', col: '', multi: { av: [], mat: [], clr: [] } };
 
   function priceOf(p) {
@@ -308,7 +308,7 @@
       if (hay.indexOf(q) === -1) return false;
     }
     if (state.av !== 'All') {
-      var want = { 'New': 'new', 'In the showroom': 'show', 'Made to order': 'order', 'Last piece': 'last' }[state.av];
+      var want = { 'New': 'new', 'On display': 'show', 'In stock': 'order', 'Last piece': 'last' }[state.av];
       if (want && p.label !== want) return false;
     }
     if (state.mat !== 'All' && tokens(p.mat).indexOf(state.mat.toLowerCase()) === -1) return false;
@@ -492,7 +492,7 @@
     var o = {}; pool().forEach(function (p) { tokens(p[key]).forEach(function (m) { o[m.charAt(0).toUpperCase() + m.slice(1)] = 1; }); });
     return Object.keys(o).sort();
   }
-  var AVC = { 'New': 'new', 'In the showroom': 'show', 'Made to order': 'order', 'Last piece': 'last' };
+  var AVC = { 'New': 'new', 'On display': 'show', 'In stock': 'order', 'Last piece': 'last' };
   var GROUPS = [['av', 'Availability'], ['mat', 'Material'], ['clr', 'Colour']];
   /* filters only offer what the catalogue can answer, in one order: availability, material, colour */
   function tidyFilters() {
@@ -595,7 +595,7 @@
     /* a link can arrive with a filter already chosen */
     var h = (location.hash || '').slice(1);
     if (/^(baccarat)$/.test(h) && $('.ct-tabs a[href="#' + h + '"]')) state.col = h;
-    var AV = { 'new': 'New', 'in-the-showroom': 'In the showroom', 'made-to-order': 'Made to order', 'last-piece': 'Last piece' };
+    var AV = { 'new': 'New', 'on-display': 'On display', 'in-stock': 'In stock', 'in-the-showroom': 'On display', 'made-to-order': 'In stock', 'last-piece': 'Last piece' };
     if (AV[h]) {
       state.av = AV[h];
       $$('.sh-av button, .cf-c').forEach(function (o) {
@@ -865,7 +865,7 @@
 
     /* the availability line said "On display in our showroom" for every piece */
     var AVL = { show: ['On display in our showroom', ''], last: ['The last one, on display now', ''], 'new': ['New in. Ask us when it will be on display', 'ask'],
-                order: ['Made to order. Ask us for the lead time', 'order'] }[p.label] || ['Ask us whether it is on display', 'ask'];
+                order: ['In stock. Ask us about delivery', 'order'] }[p.label] || ['Ask us whether it is on display', 'ask'];
     $$('.d3 .fl-k, .ph .pfl-k').forEach(function (k) {
       var dot = $('i', k);
       k.textContent = AVL[0]; if (dot) k.insertBefore(dot, k.firstChild);
