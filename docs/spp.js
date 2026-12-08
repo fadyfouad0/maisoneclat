@@ -126,7 +126,7 @@
       + '<footer class="spp-ft"><div class="spp-ft-t"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Intentional spaces.</p></div>'
       + '<div><h4>Pages</h4><p><a href="' + BASE + 'collection.html">Collection</a><br><a href="' + BASE + 'collection.html#in-stock">In stock</a><br><a href="' + BASE + 'customize.html">Make your own</a><br><a href="' + BASE + 'showroom.html">Showroom</a><br><a href="' + WA + '?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.') + '" target="_blank" rel="noopener">Request the catalogue</a></p></div>'
       + '<div><h4>Visit</h4><p>[Street address], Cairo<br>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br>[hello@maisoneclat.eg]<br>Instagram</p></div></div>'
-      + '<span class="spp-wm" role="img" aria-label="Maison Éclat" style="display:block;width:100%;aspect-ratio:1600/228;background:#141010;-webkit-mask:url(' + BASE + WM + ') left center/contain no-repeat;mask:url(' + BASE + WM + ') left center/contain no-repeat"></span>'
+      + '<span class="spp-wm" role="img" aria-label="Maison Éclat" style="display:block;width:100%;aspect-ratio:1600/228;background:#421A1A;-webkit-mask:url(' + BASE + WM + ') left center/contain no-repeat;mask:url(' + BASE + WM + ') left center/contain no-repeat"></span>'
       + '<div class="spp-ft-b"><span>© 2026 Maison Éclat</span><span>Cairo</span></div></footer>';
 
     var root = document.createElement('div');

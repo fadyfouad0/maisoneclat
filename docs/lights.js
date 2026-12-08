@@ -19,7 +19,37 @@
     var sv = node.querySelector('.pc-sv');   /* phone: keep the heart still while the photographs swipe */
     if (sv && sv.parentNode === wrap) { node.style.position = 'relative'; node.insertBefore(sv, wrap.nextSibling); }
     node.classList.add('kc2'); node.classList.remove('pdk');
+    lightSwitch(node, wrap, im, p);
   };
+
+  /* light switch on the card: only for pieces with a light-off and a light-on photo in Sanity.
+     The light-off photo shows first; the switch fades the lit one in. Others stay as they are. */
+  var BULB = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 1.8a4.2 4.2 0 0 0-2.4 7.65c.5.36.8.9.8 1.5v.55h3.2v-.55c0-.6.3-1.14.8-1.5A4.2 4.2 0 0 0 8 1.8z"/><path d="M6.4 13.4h3.2M6.9 14.9h2.2"/></svg>';
+  function small(u) { return /[?&]w=\d+/.test(u) ? u.replace(/([?&]w=)\d+/, '$11000') : u; }
+  function lightSwitch(node, wrap, im, p) {
+    if (!p.on || !p.off || node.querySelector('.kc-lsw')) return;
+    if (window.ME_set) window.ME_set(im, small(p.off)); else im.src = small(p.off);
+    var lit = document.createElement('img');
+    var phone = getComputedStyle(wrap).overflowX === 'auto' || wrap.classList.contains('pc-m');
+    lit.className = phone ? 'kc-lit' : 'rp kc-lit'; lit.alt = ''; lit.loading = 'lazy'; lit.decoding = 'async'; lit.src = small(p.on);
+    wrap.insertBefore(lit, im.nextSibling);
+    var sw = document.createElement('span');
+    sw.className = 'kc-lsw'; sw.setAttribute('role', 'switch'); sw.setAttribute('tabindex', '0'); sw.setAttribute('aria-checked', 'false');
+    sw.setAttribute('aria-label', 'Turn on the light of ' + p.name);
+    sw.innerHTML = BULB + '<span class="tk"><i></i></span>';
+    function flip(e) {
+      e.preventDefault(); e.stopPropagation();
+      var on = !node.classList.contains('lit');
+      node.classList.toggle('lit', on); sw.setAttribute('aria-checked', String(on));
+      sw.setAttribute('aria-label', (on ? 'Turn off' : 'Turn on') + ' the light of ' + p.name);
+    }
+    sw.addEventListener('click', flip);
+    sw.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') flip(e); });
+    /* the switch sits on a still layer the size of the photograph (on phones the photographs swipe under it) */
+    var lay = document.createElement('span'); lay.className = 'kc-lay'; lay.appendChild(sw);
+    if (phone) { node.style.position = 'relative'; node.insertBefore(lay, wrap.nextSibling); } else wrap.appendChild(lay);
+    node.classList.add('has-lsw');
+  }
   document.addEventListener('scroll', function (e) {
     var m = e.target; if (!m.classList || !m.querySelector) return;
     var d = m.querySelectorAll(':scope > .kd i'); if (d.length < 2) return;

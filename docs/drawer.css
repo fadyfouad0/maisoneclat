@@ -12,7 +12,7 @@
 :is(.sv-b,.pc-sv,.gal-sv){background:none!important;box-shadow:none!important;border:0!important;outline:none}
 :is(.sv-b,.pc-sv,.gal-sv)::before,:is(.sv-b,.pc-sv,.gal-sv)::after{display:none!important}
 :is(.sv-b,.pc-sv,.gal-sv) svg path{fill:transparent!important;stroke:currentColor!important;stroke-width:1.25;transition:fill .25s ease,stroke .25s ease}
-:is(.sv-b,.pc-sv,.gal-sv)[aria-pressed="true"] svg path,:is(.sv-b,.pc-sv,.gal-sv).on svg path{fill:#51302C!important;stroke:#51302C!important}
+:is(.sv-b,.pc-sv,.gal-sv)[aria-pressed="true"] svg path,:is(.sv-b,.pc-sv,.gal-sv).on svg path{fill:#421A1A!important;stroke:#421A1A!important}
 :is(.sv-b,.pc-sv,.gal-sv)[aria-pressed="true"] svg,:is(.sv-b,.pc-sv,.gal-sv).on svg{animation:svpop .45s cubic-bezier(.16,.84,.24,1)}
 :is(.sv-b,.pc-sv,.gal-sv):focus-visible{outline:1.5px solid #000!important;outline-offset:2px;border-radius:50%}
 @keyframes svpop{0%{transform:scale(1)}35%{transform:scale(1.28)}100%{transform:scale(1)}}
@@ -29,7 +29,7 @@
 .svd a{color:inherit;text-decoration:none}
 .svd-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:26px 28px 20px;border-bottom:1px solid rgba(0,0,0,.12)}
 .svd-h h2{margin:0;font-weight:500;font-size:26px;line-height:1;letter-spacing:-.035em}
-.svd-h h2 sup{margin-left:5px;font-size:13px;font-weight:400;letter-spacing:0;color:#51302C;vertical-align:1.1em;font-variant-numeric:tabular-nums}
+.svd-h h2 sup{margin-left:5px;font-size:13px;font-weight:400;letter-spacing:0;color:#421A1A;vertical-align:1.1em;font-variant-numeric:tabular-nums}
 .svd-x{font-size:13.5px;color:rgba(0,0,0,.55)}
 .svd-x:hover{color:#000}
 .svd-l{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 28px}
@@ -38,7 +38,7 @@
 .svd-t{position:relative;display:block;aspect-ratio:4 / 5;background:#EDE6DB}
 .svd-t img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}
 .svd-r a.svd-n{display:block;font-weight:500;font-size:17px;letter-spacing:-.015em;line-height:1.25}
-.svd-r a.svd-n:hover{color:#51302C}
+.svd-r a.svd-n:hover{color:#421A1A}
 .svd-m{display:block;margin-top:2px;font-size:13.5px;color:rgba(0,0,0,.5)}
 .svd-p{display:block;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
 .svd .svd-rm{display:inline-block;margin-top:10px;font-size:13px;color:rgba(0,0,0,.5);border-bottom:1px solid transparent;padding-bottom:1px}
@@ -81,7 +81,7 @@
 .svd-hb{display:flex;align-items:baseline;gap:18px}
 .svd .svd-cl{font-size:13.5px;color:rgba(0,0,0,.55);border-bottom:1px solid transparent;padding-bottom:1px}
 .svd .svd-cl:hover{color:#000;border-bottom-color:currentColor}
-.svd .svd-cl.sure{color:#51302C;border-bottom-color:currentColor}
+.svd .svd-cl.sure{color:#421A1A;border-bottom-color:currentColor}
 .svd-cl[hidden]{display:none}
 html .svp-im{overflow:hidden}
 .svp-im img,:is(.d3,.mn,.sv-bar) .svp-im img{left:0;top:0;width:100%;height:100%;object-fit:cover}
@@ -96,9 +96,9 @@ html .svp-im{overflow:hidden}
 .svd-si img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,.84,.24,1)}
 .svd-sc:hover .svd-si img{transform:scale(1.04)}
 .svd .svd-lk{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(244,239,231,.92);color:#000}
-.svd .svd-lk.on svg path{fill:#51302C;stroke:#51302C}
+.svd .svd-lk.on svg path{fill:#421A1A;stroke:#421A1A}
 .svd .svd-lk.on svg{animation:svpop .45s cubic-bezier(.16,.84,.24,1)}
 .svd-sn{display:block;margin-top:10px;font-size:14.5px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
-.svd-sn:hover{color:#51302C}
+.svd-sn:hover{color:#421A1A}
 .svd-sm{display:block;margin-top:2px;font-size:12.5px;color:rgba(0,0,0,.5)}
 .svd-e{padding:36px 0 30px}

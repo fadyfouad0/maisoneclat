@@ -100,7 +100,7 @@
 
 /* F  bordeaux window: the film comes through in the house red */
 .v-f .hf-m{-webkit-backdrop-filter:brightness(2) grayscale(1);backdrop-filter:brightness(2) grayscale(1)}
-.v-f .hf-m::before{content:"";position:absolute;inset:0;background:#51302C;mix-blend-mode:multiply;opacity:.92}
+.v-f .hf-m::before{content:"";position:absolute;inset:0;background:#421A1A;mix-blend-mode:multiply;opacity:.92}
 .v-f .hf-f::after{border-color:#E5D9C8}
 /* G  A inverted: the film at full light, the window dark */
 .v-g :is(.d3) .h3-film video#d3-v,.v-g .ph .ha video.ha-v{filter:brightness(1.18) saturate(.95) contrast(1.03)}
@@ -269,7 +269,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
 .v-t :is(.d3) .h3-film::after{display:none}
 .v-t :is(.d3) .h3-bar{z-index:6;opacity:calc(1 - var(--xd,0));animation:trdrop 1s cubic-bezier(.16,.84,.24,1) .5s both}
 .v-t :is(.d3) .h3-bar .nv-wm{visibility:visible}
-.v-t .ph .ha-sc{position:relative;height:460svh;margin-top:-56px;background:#0d0907}
+.v-t .ph .ha-sc{position:relative;height:330svh;margin-top:-56px;background:#0d0907}
 .v-t .ph .ha{position:sticky;top:0;margin-top:0;height:100svh;min-height:560px;max-height:none;opacity:var(--xe,1)}
 .v-t .ph .ha::after{display:none}
 
@@ -413,14 +413,16 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
     var v = o.v;
     v.muted = true; v.playsInline = true;
     v.poster = 'assets/tour/poster-' + set + '.jpg';
-    v.src = 'assets/tour/tour-' + set + '.mp4';
     v.addEventListener('loadedmetadata', function(){ o.dur = v.duration || 0; });
-    v.addEventListener('loadeddata', function(){ o.el.classList.add('tr-ok'); });
+    v.addEventListener('loadeddata', function(){ o.el.classList.add('tr-ok'); o.t0 = performance.now(); if (window.ME_plDone) setTimeout(window.ME_plDone, 60); });
+    v.addEventListener('error', function(){ if (/^blob:/.test(v.src)) { v.src = 'assets/tour/tour-' + set + '.mp4'; } else if (window.ME_plDone) window.ME_plDone(); });
+    if (window.ME_pre) window.ME_pre.then(function(src){ v.src = src; var p = v.play(); if (p && p.then) p.then(function(){ v.pause(); }).catch(function(){}); });
+    else v.src = 'assets/tour/tour-' + set + '.mp4';
     /* some phones only decode after a play call: start and stop at once */
     var p = v.play(); if (p && p.then) p.then(function(){ v.pause(); }).catch(function(){});
   }
   /* ---- phones: phone browsers often refuse to show a paused video's frames, so the film comes as image sheets ---- */
-  var SH = { n: 337, per: 30, cols: 6, fw: 520, fh: 720, count: 12 };
+  var SH = { n: 113, per: 16, cols: 4, fw: 420, fh: 581, count: 8 };   /* lighter: every third frame, smaller, blended in between */
   function sheets(o){
     o.mode = 'sheet'; o.v.style.display = 'none'; o.v.removeAttribute('src');
     var c = document.createElement('canvas'); c.className = 'tr-c tr-cs'; c.setAttribute('aria-hidden', 'true');
@@ -433,7 +435,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
           var im = new Image(); im.decoding = 'async'; live++;
           im.onload = function(){ o.imgs[si] = im; live--; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); next(); };
           im.onerror = function(){ live--; next(); };
-          im.src = 'assets/tour/m2/s' + ('0' + si).slice(-2) + '.webp';
+          im.src = 'assets/tour/m3/s' + ('0' + si).slice(-2) + '.webp';
         })(order[k++]);
       }
     })();
@@ -453,13 +455,13 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
     o.ctx.drawImage(f.im, (f.c % SH.cols) * SH.fw, Math.floor(f.c / SH.cols) * SH.fh, SH.fw, SH.fh, (W - w) / 2, (H - h) / 2, w, h);
   }
   function drawSheet(o, f){
-    var r = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(o.c.clientWidth * r), H = Math.round(o.c.clientHeight * r);
+    var r = Math.min(window.devicePixelRatio || 1, 1.5), W = Math.round(o.c.clientWidth * r), H = Math.round(o.c.clientHeight * r);
     if (o.c.width !== W || o.c.height !== H) { o.c.width = W; o.c.height = H; o.last = -1; }
-    var x = f * (SH.n - 1), i = Math.floor(x), fr = x - i, key = Math.round(x * 8);
+    var x = f * (SH.n - 1), i = Math.floor(x), fr = x - i, key = Math.round(x * 24);
     if (key === o.last) return; o.last = key;
     o.ctx.imageSmoothingEnabled = true; o.ctx.imageSmoothingQuality = 'high';
     blit(o, i, 1);
-    if (fr > .06 && i + 1 < SH.n) blit(o, i + 1, fr);  /* blend into the next frame, so the walk never steps */
+    if (fr > .02 && i + 1 < SH.n) blit(o, i + 1, fr);  /* blend into the next frame, so the walk never steps */
     o.ctx.globalAlpha = 1;
   }
 
@@ -490,7 +492,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
       o.sec.style.setProperty('--qy', ((1 - q) * H).toFixed(1) + 'px');   /* where the next section's top edge is */
       var nx = o.sec.nextElementSibling; if (nx) nx.style.setProperty('--sh', (q > 0 && q < 1 ? Math.min(1, (1 - q) * 4) : 0).toFixed(3));
       if (still) { t = .95; q = 0; o.el.style.setProperty('--q', 0); o.sec.style.setProperty('--qy', H + 'px'); }
-      o.p = (still || o.snap > 0) ? t : o.p + (t - o.p) * .085;
+      o.p = (still || o.snap > 0) ? t : o.p + (t - o.p) * (o.mode === 'sheet' ? .14 : .085);
       if (o.snap > 0) o.snap--;
       if (Math.abs(t - o.p) < .00025) o.p = t;
       var p = o.p, st = o.el.style;
@@ -558,6 +560,14 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
 })();
 </script>
 <link as="image" href="assets/tour/poster-d.jpg" rel="preload"/>
+<style id="tour-light">
+/* phone walk: lighter and smoother. No moving grain over the frames, the room on its own layer */
+.ph .tr-gr{display:none}
+/* the closing line stays fully hidden until its turn: no tops of letters peeking out of their lines */
+.tr-eh span:first-child b{opacity:var(--e2,0)}
+.tr-eh span:nth-child(n+2) b{opacity:var(--e3,0)}
+.ph .tr-c{will-change:transform;transform:translateZ(0) scale(var(--cz,1.06))}
+</style>
 <style id="tour-handover">
 /* ---- hand-over: the next section rises over the pinned room like a page turning up ---- */
 #d3-new,#ph-hero + section{position:relative;z-index:8;background:#F4EFE7}
@@ -659,7 +669,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .vf-in{grid-column:9 / 13;min-width:0}
 #d3-show .vf-open,#ph-show .vf-open{display:inline-flex;align-items:center;gap:9px;height:auto;padding:0;border:0;border-radius:0;background:none;color:rgba(13,9,7,.62);font-size:13px;letter-spacing:.02em}
 #d3-show .vf-open i,#ph-show .vf-open i{width:7px;height:7px;border-radius:50%;background:#6e8a52;box-shadow:0 0 0 4px rgba(110,138,82,.16)}
-#d3-show .vf-open.closed i,#ph-show .vf-open.closed i{background:#51302C;box-shadow:0 0 0 4px rgba(81,48,44,.14)}
+#d3-show .vf-open.closed i,#ph-show .vf-open.closed i{background:#421A1A;box-shadow:0 0 0 4px rgba(66,26,26,.14)}
 .vf h2{margin:18px 0 0;font-weight:500;font-size:clamp(44px,4.4vw,72px);line-height:.94;letter-spacing:-.05em;text-wrap:balance}
 .vf-p{margin:20px 0 0;max-width:36ch;font-size:16px;line-height:1.6;color:rgba(13,9,7,.62)}
 .vf-dl{margin:34px 0 0;border-bottom:1px solid rgba(13,9,7,.14)}
@@ -675,7 +685,7 @@ document.addEventListener('DOMContentLoaded', function () {
 #d3-show a.vf-go:hover,#ph-show a.vf-go:hover{background:#33251A;border-color:#33251A}
 #d3-show a.vf-wa,#ph-show a.vf-wa{border:1px solid rgba(13,9,7,.3);color:#0d0907!important}
 #d3-show a.vf-wa:hover,#ph-show a.vf-wa:hover{border-color:#0d0907;background:#0d0907;color:#F4EFE7!important}
-.vf-acts a:focus-visible,.vft a:focus-visible,.vft-top:focus-visible{outline:2px solid #51302C;outline-offset:3px}
+.vf-acts a:focus-visible,.vft a:focus-visible,.vft-top:focus-visible{outline:2px solid #421A1A;outline-offset:3px}
 
 .vft{background:#0d0907;color:#F4EFE7;padding-block:96px 28px}
 .vft-t{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;row-gap:40px;padding-bottom:88px}
@@ -710,8 +720,97 @@ document.addEventListener('DOMContentLoaded', function () {
 .ph .vft-b{flex-wrap:wrap;row-gap:6px}
 .ph .vft-b span:nth-child(2){order:3;width:100%}
 </style>
+<style id="pl-css">
+/* ---- desktop preloader: the wordmark lights up as the walkthrough film loads, then flies into the header as the dark fades ---- */
+.pl{display:none}
+html.pl-wait{overflow:hidden}
+html.pl-wait .pl{display:block;position:fixed;inset:0;z-index:9999;pointer-events:none;color:#E5D9C8;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.pl-bg{position:absolute;inset:0;background:#0d0907;transition:opacity 1.2s cubic-bezier(.45,0,.2,1)}
+.pl-wm{position:absolute;left:50%;top:50%;width:min(380px,40vw);aspect-ratio:1600/228;transform:translate(-50%,-50%)}
+.pl-wm span{position:absolute;inset:0;-webkit-mask:url(assets/wordmark.png) center/contain no-repeat;mask:url(assets/wordmark.png) center/contain no-repeat}
+.pl-b{background:rgba(229,217,200,.13)}
+/* the lit part follows the download, with a warm glint running through it */
+.pl-f{background:linear-gradient(100deg,#E5D9C8 0%,#E5D9C8 38%,#fff1d6 50%,#E5D9C8 62%,#E5D9C8 100%) 0 0/300% 100%;clip-path:inset(0 calc((1 - var(--plp,0)) * 100%) 0 0);transition:clip-path .45s cubic-bezier(.16,.84,.24,1);animation:plgl 2.6s linear infinite}
+@keyframes plgl{from{background-position:100% 0}to{background-position:-50% 0}}
+.pl-k,.pl-n{position:absolute;bottom:34px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(229,217,200,.5);transition:opacity .4s,transform .6s cubic-bezier(.16,.84,.24,1)}
+.pl-k{left:2.8vw}
+.pl-n{right:2.8vw;font-variant-numeric:tabular-nums;letter-spacing:.12em;color:#E5D9C8}
+/* lit: a short glow when the film is in */
+html.pl-lit .pl-wm{filter:drop-shadow(0 0 18px rgba(255,200,130,.45))}
+.pl-wm{transition:filter .5s ease}
+/* the dark fades away while the wordmark flies to the header; the small words leave first */
+html.pl-go .pl-bg{opacity:0}
+html.pl-go :is(.pl-k,.pl-n){opacity:0;transform:translateY(-10px)}
+html.pl-go .pl-f{animation:none}
+/* the header stays put (so the wordmark lands on a still bar); only its links drop in */
+html.pl-used .d3 #d3-hero .h3-bar{animation:none!important;opacity:1;transform:none}
+html.pl-go .d3 #d3-hero .h3-bar :is(.nv-u,.nv-row){animation:pldrop .9s cubic-bezier(.16,.84,.24,1) .55s both}
+@keyframes pldrop{from{opacity:0;transform:translateY(-14px)}}
+/* the header's wordmark waits under the flying one, then takes over in the same frame: no gap, no blink */
+html.pl-wait:not(.pl-land) .d3 #d3-hero .nv-wm{opacity:0}
+html.pl-land .pl-wm{opacity:0;transition:opacity .45s ease!important}
+/* the opening line starts well below its line, so no tops of letters peek out before it rises */
+.tr-t b{transform:translateY(140%)}
+/* hold every entrance while the film loads */
+html.pl-hold .d3 *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.pl-f{animation:none}}
+</style>
+<script id="pl-js">
+(function(){
+  if (!window.fetch || !(window.matchMedia && matchMedia('(min-width: 600px)').matches)) return;
+  var root = document.documentElement, U = 'assets/tour/tour-d.mp4', done = false, fin = false, shown = 0;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('pl-wait', 'pl-hold', 'pl-used');
+  /* the number eases toward the real progress, so it never jumps */
+  var target = 0, raf = 0;
+  function paint(){ raf = 0; shown += (target - shown) * .18; if (Math.abs(target - shown) < .002) shown = target;
+    root.style.setProperty('--plp', shown.toFixed(4));
+    var n = document.querySelector('.pl-n'); if (n) n.textContent = ('00' + Math.round(shown * 100)).slice(-3);
+    if (shown !== target) raf = requestAnimationFrame(paint); }
+  function prog(f){ target = Math.max(target, Math.min(1, f)); if (!raf) raf = requestAnimationFrame(paint); }
+  window.ME_plDone = function(){
+    if (fin) return; fin = true; prog(1);
+    var wm = document.querySelector('.pl-wm'), to = document.querySelector('.d3 #d3-hero .nv-wm .wm');
+    setTimeout(function(){
+      root.classList.add('pl-lit');
+      setTimeout(function(){
+        /* the wordmark flies to its place in the header while the dark fades */
+        if (wm && to && !still) {
+          var a = wm.getBoundingClientRect(), b = to.getBoundingClientRect(), bar = to.closest('.h3-bar'), dy = 0;
+          var m = bar && getComputedStyle(bar).transform; if (m && m !== 'none') { var v = m.match(/-?[\d.]+/g); dy = +v[5] || 0; }
+          wm.style.transition = 'none'; wm.style.left = a.left + 'px'; wm.style.top = a.top + 'px'; wm.style.width = a.width + 'px';
+          wm.style.transformOrigin = '0 0'; wm.style.transform = 'none'; void wm.offsetWidth;
+          wm.style.transition = 'transform 1.25s cubic-bezier(.76,0,.24,1), filter .5s ease';
+          wm.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - dy - a.top) + 'px) scale(' + (b.width / a.width) + ')';
+        }
+        /* the flying wordmark takes the header's own colour on the way, so the hand-over is seamless */
+        if (to && wm) { var col = getComputedStyle(to).color; [].forEach.call(wm.querySelectorAll('span'), function(x){ x.style.transition = 'background 1.1s ease'; x.style.background = col; }); }
+        root.classList.remove('pl-hold', 'pl-lit');
+        root.classList.add('pl-go');
+        setTimeout(function(){ root.classList.add('pl-land'); }, still ? 300 : 1260);
+        setTimeout(function(){ root.classList.remove('pl-wait'); }, still ? 600 : 1800);
+        setTimeout(function(){ root.classList.remove('pl-go', 'pl-land'); }, 2800);
+      }, still ? 0 : 450);
+    }, 380);
+  };
+  window.ME_pre = new Promise(function(res){
+    function out(src){ if (done) return; done = true; res(src); }
+    setTimeout(function(){ out(U); }, 20000);             /* a very slow line: stream it instead of waiting */
+    fetch(U).then(function(r){
+      if (!r.ok || !r.body || !r.body.getReader) throw 0;
+      var tot = +r.headers.get('content-length') || 13743353, got = 0, parts = [], rd = r.body.getReader();
+      return (function pump(){ return rd.read().then(function(x){
+        if (x.done) return new Blob(parts, { type: 'video/mp4' });
+        parts.push(x.value); got += x.value.length; prog(got / tot * .97); return pump();
+      }); })();
+    }).then(function(b){ out(URL.createObjectURL(b)); }).catch(function(){ out(U); });
+  });
+  setTimeout(function(){ window.ME_plDone(); }, 26000);  /* never keep the page closed */
+})();
+</script>
 </head>
 <body class="has-phone">
+<div class="pl" aria-hidden="true"><div class="pl-bg"></div><div class="pl-wm"><span class="pl-b"></span><span class="pl-f"></span></div></div>
 <div class="d3" data-dc-tpl="13" data-page="home">
 <div aria-hidden="true" class="d3-bar px" style="transform: translateY(-110%); opacity: 0;">
 <div class="nv nv-cold"><div class="nv-top px"><div class="nv-u nv-u1"><button aria-expanded="false" aria-label="Open the menu" class="nb-mb" type="button"><i aria-hidden="true"></i><i aria-hidden="true"></i></button><a class="nv-ul" href="showroom.html">Contact</a></div><a aria-label="Maison Éclat, home" class="nv-wm" href="index.html"><span class="wm" style="width: 150px;"></span></a><div class="nv-u nv-u2"><button aria-label="Search the collection" class="nb-i nv-si" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="1.4" viewbox="0 0 16 16" width="17"><circle cx="7" cy="7" r="5.2"></circle><path d="M10.8 10.8 15 15"></path></svg></button><button aria-expanded="false" aria-label="Show your saved pieces" class="nb-sv" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16" width="18"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"></path></svg><sup><span class="sc-interp">0</span></sup></button></div></div><div class="nv-row px"><nav aria-label="Collection" class="nv-ls"><a class="nv-b nv-b2" href="collection.html">All pieces</a><span class="nv-i"><a class="nv-b" href="chandeliers.html">Chandeliers</a><div class="nv-p"><div class="nv-pw px"><div class="nv-col"><span class="nv-k">Collections</span><a href="chandeliers.html#baccarat">Baccarat</a></div><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=solstice-chandelier">Pyramide</a><a class="nv-pl" href="piece.html?p=linear-gold-branch-chandelier-with-crystal-icicle-drops">Goutte d'Or II</a><a class="nv-pl" href="piece.html?p=nenufar-bonsai">The Cascading Lily</a><a class="nv-pl" href="piece.html?p=vargov-sculptural-ribbon-composition">Ripple</a><a class="nv-all" href="chandeliers.html"><span>All chandeliers</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=solstice-chandelier"><span class="nv-sm"><img src="assets/p/v/solstice-chandelier-1.webp" alt="Pyramide" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Pyramide</b></span></a><a class="nv-c nvpv" href="piece.html?p=solstice-chandelier"><span class="nv-sm"><img src="assets/p/v/solstice-chandelier-1.webp" alt="Pyramide" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Pyramide</b></span></a><a class="nv-c nvpv" href="piece.html?p=linear-gold-branch-chandelier-with-crystal-icicle-drops"><span class="nv-sm"><img src="assets/p/v/linear-gold-branch-chandelier-with-crystal-icicle-drops-1.webp" alt="Goutte d'Or II" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Goutte d'Or II</b></span></a><a class="nv-c nvpv" href="piece.html?p=nenufar-bonsai"><span class="nv-sm"><img src="assets/p/v/nenufar-bonsai-1.webp" alt="The Cascading Lily" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Cascading Lily</b></span></a><a class="nv-c nvpv" href="piece.html?p=vargov-sculptural-ribbon-composition"><span class="nv-sm"><img src="assets/p/v/vargov-sculptural-ribbon-composition-1.webp" alt="Ripple" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Ripple</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="pendants.html">Pendants</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=karman-leda-3-light">The Bamboo Drop</a><a class="nv-pl" href="piece.html?p=luce-sferica">Perle</a><a class="nv-pl" href="piece.html?p=dali">The Floating Glass</a><a class="nv-pl" href="piece.html?p=noctambule-suspension-lamp-with-bowl">The Glass Dome I</a><a class="nv-all" href="pendants.html"><span>All pendants</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=crinkled-gold-foil-sculptural-cloud"><span class="nv-sm"><img src="assets/p/v/crinkled-gold-foil-sculptural-cloud-1.webp" alt="Pointe d’Or" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Pointe d’Or</b></span></a><a class="nv-c nvpv" href="piece.html?p=karman-leda-3-light"><span class="nv-sm"><img src="assets/p/v/karman-leda-3-light-1.webp" alt="The Bamboo Drop" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Bamboo Drop</b></span></a><a class="nv-c nvpv" href="piece.html?p=luce-sferica"><span class="nv-sm"><img src="assets/p/v/luce-sferica-1.webp" alt="Perle" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Perle</b></span></a><a class="nv-c nvpv" href="piece.html?p=dali"><span class="nv-sm"><img src="assets/p/v/dali-1.webp" alt="The Floating Glass" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Floating Glass</b></span></a><a class="nv-c nvpv" href="piece.html?p=noctambule-suspension-lamp-with-bowl"><span class="nv-sm"><img src="assets/p/v/noctambule-suspension-lamp-with-bowl-1.webp" alt="The Glass Dome I" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Glass Dome I</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="appliques.html">Appliques</a><div class="nv-p"><div class="nv-pw px"><div class="nv-col"><span class="nv-k">Collections</span><a href="appliques.html#baccarat">Baccarat</a></div><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=baccarat-mille-nuits-applique-wall-light">Prisme</a><a class="nv-pl" href="piece.html?p=alabaster-tube">Alabaster Pillar</a><a class="nv-pl" href="piece.html?p=organic-water-ripple">Luminating</a><a class="nv-pl" href="piece.html?p=gold-branch-icicle-glass">Frostfall</a><a class="nv-all" href="appliques.html"><span>All appliques</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=apparatus-horsehair-2-sconce"><span class="nv-sm"><img src="assets/p/v/apparatus-horsehair-2-sconce-1.webp" alt="Cavalier Twin" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Cavalier Twin</b></span></a><a class="nv-c nvpv" href="piece.html?p=baccarat-mille-nuits-applique-wall-light"><span class="nv-sm"><img src="assets/p/v/baccarat-mille-nuits-applique-wall-light-1.webp" alt="Prisme" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Prisme</b></span></a><a class="nv-c nvpv" href="piece.html?p=alabaster-tube"><span class="nv-sm"><img src="assets/p/v/alabaster-tube-1.webp" alt="Alabaster Pillar" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Alabaster Pillar</b></span></a><a class="nv-c nvpv" href="piece.html?p=organic-water-ripple"><span class="nv-sm"><img src="assets/p/v/organic-water-ripple-1.webp" alt="Luminating" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Luminating</b></span></a><a class="nv-c nvpv" href="piece.html?p=gold-branch-icicle-glass"><span class="nv-sm"><img src="assets/p/v/gold-branch-icicle-glass-1.webp" alt="Frostfall" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Frostfall</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="table-lamps.html">Table lamps</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=rapanui">Inner Glow</a><a class="nv-pl" href="piece.html?p=sculptural-three-globe">The Cluster</a><a class="nv-pl" href="piece.html?p=snoopy">Minuit</a><a class="nv-pl" href="piece.html?p=iris">Glacier</a><a class="nv-all" href="table-lamps.html"><span>All table lamps</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=obj"><span class="nv-sm"><img src="assets/p/v/obj-1.webp" alt="Disque" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>Disque</b></span></a><a class="nv-c nvpv" href="piece.html?p=rapanui"><span class="nv-sm"><img src="assets/p/v/rapanui-1.webp" alt="Inner Glow" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Inner Glow</b></span></a><a class="nv-c nvpv" href="piece.html?p=sculptural-three-globe"><span class="nv-sm"><img src="assets/p/v/sculptural-three-globe-1.webp" alt="The Cluster" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Cluster</b></span></a><a class="nv-c nvpv" href="piece.html?p=snoopy"><span class="nv-sm"><img src="assets/p/v/snoopy-1.webp" alt="Minuit" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Minuit</b></span></a><a class="nv-c nvpv" href="piece.html?p=iris"><span class="nv-sm"><img src="assets/p/v/iris-1.webp" alt="Glacier" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Glacier</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="floor-lamps.html">Floor lamps</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=big-shadow">Ombra</a><a class="nv-pl" href="piece.html?p=bomma-pebbles-large">Sassi</a><a class="nv-pl" href="piece.html?p=brokis-mona">The Pixar</a><a class="nv-pl" href="piece.html?p=noctambule">The Glass Dome III</a><a class="nv-all" href="floor-lamps.html"><span>All floor lamps</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=baccarat-zenith-12-light-candelabra"><span class="nv-sm"><img src="assets/p/v/baccarat-zenith-12-light-candelabra-1.webp" alt="The Noble" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">The statement piece</span><b>The Noble</b></span></a><a class="nv-c nvpv" href="piece.html?p=big-shadow"><span class="nv-sm"><img src="assets/p/v/big-shadow-1.webp" alt="Ombra" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Ombra</b></span></a><a class="nv-c nvpv" href="piece.html?p=bomma-pebbles-large"><span class="nv-sm"><img src="assets/p/v/bomma-pebbles-large-1.webp" alt="Sassi" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Sassi</b></span></a><a class="nv-c nvpv" href="piece.html?p=brokis-mona"><span class="nv-sm"><img src="assets/p/v/brokis-mona-1.webp" alt="The Pixar" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Pixar</b></span></a><a class="nv-c nvpv" href="piece.html?p=noctambule"><span class="nv-sm"><img src="assets/p/v/noctambule-1.webp" alt="The Glass Dome III" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>The Glass Dome III</b></span></a></div></div></div></span><span class="nv-i"><a class="nv-b" href="outdoor.html">Outdoor</a><div class="nv-p"><div class="nv-pw px two"><div class="nv-col"><span class="nv-k">Pieces</span><a class="nv-pl" href="piece.html?p=led-teardrop-cone-floor-lamp">Teardrop</a><a class="nv-pl" href="piece.html?p=aura-column">Cone</a><a class="nv-pl" href="piece.html?p=nit-outdoor-illuminated-side-tables">Tavola</a><a class="nv-pl" href="piece.html?p=waterproof-simulated-stone">Rock</a><a class="nv-all" href="outdoor.html"><span>All outdoor</span></a></div><div class="nv-pv"><a class="nv-c def" href="piece.html?p=led-teardrop-cone-floor-lamp"><span class="nv-sm"><img src="assets/p/v/led-teardrop-cone-floor-lamp-1.webp" alt="Teardrop" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Teardrop</b></span></a><a class="nv-c nvpv" href="piece.html?p=led-teardrop-cone-floor-lamp"><span class="nv-sm"><img src="assets/p/v/led-teardrop-cone-floor-lamp-1.webp" alt="Teardrop" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Teardrop</b></span></a><a class="nv-c nvpv" href="piece.html?p=aura-column"><span class="nv-sm"><img src="assets/p/v/aura-column-1.webp" alt="Cone" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Cone</b></span></a><a class="nv-c nvpv" href="piece.html?p=nit-outdoor-illuminated-side-tables"><span class="nv-sm"><img src="assets/p/v/nit-outdoor-illuminated-side-tables-1.webp" alt="Tavola" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Tavola</b></span></a><a class="nv-c nvpv" href="piece.html?p=waterproof-simulated-stone"><span class="nv-sm"><img src="assets/p/v/waterproof-simulated-stone-1.webp" alt="Rock" class="rp" decoding="async" loading="lazy"/></span><span class="nv-sx"><span class="nv-sk">See the piece</span><b>Rock</b></span></a></div></div></div></span></nav></div></div>
