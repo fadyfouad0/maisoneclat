@@ -141,7 +141,7 @@ html body .spp .spp-sv{width:56px!important;height:56px!important;border-radius:
 @media (max-width:900px){
   html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-f .svd-all,.sv-pill,.spp-pill,.tr-l,main .r>a.a,main .r>a.b):not(.pdp-sv){height:52px!important;padding:0 24px!important}
   html body .spp .spp-sv{width:52px!important;height:52px!important}
-  html body .spp-mb a{height:44px!important;padding:0 18px!important;font-size:14px!important}
+  html body .spp.spp-mb a{height:40px!important;min-height:0!important;max-height:40px!important;padding:0 22px!important;font-size:14px!important;line-height:1!important;justify-content:center}
 }
 html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-all,.sv-pill,.spp-pill,.tr-l,main .r>a):focus-visible{outline:2px solid #33251A!important;outline-offset:3px!important}
 
@@ -277,12 +277,6 @@ html{scroll-padding-top:80px}
 /* All pieces: a lighter shop front, and a deeper shade behind the title */
 :is(.d3,.mn) .ch-ph>img[src*="ecc6c0a2"]{filter:brightness(1.5) saturate(1.05)}
 :is(.d3,.mn) .ch-ph:has(>img[src*="ecc6c0a2"])::after{background:linear-gradient(180deg,rgba(10,7,5,.45) 0%,rgba(10,7,5,.05) 34%,rgba(10,7,5,.35) 62%,rgba(10,7,5,.88) 100%)}
-/* phone, All pieces: a shorter version of the same hero */
-.ph .ph-band.ph-all{position:relative;height:200px;margin:14px 16px 0;padding:0;background:#0b0806;color:#F4EFE7;overflow:hidden}
-.ph .ph-band.ph-all img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;filter:brightness(1.5)}
-.ph .ph-band.ph-all::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,.1) 30%,rgba(10,7,5,.82))}
-.ph .ph-band.ph-all .ph-in{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
-.ph .ph-band.ph-all .ph-in :is(h1,[data-h1]){margin:0;color:#E5D9C8;font-weight:500;font-size:40px;line-height:.96;letter-spacing:-.05em}
 /* phone cards: the name, then the kind of piece under it */
 .ph .kc-cap{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px}
 .ph .kc-cap span{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.14em}

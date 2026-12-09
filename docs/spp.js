@@ -175,7 +175,7 @@
       if (im.closest('.spp-fr')) addEventListener('resize', function () { clearTimeout(im._ft); im._ft = setTimeout(run, 150); });
     }
     var mb = document.createElement('div');
-    mb.className = 'spp spp-mb'; mb.innerHTML = (photos[0] ? '<span class="m"><img src="' + BASE + esc(photos[0]) + '" alt="" decoding="async"></span>' : '') + '<div class="t"><b></b><span></span></div><a target="_blank" rel="noopener">Ask on WhatsApp</a>';
+    mb.className = 'spp spp-mb'; mb.innerHTML = (photos[0] ? '<span class="m"><img src="' + BASE + esc(photos[0]) + '" alt="" decoding="async"></span>' : '') + '<div class="t"><b></b><span></span></div><a target="_blank" rel="noopener">Enquire</a>';
     document.body.appendChild(mb);
     document.documentElement.classList.add('spp-on');
 
