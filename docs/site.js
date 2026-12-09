@@ -323,8 +323,11 @@
   }
   function sorted(list) {
     var l = list.slice();
-    /* on the collection page the pieces photographed both switched off and on lead the featured order */
-
+    /* on All pieces, the pieces photographed both switched off and on lead the featured order, so the light switch shows at once */
+    if (state.sort === 'feat' && document.querySelector('[data-page="collection"]')) {
+      var lit = l.filter(function (p) { return p.on && p.off; });
+      if (lit.length) l = lit.concat(l.filter(function (p) { return !(p.on && p.off); }));
+    }
     if (state.sort === 'az') l.sort(function (a, b) { return a.name.localeCompare(b.name); });
     else if (state.sort === 'lo' || state.sort === 'hi') {
       l.sort(function (a, b) {
@@ -745,6 +748,20 @@
     if (opts.next) on($(opts.next), 'click', function () { go(i + 1); rest(); });
     function rest() { if (timer) { clearInterval(timer); timer = null; } start(); }
     function start() { if (opts.every && !REDUCED) timer = setInterval(function () { go(i + 1); }, opts.every); }
+    /* swipe left or right anywhere on the area to change the slide; vertical scrolling is left alone */
+    var area = opts.swipe && dots[0].closest(opts.swipe);
+    if (area) {
+      area.style.touchAction = 'pan-y';
+      var x0 = null, y0 = 0, t0 = 0;
+      area.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+      area.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        var fast = Date.now() - t0 < 300 && Math.abs(dx) > 24;
+        if ((Math.abs(dx) > 44 || fast) && Math.abs(dx) > Math.abs(dy) * 1.3) { go(i + (dx < 0 ? 1 : -1)); rest(); }
+      }, { passive: true });
+      area.addEventListener('touchcancel', function () { x0 = null; }, { passive: true });
+    }
     go(0); start();
     return { go: go };
   }
@@ -797,7 +814,7 @@
     /* the phone has the same two, with its own markup */
     var pl = $$('.ph .sp-l'), pw = $$('.ph .sp-w'), ps = $$('.ph .sp-s'), pc = $$('.ph .sp-card');
     if (pl.length) {
-      slider({ dots: '.ph .sp-dots .sp-dot', every: 3200,
+      slider({ dots: '.ph .sp-dots .sp-dot', every: 3200, swipe: 'section',
         apply: function (i) { setOnly(pl, i); setOnly(pw, i); setOnly(ps, i); setOnly(pc, i); } });
     }
     var rim = $$('.ph .rm-im'), rcap = $$('.ph .rm-cap b'), rset = $$('.ph .rm-set');

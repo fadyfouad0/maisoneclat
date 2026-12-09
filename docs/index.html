@@ -415,7 +415,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
   }
   /* phones: sheets of 16 frames; desktop: one frame per image, small enough to decode in a blink */
   var SH = { n: 113, per: 16, cols: 4, fw: 540, fh: 748, count: 8 };
-  var DS = { n: 156, per: 1, cols: 1, fw: 1600, fh: 900, count: 156 };
+  var DS = { n: 468, per: 1, cols: 1, fw: 1280, fh: 720, count: 468 };
   window.ME_tourDS = DS;
   function sheets(o, S, src, pre){
     o.S = S; o.mode = 'sheet'; o.v.style.display = 'none'; o.v.removeAttribute('src');
@@ -426,7 +426,11 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
       while (live < 4 && k < S.count) {
         (function(si){
           var p = pre && pre[si];
-          if (p && p.complete && p.naturalWidth) { o.imgs[si] = p; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); return; }
+          if (p) {
+            if (p.complete && p.naturalWidth) { o.imgs[si] = p; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); }
+            else p.addEventListener('load', function(){ o.imgs[si] = p; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); });
+            return;
+          }
           var im = new Image(); im.decoding = 'async'; live++;
           im.onload = function(){ o.imgs[si] = im; live--; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); next(); };
           im.onerror = function(){ live--; next(); };
@@ -806,15 +810,20 @@ html.pl-hold .d3 *{animation-play-state:paused!important}
     })(i);
     return;
   }
-  /* desktop: the walk is 156 still frames; all of them are in before the page opens */
-  var DN = 156, dgot = 0, dk = 0, dlive = 0;
+  /* desktop: the walk is every frame of the film (24 a second). The page opens once every fourth frame is in;
+     the rest fill in behind, nearest first, so the walk is already smooth by the time anyone reaches it */
+  var DN = 468, dgot = 0, dlive = 0, need = 0, order = [];
+  for (var c = 0; c < DN; c += 4) order.push(c);
+  need = order.length;
+  for (var c2 = 0; c2 < DN; c2++) if (c2 % 4) order.push(c2);
+  var dk = 0, first = 0;
   window.ME_preFrames = [];
   (function more(){
-    while (dlive < 6 && dk < DN) (function(i){
+    while (dlive < 8 && dk < order.length) (function(i, coarse){
       var im = new Image(); im.decoding = 'async'; dlive++;
-      im.onload = im.onerror = function(){ dlive--; dgot++; prog(dgot / DN); if (dgot === DN) setTimeout(window.ME_plDone, 120); else more(); };
+      im.onload = im.onerror = function(){ dlive--; if (coarse) { first++; prog(first / need); if (first === need) setTimeout(window.ME_plDone, 120); } more(); };
       im.src = 'assets/tour/d/f' + ('00' + i).slice(-3) + '.webp'; window.ME_preFrames[i] = im;
-    })(dk++);
+    })(order[dk], dk++ < need);
   })();
 })();
 </script>

@@ -22,34 +22,30 @@
     lightSwitch(node, wrap, im, p);
   };
 
-  /* light switch on the card: only for pieces with a light-off and a light-on photo in Sanity.
-     The light-off photo shows first; the switch fades the lit one in. Others stay as they are. */
+  /* light switch: one switch at the top of the page turns every piece on or off at once.
+     Only pieces with a light-off and a light-on photo in Sanity take part; the others stay as they are.
+     The choice is kept while browsing, so the next category opens the same way. */
   var BULB = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 1.8a4.2 4.2 0 0 0-2.4 7.65c.5.36.8.9.8 1.5v.55h3.2v-.55c0-.6.3-1.14.8-1.5A4.2 4.2 0 0 0 8 1.8z"/><path d="M6.4 13.4h3.2M6.9 14.9h2.2"/></svg>';
+  var LKEY = 'me.lights';
   function small(u) { return /[?&]w=\d+/.test(u) ? u.replace(/([?&]w=)\d+/, '$11000') : u; }
+  function lightsOn() { return document.documentElement.classList.contains('lights-on'); }
+  function setLights(on) {
+    document.documentElement.classList.toggle('lights-on', on);
+    try { sessionStorage.setItem(LKEY, on ? '1' : '0'); } catch (e) {}
+    [].forEach.call(document.querySelectorAll('.fb-lt'), function (b) { b.setAttribute('aria-checked', String(on)); b.querySelector('.fb-lt-t').textContent = on ? 'Lights on' : 'Lights off'; });
+  }
+  try { if (sessionStorage.getItem(LKEY) === '1') document.documentElement.classList.add('lights-on'); } catch (e) {}
   function lightSwitch(node, wrap, im, p) {
-    if (!p.on || !p.off || node.querySelector('.kc-lsw')) return;
+    if (!p.on || !p.off || node.classList.contains('has-lsw')) return;
     if (window.ME_set) window.ME_set(im, small(p.off)); else im.src = small(p.off);
     var lit = document.createElement('img');
     var phone = getComputedStyle(wrap).overflowX === 'auto' || wrap.classList.contains('pc-m');
     lit.className = phone ? 'kc-lit' : 'rp kc-lit'; lit.alt = ''; lit.loading = 'lazy'; lit.decoding = 'async'; lit.src = small(p.on);
     wrap.insertBefore(lit, im.nextSibling);
-    var sw = document.createElement('span');
-    sw.className = 'kc-lsw'; sw.setAttribute('role', 'switch'); sw.setAttribute('tabindex', '0'); sw.setAttribute('aria-checked', 'false');
-    sw.setAttribute('aria-label', 'Turn on the light of ' + p.name);
-    sw.innerHTML = BULB + '<span class="tk"><i></i></span>';
-    function flip(e) {
-      e.preventDefault(); e.stopPropagation();
-      var on = !node.classList.contains('lit');
-      node.classList.toggle('lit', on); sw.setAttribute('aria-checked', String(on));
-      sw.setAttribute('aria-label', (on ? 'Turn off' : 'Turn on') + ' the light of ' + p.name);
-    }
-    sw.addEventListener('click', flip);
-    sw.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') flip(e); });
-    /* the switch sits on a still layer the size of the photograph (on phones the photographs swipe under it) */
-    var lay = document.createElement('span'); lay.className = 'kc-lay'; lay.appendChild(sw);
-    if (phone) { node.style.position = 'relative'; node.insertBefore(lay, wrap.nextSibling); } else wrap.appendChild(lay);
     node.classList.add('has-lsw');
+    showSwitch();
   }
+  function showSwitch() { [].forEach.call(document.querySelectorAll('.fb-lt'), function (b) { b.hidden = !document.querySelector('.has-lsw'); }); }
   document.addEventListener('scroll', function (e) {
     var m = e.target; if (!m.classList || !m.querySelector) return;
     var d = m.querySelectorAll(':scope > .kd i'); if (d.length < 2) return;
@@ -98,12 +94,14 @@
     var el = document.createElement('div');
     el.className = 'fb' + (phone ? ' fb-ph' : ' px');
     el.innerHTML = '<div class="fb-row"><div class="fb-dds" role="group" aria-label="Filter"></div><span class="fb-sp"></span><span class="fb-n" aria-live="polite"></span>'
+      + '<button type="button" class="fb-lt" role="switch" aria-checked="' + lightsOn() + '" hidden><span class="fb-lt-t">' + (lightsOn() ? 'Lights on' : 'Lights off') + '</span><span class="fb-lt-b">' + BULB + '</span></button>'
       + '<label class="fb-s"><span>Sort</span><select aria-label="Sort the pieces">' + SORTS.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select>' + DN + '</label></div>'
       + '<div class="fb-pills" hidden></div>';
     var b = { phone: !!phone, el: el, dd: el.querySelector('.fb-dds'), n: el.querySelector('.fb-n'), sel: el.querySelector('select'), pills: el.querySelector('.fb-pills') };
     b.sel.addEventListener('change', function () { F.state.sort = b.sel.value; F.render(); });
     el.addEventListener('click', function (e) {
       e._fb = true;
+      if (e.target.closest('.fb-lt')) { setLights(!lightsOn()); return; }
       /* phone sheet: Done, or a tap on the shade behind it, closes it */
       if (e.target.closest('[data-done]') || (b.phone && open && open.bar === b && !e.target.closest('.fb-pop') && !e.target.closest('[data-dd]'))) { open = null; paint(); return; }
       var t = e.target.closest('[data-dd]');
@@ -141,6 +139,7 @@
     var fl = document.querySelector('.ph .fl');
     if (fl) { var p = build(true); fl.parentNode.insertBefore(p.el, fl); bars.push(p); }
     document.documentElement.classList.add('has-fb');
+    showSwitch();
     F.render(true);
   }
   if (document.readyState === 'complete') setTimeout(mount, 0); else window.addEventListener('load', function () { setTimeout(mount, 0); });
