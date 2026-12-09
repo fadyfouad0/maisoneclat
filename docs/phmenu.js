@@ -7,10 +7,9 @@
     ['appliques.html', 'Appliques', [['appliques.html#baccarat', 'Baccarat']]],
     ['table-lamps.html', 'Table lamps'],
     ['floor-lamps.html', 'Floor lamps'],
-    ['outdoor.html', 'Outdoor']
+    ['outdoor.html', 'Outdoor'],
+    ['customize.html', 'Make your own']
   ];
-  /* the same pages as the footer */
-  var MORE = [['collection.html#in-stock', 'In stock'], ['customize.html', 'Make your own'], ['showroom.html', 'Showroom'], [WA_C(), 'Request the catalogue', 1]];
   function WA_C(){ return 'https://wa.me/201111863064?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.'); }
   var WA = 'https://wa.me/201111863064';
   var phone = window.matchMedia('(max-width: 1024px)');
@@ -49,7 +48,6 @@
         '<div class="pms-h"><h2 id="pms-t">Collection</h2><button class="pms-x" type="button" data-x><span>Close</span>' + I.x + '</button></div>' +
         '<nav class="pms-b" aria-label="Collection">' + rows +
         '</nav>' +
-        '<nav class="pms-more" aria-label="Pages">' + MORE.map(function(m){ return '<a href="' + m[0] + '"' + (m[2] ? ' target="_blank" rel="noopener"' : '') + (m[0] === here ? ' aria-current="page"' : '') + '>' + m[1] + '</a>'; }).join('') + '</nav>' +
         '<div class="pms-f">' +
           '<button type="button" data-do="search"><span class="pms-o">' + I.search + '</span>Search</button>' +
           '<button type="button" data-do="saved"><span class="pms-o">' + I.heart + '</span><span class="pms-sl">Saved</span></button>' +

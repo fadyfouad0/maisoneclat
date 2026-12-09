@@ -151,8 +151,8 @@ html.spp-on .d3,html.spp-on body{background:#F4EFE7}
 .spp-ct{display:none}
 .spp-tc{flex:none;display:flex;flex-direction:column;align-items:center;width:64px;max-height:max(440px,calc(100svh - var(--spp-top,80px) - 64px))}
 .spp-th{order:0;width:64px;min-width:0;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin:0;overflow-y:auto;overflow-x:hidden}
-.spp-th button{flex:none;width:64px;height:80px;aspect-ratio:auto;opacity:.6;box-shadow:none}
-.spp-th button[aria-current=true]{opacity:1;box-shadow:0 0 0 1.5px var(--spp-noir)}
+.spp-th button{box-sizing:border-box;flex:none;width:64px;height:80px;aspect-ratio:auto;padding:3px;border:1.5px solid transparent;border-radius:0;background:none;opacity:.6;box-shadow:none}
+.spp-th button[aria-current=true]{opacity:1;border-color:var(--spp-noir);box-shadow:none}
 .spp-th button[aria-current=true] img{clip-path:none}
 .spp-th img{object-fit:cover}
 .spp-dn{flex:none;display:grid;place-items:center;width:40px;height:32px;margin-top:4px}
@@ -282,3 +282,18 @@ html body .spp .spp-sv:hover{border-color:#421A1A!important;background:rgba(66,2
 .spp .spp-nf p{margin:16px 0 0;font-size:15px;line-height:1.55;color:var(--spp-mute)}
 .spp .spp-nf .spp-go{display:inline-flex;width:auto;padding:0 32px;margin-top:28px}
 @media (max-width:900px){.spp .spp-nf{padding:64px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px))}.spp .spp-nf h1{font-size:40px}}
+/* phone: a row of thumbnails under the photo, the photo a little shorter so the row shows on the first screen */
+@media (max-width:900px){
+  .spp-fr,.spp-ph:not(.has-th) .spp-fr{height:min(62svh,calc(100svh - var(--spp-top,56px) - 200px))}
+  .spp-ph,.spp-ph.has-th{display:flex;flex-direction:column}
+  .spp-ph .spp-fr{flex:none}
+  .spp-ph .spp-tc{order:2;align-self:center;display:flex;flex-direction:row;justify-content:center;width:auto;max-height:none;padding:12px max(16px,env(safe-area-inset-left,0px)) 0}
+  .spp-ph .spp-th{display:flex;flex-direction:row;flex:none;width:auto;max-width:100%;gap:6px;padding:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .spp-ph .spp-th button{box-sizing:border-box;width:60px;height:74px;padding:3px;border:1.5px solid transparent;border-radius:0;box-shadow:none;outline:0;background:none;opacity:.6}
+  .spp-ph .spp-th button::after,.spp-ph .spp-th button::before{display:none}
+  .spp-ph .spp-th button img{width:100%;height:100%;object-fit:cover;display:block}
+  .spp-ph .spp-th button[aria-current=true]{opacity:1;border-color:var(--spp-noir);box-shadow:none}
+  .spp-ph .spp-th button[aria-current=true] img{clip-path:none}
+  .spp-ph .spp-dn{display:none}
+  .spp-ct{display:none}
+}
