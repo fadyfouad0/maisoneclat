@@ -167,7 +167,7 @@
         /* fill the box edge to edge, unless that would cut a large part of the piece
            (a wide screen makes the box wider than the photo): then show it whole on its own backdrop */
         var box = im.closest('.spp-fr'), fill = true;
-        if (box && box.clientWidth && box.clientHeight) { var br = box.clientWidth / box.clientHeight, pr = w / h; fill = 1 - Math.min(pr / br, br / pr) <= .3; }
+        if (box && box.clientWidth && box.clientHeight) { var br = box.clientWidth / box.clientHeight, pr = w / h; fill = 1 - Math.min(pr / br, br / pr) <= .12; }
         im.style.objectFit = fill ? 'cover' : 'contain';
         im.style.backgroundColor = !fill ? (plain || edge || '') : '';   /* the photo's own backdrop carries to the frame's edges */
       }
