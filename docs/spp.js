@@ -164,11 +164,15 @@
         /* plain background: whole photo on its own colour. A 4:5 room shot: fills the frame exactly.
            Any other shape: whole, on its own edge colour, so nothing is ever cut off. */
         var shaped = Math.abs(w / h - 0.8) < 0.05;   /* already 4:5 */   /* already 4:5 */
-        var fill = true;   /* every photo fills the whole box, edge to edge */
+        /* fill the box edge to edge, unless that would cut a large part of the piece
+           (a wide screen makes the box wider than the photo): then show it whole on its own backdrop */
+        var box = im.closest('.spp-fr'), fill = true;
+        if (box && box.clientWidth && box.clientHeight) { var br = box.clientWidth / box.clientHeight, pr = w / h; fill = 1 - Math.min(pr / br, br / pr) <= .3; }
         im.style.objectFit = fill ? 'cover' : 'contain';
-        im.style.backgroundColor = plain && !fill ? plain : '';   /* only a plain backdrop is carried to the frame's edges */
+        im.style.backgroundColor = !fill ? (plain || edge || '') : '';   /* the photo's own backdrop carries to the frame's edges */
       }
       if (im.complete && im.naturalWidth) run(); else im.addEventListener('load', run, { once: true });
+      if (im.closest('.spp-fr')) addEventListener('resize', function () { clearTimeout(im._ft); im._ft = setTimeout(run, 150); });
     }
     var mb = document.createElement('div');
     mb.className = 'spp spp-mb'; mb.innerHTML = (photos[0] ? '<span class="m"><img src="' + BASE + esc(photos[0]) + '" alt="" decoding="async"></span>' : '') + '<div class="t"><b></b><span></span></div><a target="_blank" rel="noopener">Ask on WhatsApp</a>';
