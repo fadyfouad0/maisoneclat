@@ -405,63 +405,58 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
     return o;
   }
 
-  /* the walk is real footage: the scroll moves the playhead, every frame of the film is there */
+  /* the walk is drawn frame by frame on a canvas from still images, so the scroll never waits on a video decoder */
   function load(o){
     var set = o.sec.closest('.ph') ? 'p' : 'd';
     if (o.set === set) return; o.set = set;
-    if (set === 'p') return sheets(o);             /* phones: every frame from image sheets, drawn by the scroll */
-    var v = o.v;
-    v.muted = true; v.playsInline = true;
-    v.poster = 'assets/tour/poster-' + set + '.jpg';
-    v.addEventListener('loadedmetadata', function(){ o.dur = v.duration || 0; });
-    v.addEventListener('loadeddata', function(){ o.el.classList.add('tr-ok'); o.t0 = performance.now(); if (window.ME_plDone) setTimeout(window.ME_plDone, 60); });
-    v.addEventListener('error', function(){ if (/^blob:/.test(v.src)) { v.src = 'assets/tour/tour-' + set + '.mp4'; } else if (window.ME_plDone) window.ME_plDone(); });
-    if (window.ME_pre) window.ME_pre.then(function(src){ v.src = src; var p = v.play(); if (p && p.then) p.then(function(){ v.pause(); }).catch(function(){}); });
-    else v.src = 'assets/tour/tour-' + set + '.mp4';
-    /* some phones only decode after a play call: start and stop at once */
-    var p = v.play(); if (p && p.then) p.then(function(){ v.pause(); }).catch(function(){});
+    if (set === 'p') return sheets(o, SH, function(si){ return 'assets/tour/m4/s' + ('0' + si).slice(-2) + '.webp'; }, window.ME_preSheets);
+    /* desktop: 156 single frames, 1600 wide; the preloader has them all in before the page opens */
+    return sheets(o, DS, function(si){ return 'assets/tour/d/f' + ('00' + si).slice(-3) + '.webp'; }, window.ME_preFrames);
   }
-  /* ---- phones: phone browsers often refuse to show a paused video's frames, so the film comes as image sheets ---- */
-  var SH = { n: 113, per: 16, cols: 4, fw: 540, fh: 748, count: 8 };   /* lighter: every third frame, smaller, blended in between */
-  function sheets(o){
-    o.mode = 'sheet'; o.v.style.display = 'none'; o.v.removeAttribute('src');
+  /* phones: sheets of 16 frames; desktop: one frame per image, small enough to decode in a blink */
+  var SH = { n: 113, per: 16, cols: 4, fw: 540, fh: 748, count: 8 };
+  var DS = { n: 156, per: 1, cols: 1, fw: 1600, fh: 900, count: 156 };
+  window.ME_tourDS = DS;
+  function sheets(o, S, src, pre){
+    o.S = S; o.mode = 'sheet'; o.v.style.display = 'none'; o.v.removeAttribute('src');
     var c = document.createElement('canvas'); c.className = 'tr-c tr-cs'; c.setAttribute('aria-hidden', 'true');
     o.v.parentNode.insertBefore(c, o.v); o.c = c; o.ctx = c.getContext('2d'); o.imgs = []; o.last = -1;
-    var order = [0]; for (var i = 1; i < SH.count; i++) order.push(i);
     var k = 0, live = 0;
     (function next(){
-      while (live < 3 && k < order.length) {
+      while (live < 4 && k < S.count) {
         (function(si){
+          var p = pre && pre[si];
+          if (p && p.complete && p.naturalWidth) { o.imgs[si] = p; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); return; }
           var im = new Image(); im.decoding = 'async'; live++;
           im.onload = function(){ o.imgs[si] = im; live--; o.last = -1; if (si === 0) o.el.classList.add('tr-ok'); next(); };
           im.onerror = function(){ live--; next(); };
-          im.src = 'assets/tour/m4/s' + ('0' + si).slice(-2) + '.webp';
-        })(order[k++]);
+          im.src = src(si);
+        })(k++);
       }
     })();
   }
   function frameAt(o, i){
-    var si = Math.floor(i / SH.per);
-    for (var d = 0; d <= SH.count; d++) {           /* nearest loaded sheet, so it never goes blank while loading */
-      if (o.imgs[si - d]) return { im: o.imgs[si - d], c: d ? SH.per - 1 : i % SH.per };
-      if (o.imgs[si + d]) return { im: o.imgs[si + d], c: d ? 0 : i % SH.per };
+    var si = Math.floor(i / o.S.per);
+    for (var d = 0; d <= o.S.count; d++) {           /* nearest loaded sheet, so it never goes blank while loading */
+      if (o.imgs[si - d]) return { im: o.imgs[si - d], c: d ? o.S.per - 1 : i % o.S.per };
+      if (o.imgs[si + d]) return { im: o.imgs[si + d], c: d ? 0 : i % o.S.per };
     }
     return null;
   }
   function blit(o, i, a){
     var f = frameAt(o, i); if (!f) return;
-    var W = o.c.width, H = o.c.height, s = Math.max(W / SH.fw, H / SH.fh), w = SH.fw * s, h = SH.fh * s;
+    var W = o.c.width, H = o.c.height, s = Math.max(W / o.S.fw, H / o.S.fh), w = o.S.fw * s, h = o.S.fh * s;
     o.ctx.globalAlpha = a;
-    o.ctx.drawImage(f.im, (f.c % SH.cols) * SH.fw, Math.floor(f.c / SH.cols) * SH.fh, SH.fw, SH.fh, (W - w) / 2, (H - h) / 2, w, h);
+    o.ctx.drawImage(f.im, (f.c % o.S.cols) * o.S.fw, Math.floor(f.c / o.S.cols) * o.S.fh, o.S.fw, o.S.fh, (W - w) / 2, (H - h) / 2, w, h);
   }
   function drawSheet(o, f){
-    var r = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(o.c.clientWidth * r), H = Math.round(o.c.clientHeight * r);
+    var r = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, o.S.fw * 1.25 / (o.c.clientWidth || 1))), W = Math.round(o.c.clientWidth * r)   /* never draw far beyond the frames' own size */, H = Math.round(o.c.clientHeight * r);
     if (o.c.width !== W || o.c.height !== H) { o.c.width = W; o.c.height = H; o.last = -1; }
-    var x = f * (SH.n - 1), i = Math.floor(x), fr = x - i, key = Math.round(x * 24);
+    var x = f * (o.S.n - 1), i = Math.floor(x), fr = x - i, key = Math.round(x * 24);
     if (key === o.last) return; o.last = key;
     o.ctx.imageSmoothingEnabled = true; o.ctx.imageSmoothingQuality = 'high';
     blit(o, i, 1);
-    if (fr > .02 && i + 1 < SH.n) blit(o, i + 1, fr);  /* blend into the next frame, so the walk never steps */
+    if (fr > .02 && i + 1 < o.S.n) blit(o, i + 1, fr);  /* blend into the next frame, so the walk never steps */
     o.ctx.globalAlpha = 1;
   }
 
@@ -766,7 +761,7 @@ html.pl-hold .d3 *{animation-play-state:paused!important}
 (function(){
   if (!window.fetch) return;
   var root = document.documentElement, phone = !(window.matchMedia && matchMedia('(min-width: 600px)').matches);
-  var U = 'assets/tour/tour-d.mp4', done = false, fin = false, shown = 0;
+  var fin = false, shown = 0;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('pl-wait', 'pl-hold', 'pl-used');
   /* the lit part of the wordmark eases toward the real progress, so it never jumps */
@@ -811,18 +806,16 @@ html.pl-hold .d3 *{animation-play-state:paused!important}
     })(i);
     return;
   }
-  window.ME_pre = new Promise(function(res){
-    function out(src){ if (done) return; done = true; res(src); }
-    setTimeout(function(){ out(U); }, 20000);             /* a very slow line: stream it instead of waiting */
-    fetch(U).then(function(r){
-      if (!r.ok || !r.body || !r.body.getReader) throw 0;
-      var tot = +r.headers.get('content-length') || 13743353, got = 0, parts = [], rd = r.body.getReader();
-      return (function pump(){ return rd.read().then(function(x){
-        if (x.done) return new Blob(parts, { type: 'video/mp4' });
-        parts.push(x.value); got += x.value.length; prog(got / tot * .97); return pump();
-      }); })();
-    }).then(function(b){ out(URL.createObjectURL(b)); }).catch(function(){ out(U); });
-  });
+  /* desktop: the walk is 156 still frames; all of them are in before the page opens */
+  var DN = 156, dgot = 0, dk = 0, dlive = 0;
+  window.ME_preFrames = [];
+  (function more(){
+    while (dlive < 6 && dk < DN) (function(i){
+      var im = new Image(); im.decoding = 'async'; dlive++;
+      im.onload = im.onerror = function(){ dlive--; dgot++; prog(dgot / DN); if (dgot === DN) setTimeout(window.ME_plDone, 120); else more(); };
+      im.src = 'assets/tour/d/f' + ('00' + i).slice(-3) + '.webp'; window.ME_preFrames[i] = im;
+    })(dk++);
+  })();
 })();
 </script>
 </head>
