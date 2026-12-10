@@ -353,6 +353,14 @@
     if (p.bg) im.style.backgroundColor = p.bg;
   }
   window.ME_photo = photo;
+  /* the line under a card's name: All pieces shows the kind, a kind's own page only the collection,
+     anywhere else the materials */
+  var KINDS = ['Chandelier', 'Pendant', 'Applique', 'Table lamp', 'Floor lamp', 'Outdoor'];
+  function line(p) {
+    if (PAGE === 'collection') return p.cat;
+    if (KINDS.indexOf(PAGE) > -1) return p.sub || '';
+    return p.mat;
+  }
   function fillCardD(node, p) {
     node.setAttribute('data-slug', p.slug);
     var a = $('.d3-cell', node); if (a) a.href = BASE + p.href;
@@ -365,7 +373,7 @@
     var right = $('.t > span:last-child', node);
     if (right && right !== lb) txt(right, p.cat);
     photo($('img', node), p); node.classList.toggle('pdk', !!p.dk);
-    txt($('.b b', node), p.name); txt($('.b small', node), p.mat); txt($('.b em', node), p.price);
+    txt($('.b b', node), p.name); txt($('.b small', node), line(p)); txt($('.b em', node), p.price);
     var sv = $('.sv-b', node); if (sv) sv.setAttribute('data-slug', p.slug);
     if (window.ME_cardHook) window.ME_cardHook(node, p, 'd');
     return node;
@@ -377,7 +385,7 @@
     var d = LB[p.label];
     if (lb) { if (d) txt(lb, d[0]); else lb.remove(); }
     photo($('img', node), p); node.classList.toggle('pdk', !!p.dk);
-    txt($('.pc-t b', node), p.name); txt($('.pc-t em', node), p.cat); txt($('.pc-p', node), p.price);
+    txt($('.pc-t b', node), p.name); txt($('.pc-t em', node), PAGE === 'collection' || KINDS.indexOf(PAGE) > -1 ? line(p) : p.cat); txt($('.pc-p', node), p.price);
     var sv = $('.pc-sv', node); if (sv) sv.setAttribute('data-slug', p.slug);
     if (window.ME_cardHook) window.ME_cardHook(node, p, 'p');
     return node;
@@ -1174,11 +1182,10 @@
       var g = function (t) { return (parts.filter(function (x) { return x.type === t; })[0] || {}).value; };
       now = { d: g('weekday'), m: +g('hour') * 60 + +g('minute') };
     } catch (e) { return; }
-    /* Saturday to Thursday, 11:00 to 21:00; Friday by appointment */
-    var open = now.d !== 'Fri' && now.m >= 660 && now.m < 1260, line;
-    if (open) line = 'Open now, until 21:00';
-    else if (now.d !== 'Fri' && now.m < 660) line = 'Opens today at 11:00';
-    else if (now.d === 'Thu' || now.d === 'Fri') line = 'Closed now. Opens Saturday at 11:00';
+    /* every day, 11:00 to 22:00 */
+    var open = now.m >= 660 && now.m < 1320, line;
+    if (open) line = 'Open now, until 22:00';
+    else if (now.m < 660) line = 'Opens today at 11:00';
     else line = 'Closed now. Opens tomorrow at 11:00';
     signs.forEach(function (s0) { var dot = $('i', s0); s0.textContent = line; if (dot) s0.insertBefore(dot, s0.firstChild); s0.classList.toggle('closed', !open); });
   }

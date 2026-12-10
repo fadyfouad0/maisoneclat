@@ -33,7 +33,8 @@
     'bocci': ['c', 'Blow your own cluster to the size of your room, then send us your design.'],
     'dali': ['f', 'Choose the leather and the glass, see it lit, then send us your design.'],
     'noctambule': ['gf', 'Choose how many glass sections it has, see it lit, then send us your design.'],
-    'noctambule-suspension-lamp-with-bowl': ['gp', 'Choose how many glass sections it has, see it lit, then send us your design.']
+    'noctambule-suspension-lamp-with-bowl': ['gp', 'Choose how many glass sections it has, see it lit, then send us your design.'],
+    'the-glass-dome-i': ['gp', 'Choose how many glass sections it has, see it lit, then send us your design.']
   };
   function atelier(p) {
     var b = BUILD[p.slug]; if (!b) return '';
@@ -139,7 +140,7 @@
       + '</div></div>'
       + '<div class="spp-by"><span class="spp-crm"><a href="' + BASE + 'collection.html">Collection</a> / <a href="' + BASE + cat[0] + '">' + esc(cat[1]) + '</a></span>'
       + '<div class="spp-nm"><h1>' + esc(p.name) + '</h1><p class="spp-pr">' + priceHTML(p.price) + '</p></div>'
-      + '<p class="spp-mk"><b>' + esc(p.cat) + '</b>' + (p.supplier ? '<span class="spp-su">Supplier <b>' + esc(p.supplier) + '</b></span>' : '') + '</p>'
+      + (p.supplier ? '<p class="spp-mk"><span class="spp-su">Supplier <b>' + esc(p.supplier) + '</b></span></p>' : '')   /* no category line under the name */
       /* the description, when the client writes one in Sanity: a few lines, with Read more for longer text */
       + (p.description ? '<div class="spp-ds"><p>' + esc(p.description).replace(/\n\s*\n/g, '</p><p>') + '</p><button class="spp-dsm" type="button" hidden>Read more</button></div>' : '')
       + (sizes.length > 1 ? '<div><div class="spp-lab">Size</div><div class="spp-sz" role="group" aria-label="Size"><span class="spp-tk" aria-hidden="true" style="width:calc((100% - 8px) / ' + sizes.length + ')"></span>'
@@ -159,11 +160,11 @@
       + '<section class="spp-shb" aria-labelledby="spp-vs"><img class="spp-shb-ph" src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="" aria-hidden="true" loading="lazy">'
       + '<div class="spp-shb-top"><img src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="The showroom front at night, lit from inside" loading="lazy"></div><div class="spp-shb-in">'
       + '<span class="spp-open"><i aria-hidden="true"></i><span></span></span>'
-      + '<h2 id="spp-vs">Visit the showroom.</h2><p>No photograph can capture how a lamp warms a room. In our showroom, every piece is lit and shown at full scale. You are welcome any time, no appointment needed.</p>'
-      + '<div class="spp-shb-rw"><span>[Street address], Cairo</span><i aria-hidden="true"></i><span>Saturday to Thursday, 11:00–21:00</span></div><a class="spp-pill" href="' + MAP + '" target="_blank" rel="noopener">Get directions</a></div></section>'
+      + '<h2 id="spp-vs">Visit the showroom.</h2><p>Experience the scale, finish and glow of our collection live. Every piece in our showroom is switched on and styled to inspire your space. Walk in anytime, no appointment required.</p>'
+      + '<div class="spp-shb-rw"><span>[Street address], Cairo</span><i aria-hidden="true"></i><span>Daily, 11:00–22:00</span></div><a class="spp-pill" href="' + MAP + '" target="_blank" rel="noopener">Get directions</a></div></section>'
       + '<footer class="spp-ft"><div class="spp-ft-t"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Intentional spaces.</p></div>'
       + '<div><h4>Pages</h4><p><a href="' + BASE + 'collection.html">Collection</a><br><a href="' + BASE + 'collection.html#in-stock">In stock</a><br><a href="' + BASE + 'customize.html">Make your own</a><br><a href="' + BASE + 'showroom.html">Showroom</a><br><a href="' + WA + '?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.') + '" target="_blank" rel="noopener">Request the catalogue</a></p></div>'
-      + '<div><h4>Visit</h4><p>[Street address], Cairo<br>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br>[hello@maisoneclat.eg]<br>Instagram</p></div></div>'
+      + '<div><h4>Visit</h4><p>[Street address], Cairo<br>Daily, 11:00–22:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br>[hello@maisoneclat.eg]<br>Instagram</p></div></div>'
       + '<span class="spp-wm" role="img" aria-label="Maison Éclat" style="display:block;width:100%;aspect-ratio:1600/228;background:#5A1414;-webkit-mask:url(' + BASE + WM + ') left center/contain no-repeat;mask:url(' + BASE + WM + ') left center/contain no-repeat"></span>'
       + '<div class="spp-ft-b"><span>© 2026 Maison Éclat</span><span>Cairo</span></div></footer>';
 
@@ -299,14 +300,14 @@
     function svPaint() { var on = false; try { on = (JSON.parse(localStorage.getItem('maison-eclat.saved') || '[]') || []).indexOf(p.slug) > -1; } catch (e) {} sv.classList.toggle('on', on); sv.setAttribute('aria-pressed', on); sv.setAttribute('aria-label', (on ? 'Remove ' : 'Save ') + p.name); }
     svPaint(); sv.addEventListener('click', function () { setTimeout(svPaint, 0); });
 
-    /* showroom: open or closed right now, in Cairo time (Saturday to Thursday, 11:00 to 21:00) */
+    /* showroom: open or closed right now, in Cairo time (every day, 11:00 to 22:00) */
     (function () {
       var el = root.querySelector('.spp-open span'); if (!el) return;
       var d = new Date(), day = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
       try { var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(d), g = {};
         f.forEach(function (x) { g[x.type] = x.value; }); day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g.weekday); h = +g.hour + (+g.minute) / 60; } catch (e) {}
-      var open = day !== 5 && h >= 11 && h < 21;
-      el.textContent = open ? 'Open now, until 21:00' : (day !== 5 && h < 11 ? 'Opens today at 11:00' : (day === 4 || day === 5 ? 'Closed now, opens Saturday at 11:00' : 'Closed now, opens tomorrow at 11:00'));
+      var open = h >= 11 && h < 22;
+      el.textContent = open ? 'Open now, until 22:00' : (h < 11 ? 'Opens today at 11:00' : 'Closed now, opens tomorrow at 11:00');
       root.querySelector('.spp-open').classList.toggle('off', !open);
     })();
 

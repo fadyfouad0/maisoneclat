@@ -22,7 +22,7 @@
         return '<div class="lo-p"><div class="lo-hg"><span class="lo-cd"></span><span class="lo-cn"></span><span class="lo-gl"></span>' +
           '<a href="piece.html?p=' + p.id + '"><img alt="' + p.name + '" src="assets/lo-' + p.id + '.webp" decoding="async"><span class="lo-nm">' + p.name + '</span></a></div></div>';
       }).join('') +
-      '<div class="lo-cap"><h2>' + LINE.map(function(w){ return '<span' + (w[1] ? ' class="lt"' : '') + '>' + w[0] + '</span>'; }).join(' ') + '</h2><p>Showroom · Cairo · Sat–Thu, 11:00–21:00</p></div></div>';
+      '<div class="lo-cap"><h2>' + LINE.map(function(w){ return '<span' + (w[1] ? ' class="lt"' : '') + '>' + w[0] + '</span>'; }).join(' ') + '</h2><p>Showroom · Cairo · Daily, 11:00–22:00</p></div></div>';
     after.parentNode.insertBefore(s, after.nextSibling);
     var o = { s: s, pin: s.firstChild, words: [].slice.call(s.querySelectorAll('.lo-cap h2 span')), cap: s.querySelector('.lo-cap'), v: 0 };
     o.ps = [].map.call(s.querySelectorAll('.lo-p'), function(el, i){

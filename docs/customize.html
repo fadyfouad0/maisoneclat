@@ -37,7 +37,7 @@
 .at-in h1{margin:0;font-weight:500;font-size:clamp(52px,6.4vw,104px);line-height:.92;letter-spacing:-.05em;color:var(--ecru)}
 .at-in h1 span{display:block;font-weight:300}
 .at-lede{margin:26px 0 0;max-width:38ch;font-size:16px;line-height:1.6;color:rgba(244,239,231,.72)}
-.at-pk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.at-pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .at-pk .at-pc img{aspect-ratio:3/5}
 .at-pk .at-pc-t small{display:none}
 .at-pk .at-pc-t{flex-direction:column;align-items:flex-start;gap:12px}
@@ -272,20 +272,21 @@
     <div>
       <p class="at-k">The atelier</p>
       <h1 id="at-h">Make it<span>your own.</span></h1>
-      <p class="at-lede">Four of our lights, built the way you want them. Choose the glass, pull the cord to see it lit, then send us the picture. Our team makes it in Cairo and replies with the price.</p>
+      <p class="at-lede">Five of our lights, built the way you want them. Choose the glass, pull the cord to see it lit, then send us the picture. Our team makes it in Cairo and replies with the price.</p>
     </div>
     <div class="at-pk">
       <button type="button" class="at-pc" data-go="p"><img src="assets/p/v/bomma-pebbles-large-1.webp" alt="Pebbles floor lamp, switched on beside a sofa" decoding="async"><span class="at-pc-t"><span><b>Pebbles</b><small>Glass stacked on a rod, standing or hanging</small></span><span class="at-pc-go">Build it</span></span></button>
       <button type="button" class="at-pc" data-go="c"><img src="assets/p/v/bocci-2.webp" alt="Céleste glass pieces hanging beside a bed, switched on" decoding="async"><span class="at-pc-t"><span><b>Céleste</b><small>Hand-blown glass, hung as one cluster</small></span><span class="at-pc-go">Build it</span></span></button>
       <button type="button" class="at-pc" data-go="f"><img src="assets/p/dali.webp" alt="The Floating Glass, three glass bowls in leather straps, one switched on" decoding="async"><span class="at-pc-t"><span><b>The Floating Glass</b><small>A glass bowl in a leather strap</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="g"><img src="assets/p/v/noctambule-1.webp" alt="The Glass Dome floor lamp, glass sections lit on rings of light" decoding="async"><span class="at-pc-t"><span><b>The Glass Dome</b><small>Glass sections on rings of light</small></span><span class="at-pc-go">Build it</span></span></button>
+      <button type="button" class="at-pc" data-go="gp"><img src="assets/p/v/noctambule-suspension-lamp-with-bowl-1.webp" alt="The Glass Dome I pendant, glass sections lit on rings of light" decoding="async"><span class="at-pc-t"><span><b>The Glass Dome I</b><small>A pendant of glass sections</small></span><span class="at-pc-go">Build it</span></span></button>
+      <button type="button" class="at-pc" data-go="gf"><img src="assets/p/v/noctambule-1.webp" alt="The Glass Dome III floor lamp, glass sections lit on rings of light" decoding="async"><span class="at-pc-t"><span><b>The Glass Dome III</b><small>A floor lamp of glass sections</small></span><span class="at-pc-go">Build it</span></span></button>
     </div>
   </div>
 </section>
 
 <section class="at-st" id="at-st" aria-labelledby="at-t">
   <div class="at-hd"><div><p class="eye" id="at-eye">Pebbles</p><h2 id="at-t"></h2></div><p id="at-sub" hidden></p></div>
-  <div class="at-sw2" role="group" aria-label="Choose a piece"><span>Build</span><button type="button" data-go="p" aria-pressed="true">Pebbles</button><button type="button" data-go="c" aria-pressed="false">Céleste</button><button type="button" data-go="f" aria-pressed="false">The Floating Glass</button><button type="button" data-go="g" aria-pressed="false">The Glass Dome</button></div>
+  <div class="at-sw2" role="group" aria-label="Choose a piece"><span>Build</span><button type="button" data-go="p" aria-pressed="true">Pebbles</button><button type="button" data-go="c" aria-pressed="false">Céleste</button><button type="button" data-go="f" aria-pressed="false">The Floating Glass</button><button type="button" data-go="gp" aria-pressed="false">The Glass Dome I</button><button type="button" data-go="gf" aria-pressed="false">The Glass Dome III</button></div>
   <div class="at-cfg">
     <div class="at-stage" id="at-stage">
       <canvas id="at-cv" role="img" aria-label="Your light"></canvas>
@@ -720,10 +721,9 @@ function ddraw(ctx,W,H,t,opt){
 function panelD(){
   var st=dS(),fl=D.fit==='floor';
   panel.innerHTML=
-   '<div class="at-step"><div class="at-sh"><h3><small>01</small>Fitting</h3><span id="at-dfn">'+(fl?'Stands on the floor':'Hangs from the ceiling')+'</span></div>'+seg('fit',[['pendant','Pendant'],['floor','Floor lamp']],D.fit)+'</div>'+
-   '<div class="at-step"><div class="at-sh"><h3><small>02</small>'+(fl?'Top':'Bottom')+'</h3><span id="at-dshn">'+dShapeName()+'</span></div><div class="at-seg at-seg3" role="group" data-n="dshape" style="grid-template-columns:repeat(3,1fr)">'+DSH[D.fit].map(function(o){return '<button type="button" data-v="'+o[0]+'" aria-pressed="'+(o[0]===st.shape)+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
-   '<div class="at-step"><div class="at-sh"><h3><small>03</small>Glass</h3><span id="at-dcyn"></span></div><div class="at-seg" role="group" data-n="dcyl">'+['low','high'].map(function(c){var ok=!!DR[D.fit][st.shape][c];return '<button type="button" data-v="'+c+'" aria-pressed="'+(c===st.cyl)+'"'+(ok?'':' aria-disabled="true"')+'>'+DCY[c]+'</button>'}).join('')+'</div></div>'+
-   '<div class="at-step"><div class="at-sh"><h3><small>04</small>Glass sections</h3><span id="at-dct"></span></div><div class="at-row"><span>How many</span><div class="at-num"><button type="button" data-dn="-1" aria-label="One section fewer">−</button><output id="at-dnv">'+st.n+'</output><button type="button" data-dn="1" aria-label="One section more">+</button></div></div><dl class="at-dfacts" id="at-dfacts"></dl></div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>01</small>'+(fl?'Top':'Bottom')+'</h3><span id="at-dshn">'+dShapeName()+'</span></div><div class="at-seg at-seg3" role="group" data-n="dshape" style="grid-template-columns:repeat(3,1fr)">'+DSH[D.fit].map(function(o){return '<button type="button" data-v="'+o[0]+'" aria-pressed="'+(o[0]===st.shape)+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>02</small>Glass</h3><span id="at-dcyn"></span></div><div class="at-seg" role="group" data-n="dcyl">'+['low','high'].map(function(c){var ok=!!DR[D.fit][st.shape][c];return '<button type="button" data-v="'+c+'" aria-pressed="'+(c===st.cyl)+'"'+(ok?'':' aria-disabled="true"')+'>'+DCY[c]+'</button>'}).join('')+'</div></div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>03</small>Glass sections</h3><span id="at-dct"></span></div><div class="at-row"><span>How many</span><div class="at-num"><button type="button" data-dn="-1" aria-label="One section fewer">−</button><output id="at-dnv">'+st.n+'</output><button type="button" data-dn="1" aria-label="One section more">+</button></div></div><dl class="at-dfacts" id="at-dfacts"></dl></div>'+
    foot();
   infoD();
 }
@@ -745,7 +745,7 @@ function infoD(){
   $('at-coach').style.opacity=0;common();
 }
 /* ================= the real piece, under the builder: its photos from Sanity ================= */
-var REAL={p:['bomma-pebbles-large'],c:['bocci'],f:['dali'],g:['noctambule-suspension-lamp-with-bowl','noctambule']};
+var REAL={p:['bomma-pebbles-large'],c:['bocci'],f:['dali'],g:['the-glass-dome-i','noctambule-suspension-lamp-with-bowl','noctambule']};
 var realCat=null;
 function realSlug(){var l=REAL[A.k]||[];return A.k==='g'?(D.fit==='floor'?l[1]:l[0]):l[0]}
 function real(){
@@ -903,7 +903,7 @@ panel.addEventListener('click',function(e){
 
 function surprise(){
   var now=performance.now();
-  if(A.k==='g'){D.fit=Math.random()<.5?'floor':'pendant';panelD();kick()}
+  if(A.k==='g'){panelD();kick()}
   else if(A.k==='f'){var a1=F.lth,a2=F.gls;do{F.lth=F.leathers[Math.floor(Math.random()*F.leathers.length)];F.gls=F.glasses[Math.floor(Math.random()*F.glasses.length)]}while(F.lth===a1&&F.gls===a2&&F.leathers.length*F.glasses.length>1);updF()}
   else if(A.k==='p'){P.fit=Math.random()<.6?'floor':'pendant';P.size=Math.random()<.7?'large':'small';P.stack=[];var cols=Object.keys(PC);
     for(var n=0;n<20;n++){var sh=ORDER[Math.floor(Math.random()*5)];if(used(P.stack)+SH[sh].h+GAP>CAP)break;P.stack.push(pmk(sh,cols[Math.floor(Math.random()*cols.length)],now+P.stack.length*110))}
@@ -916,20 +916,23 @@ function surprise(){
 panel.addEventListener('input',function(e){if(e.target.hasAttribute('data-dim')){K.dim=+e.target.value;infoC();kick()}});
 function toggle(){A.lit=!A.lit;var c=$('at-cord');c.classList.add('pull');setTimeout(function(){c.classList.remove('pull')},260);if(A.k==='p')infoP();else if(A.k==='f')infoF();else if(A.k==='g')infoD();else infoC();kick()}
 $('at-cord').onclick=toggle;
+/* the Glass Dome I (pendant) and III (floor lamp) are two builders; inside they share one drawing */
+function goKey(){return A.k==='g'?(D.fit==='floor'?'gf':'gp'):A.k}
 function setK(k){
-  A.k=k;K.sel=null;bar();
+  if(k==='gp'||k==='gf'){D.fit=k==='gf'?'floor':'pendant';k='g'}
+  A.k=k;K.sel=null;bar();var gk=goKey(),dn=D.fit==='floor'?'III':'I';
   [].forEach.call(document.querySelectorAll('.at-tabs button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
-  [].forEach.call(document.querySelectorAll('.at-sw2 button'),function(b){b.setAttribute('aria-pressed',b.dataset.go===k)});
+  [].forEach.call(document.querySelectorAll('.at-sw2 button'),function(b){b.setAttribute('aria-pressed',b.dataset.go===gk)});
   $('at-view').hidden=k!=='c';
-  $('at-eye').textContent=k==='p'?'Pebbles':k==='f'?'The Floating Glass':k==='g'?'The Glass Dome':'Céleste';
-  $('at-t').innerHTML=k==='p'?'Stack your <i>own</i> Pebbles':k==='g'?'Build your <i>own</i> Glass Dome':k==='f'?'Dress your <i>own</i> Floating Glass':'Blow your <i>own</i> cluster';
-  $('at-sub').textContent=k==='p'?'Choose the glass, set the order, see it lit. We put it together for you in Cairo.':k==='g'?'Hang it or stand it, then choose how many glass sections it has. Each one sits on a ring of light.':k==='f'?'A glass bowl held in a leather strap. Choose the leather and the glass, then see it lit.':'Each piece of glass is shaped by hand, so no two clusters are alike. Make yours to the size of your room, then send it to us.';
+  $('at-eye').textContent=k==='p'?'Pebbles':k==='f'?'The Floating Glass':k==='g'?'The Glass Dome '+dn:'Céleste';
+  $('at-t').innerHTML=k==='p'?'Stack your <i>own</i> Pebbles':k==='g'?'Build your <i>own</i> Glass Dome '+dn:k==='f'?'Dress your <i>own</i> Floating Glass':'Blow your <i>own</i> cluster';
+  $('at-sub').textContent=k==='p'?'Choose the glass, set the order, see it lit. We put it together for you in Cairo.':k==='g'?(D.fit==='floor'?'A floor lamp of glass sections. Choose the top, the glass and how many sections, then see it lit.':'A pendant of glass sections. Choose the bottom, the glass and how many sections, then see it lit.'):k==='f'?'A glass bowl held in a leather strap. Choose the leather and the glass, then see it lit.':'Each piece of glass is shaped by hand, so no two clusters are alike. Make yours to the size of your room, then send it to us.';
   if(k==='p')panelP();else if(k==='f')panelF();else if(k==='g')panelD();else panelC();kick();real();
 }
 function setView(v){A.view=v;K.sel=null;bar();[].forEach.call(document.querySelectorAll('.at-view button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});infoC();kick()}
 [].forEach.call(document.querySelectorAll('.at-tabs button'),function(b){b.onclick=function(){if(A.k!==b.dataset.k)setK(b.dataset.k)}});
 [].forEach.call(document.querySelectorAll('.at-view button'),function(b){b.onclick=function(){setView(b.dataset.v)}});
-[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){var inb=!!b.closest('.at-sw2');if(inb&&A.k===b.dataset.go)return;setK(b.dataset.go);if(!inb)$('at-st').scrollIntoView({behavior:'smooth',block:'start'})}});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){var inb=!!b.closest('.at-sw2');if(inb&&goKey()===b.dataset.go)return;setK(b.dataset.go);if(!inb)$('at-st').scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* ================= hands on the stage ================= */
 function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,W:r.width,H:r.height}}
@@ -1151,7 +1154,7 @@ img.p.src='assets/cfg/pebbles.webp';img.c.src='assets/cfg/celeste.webp';img.k.sr
 var q=(location.search.match(/[?&]d=([^&]+)/)||[])[1]||location.hash.replace(/^#/,''),k=null;
 /* opened from a piece's page: go straight to its builder */
 var bq=(location.search.match(/[?&]b=([a-z]+)/)||[])[1],bk=null;
-if(bq&&!/[?&]d=/.test(location.search)){if(bq==='gp'||bq==='gf'){bk='g';D.fit=bq==='gf'?'floor':'pendant'}else if(/^[pcf]$/.test(bq))bk=bq}
+if(bq&&!/[?&]d=/.test(location.search)){if(bq==='gp'||bq==='gf'){bk=bq}else if(/^[pcf]$/.test(bq))bk=bq}
 try{k=decode(decodeURIComponent(q||''))}catch(e){}
 if(k!=='c')preset('line',true);
 setK(k||bk||'p');
@@ -1163,7 +1166,7 @@ kick();
 </script>
 
 <footer class="d3-foot px seen" id="d3-foot">
-<div class="d3-foot-t rv"><div><h4>Maison Éclat</h4><p>Curated lighting.<br/>Intentional spaces.</p></div><div><h4>Pages</h4><p><a href="collection.html">Collection</a><br/><a href="collection.html#in-stock">In stock</a><br/><a href="customize.html">Make your own</a><br/><a href="showroom.html">Showroom</a><br/><a href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20please%20send%20me%20the%202026%20catalogue." rel="noopener" target="_blank">Request the catalogue</a></p></div><div><h4>Visit</h4><p>[Street address], Cairo<br/>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br/>[hello@maisoneclat.eg]<br/>Instagram</p></div></div>
+<div class="d3-foot-t rv"><div><h4>Maison Éclat</h4><p>Curated lighting.<br/>Intentional spaces.</p></div><div><h4>Pages</h4><p><a href="collection.html">Collection</a><br/><a href="collection.html#in-stock">In stock</a><br/><a href="customize.html">Make your own</a><br/><a href="showroom.html">Showroom</a><br/><a href="https://wa.me/201111863064?text=Hello%20Maison%20%C3%89clat%2C%20please%20send%20me%20the%202026%20catalogue." rel="noopener" target="_blank">Request the catalogue</a></p></div><div><h4>Visit</h4><p>[Street address], Cairo<br/>Daily, 11:00–22:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br/>[hello@maisoneclat.eg]<br/>Instagram</p></div></div>
 <div class="d3-wmw"><span class="wm" style="width: 100%;"></span></div>
 <div class="d3-base"><span>© 2026 Maison Éclat</span><span>Cairo</span></div>
 </footer>
@@ -1180,7 +1183,7 @@ kick();
 </div>
 <div class="mn-side">
 <span class="mn-k">Visit</span>
-<p class="mn-ad">[Street address]<br/>Cairo, Egypt<br/>Saturday to Thursday, 11:00–21:00</p>
+<p class="mn-ad">[Street address]<br/>Cairo, Egypt<br/>Daily, 11:00–22:00</p>
 <a class="mn-lk" href="index.html#d3-show"><span>See it at the showroom</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a>
 <span class="mn-k mn-k2">Reach us</span>
 <a class="mn-lk" href="showroom.html"><span>Contact</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></a>
