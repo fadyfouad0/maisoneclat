@@ -22,7 +22,7 @@
 .pms-b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 14px}
 .pms-r{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.12)}
 .pms-r > a{flex:1;display:flex;align-items:center;min-height:50px;font-weight:500;font-size:25px;letter-spacing:-.04em;line-height:1}
-.pms-r > a[aria-current="page"]::after{content:"";width:5px;height:5px;margin-left:10px;border-radius:50%;background:#421A1A}
+.pms-r > a[aria-current="page"]::after{content:"";width:5px;height:5px;margin-left:10px;border-radius:50%;background:#5A1414}
 .pms .pms-tg{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:50%}
 .pms-tg svg{transition:transform .45s cubic-bezier(.16,.84,.24,1)}
 .pms-tg[aria-expanded="true"] svg{transform:rotate(45deg)}
@@ -58,3 +58,6 @@ html.pms-lock,html.pms-lock body{overflow:hidden}
 .pms-more a{font-size:14.5px;color:#0d0907;text-decoration:none}
 .pms-more a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
 @media (min-width:600px){.pms-more{padding:16px 28px}}
+
+/* the page you are on, in the phone menu too: bolder and Bordeaux */
+.pms-r > a[aria-current="page"]{color:#5A1414;font-weight:600}

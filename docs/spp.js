@@ -98,8 +98,10 @@
     var matLine = p.materialsText || (mtl.length ? mtl.map(function (m) { return m.name; }).join(', ') : (typeof p.materials === 'string' && p.materials) || p.mat);
     var mtlPh = false; /* materials read as words, like the colours; a material's photo still shows when it is picked */
     /* a colour's or a material's photo joins the photographs, and picking it shows it */
-    fins.concat(mtl).forEach(function (o) { if (o.img && photos.indexOf(o.img) < 0) photos.push(o.img); });
+    /* the gallery is the piece's Photos in Sanity, nothing else. A colour's or a material's own photo is shown
+       in the frame when that option is picked, but is not added to the thumbnails, the arrows or the count. */
     var n = photos.length;
+    fins.concat(mtl).forEach(function (o) { if (o.img && photos.indexOf(o.img) < 0) photos.push(o.img); });
     var specs = p.specs || [], cat = CAT[p.cat] || ['collection.html', 'Collection'];
     var catWord = (p.cat || 'piece').toLowerCase();
 
@@ -128,7 +130,7 @@
       /* thumbnails in a column beside the photo, as on a shop's product page */
       + '<div class="spp-ph' + (n > 1 ? ' has-th' : '') + '">'
       + (n > 1 ? '<div class="spp-tc"><div class="spp-th" role="group" aria-label="Choose a photograph">'
-        + photos.map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photograph ' + (k + 1) + '"><img crossorigin="anonymous" src="' + BASE + esc(u) + '" alt=""></button>'; }).join('') + '</div><button type="button" class="spp-dn" aria-label="More photographs" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l5 5 5-5"/></svg></button></div>' : '')
+        + photos.slice(0, n).map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photograph ' + (k + 1) + '"><img crossorigin="anonymous" src="' + BASE + esc(u) + '" alt=""></button>'; }).join('') + '</div><button type="button" class="spp-dn" aria-label="More photographs" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l5 5 5-5"/></svg></button></div>' : '')
       + '<div class="spp-fr" aria-roledescription="carousel" aria-label="Photographs">'
       + photos.map(function (u, k) { return '<img crossorigin="anonymous"' + (k ? '' : ' class="on"') + ' src="' + BASE + esc(u) + '" alt="' + esc(p.name) + (k ? ', view ' + (k + 1) : '') + '"' + (k ? ' loading="lazy"' : '') + '>'; }).join('')
       + (n > 1 ? '<button class="spp-ar p" type="button" data-s="-1" aria-label="Previous photograph"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>'
@@ -162,7 +164,7 @@
       + '<footer class="spp-ft"><div class="spp-ft-t"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Intentional spaces.</p></div>'
       + '<div><h4>Pages</h4><p><a href="' + BASE + 'collection.html">Collection</a><br><a href="' + BASE + 'collection.html#in-stock">In stock</a><br><a href="' + BASE + 'customize.html">Make your own</a><br><a href="' + BASE + 'showroom.html">Showroom</a><br><a href="' + WA + '?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.') + '" target="_blank" rel="noopener">Request the catalogue</a></p></div>'
       + '<div><h4>Visit</h4><p>[Street address], Cairo<br>Sat–Thu, 11:00–21:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br>[hello@maisoneclat.eg]<br>Instagram</p></div></div>'
-      + '<span class="spp-wm" role="img" aria-label="Maison Éclat" style="display:block;width:100%;aspect-ratio:1600/228;background:#421A1A;-webkit-mask:url(' + BASE + WM + ') left center/contain no-repeat;mask:url(' + BASE + WM + ') left center/contain no-repeat"></span>'
+      + '<span class="spp-wm" role="img" aria-label="Maison Éclat" style="display:block;width:100%;aspect-ratio:1600/228;background:#5A1414;-webkit-mask:url(' + BASE + WM + ') left center/contain no-repeat;mask:url(' + BASE + WM + ') left center/contain no-repeat"></span>'
       + '<div class="spp-ft-b"><span>© 2026 Maison Éclat</span><span>Cairo</span></div></footer>';
 
     var root = document.createElement('div');
@@ -223,7 +225,7 @@
     /* the frame takes the shape of the photo it shows (tall, square or wide), so the whole photo is seen with nothing cut off */
     function shape() { var im = ims[i]; if (im && im.naturalWidth) fr.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(4)); }
     ims.forEach(function (im, j) { if (!(im.complete && im.naturalWidth)) im.addEventListener('load', function () { if (j === i) shape(); }, { once: true }); });
-    function go(k) { i = (k + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); shape(); if (pair) fr.classList.toggle('ls-here', i === 0); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); if (j === i && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); if (ct) ct.textContent = (i + 1) + ' / ' + n; }
+    function go(k, ex) { if (ex) i = k; else if (i >= n && Math.abs(k - i) === 1) i = k > i ? 0 : n - 1; else i = ((k % n) + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); shape(); if (pair) fr.classList.toggle('ls-here', i === 0); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); if (j === i && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); if (ct) ct.textContent = i < n ? (i + 1) + ' / ' + n : ''; }
     fr.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { go(i + +b.dataset.s); }; });
     th.forEach(function (b) { b.onclick = function () { go(+b.dataset.k); }; });
     /* the column of thumbnails scrolls with a chevron under it when there are more than fit */
@@ -286,7 +288,7 @@
       mb.querySelector('.t span').textContent = onReq(price) ? 'Price upon request' : price;
     }
     szb.forEach(function (b, k) { b.onclick = function () { si = k; sync(); }; });
-    function show(img) { var k = img ? photos.indexOf(img) : -1; if (k > -1) go(k); }
+    function show(img) { var k = img ? photos.indexOf(img) : -1; if (k > -1) go(k, k >= n); }
     swb.forEach(function (b, k) { b.onclick = function () { ci = k; sync(); show(fins[k].img); }; });
     mtb.forEach(function (b, k) { b.onclick = function () { mi = k; sync(); show(mtl[k].img); }; });
     root.querySelectorAll('.spp-gr').forEach(function (grp) { var gi = +grp.dataset.g; grp.querySelectorAll('button').forEach(function (b, k) { b.onclick = function () { gsel[gi] = k; sync(); }; }); });

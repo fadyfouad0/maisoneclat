@@ -52,7 +52,7 @@
 .cards .v2-cat-t{position:absolute;left:0;right:0;bottom:44px;z-index:2;text-align:center}
 .cards .v2-cat-t b{display:block;font-weight:500;font-size:clamp(28px,2.4vw,40px);letter-spacing:-.03em;line-height:1}
 .cards .v2-cat-t span{display:inline-block;margin-top:14px;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:2px}
-.cards .v2-cat a:focus-visible,.cards .v2-cat button:focus-visible{outline:2px solid #421A1A;outline-offset:3px}
+.cards .v2-cat a:focus-visible,.cards .v2-cat button:focus-visible{outline:2px solid #5A1414;outline-offset:3px}
 .cards .ph .v2-cat{padding:64px 0 72px}
 .cards .ph .v2-cat-h{padding:0 16px;margin-bottom:22px}
 .cards .ph .v2-cat-h h2{font-size:26px}
