@@ -396,7 +396,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
   function jump(){
     var y = endY(); if (!y) return;
     tours.forEach(function(o){ o.snap = 12; });
-    if (window.ME_lenis) window.ME_lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+    window.scrollTo(0, y);
   }
 
   function Tour(sec){
@@ -507,8 +507,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
       sp(o.sec, '--qy', ((1 - q) * H).toFixed(1) + 'px');   /* where the next section's top edge is */
       var nx = o.sec.nextElementSibling; if (nx) sp(nx, '--sh', (q > 0 && q < 1 ? Math.min(1, (1 - q) * 4) : 0).toFixed(3));
       if (still) { t = .95; q = 0; sp(o.el, '--q', 0); sp(o.sec, '--qy', H + 'px'); }
-      /* with the smooth desktop scroll the position already glides, so the walk follows it more closely instead of easing twice */
-      o.p = (still || o.snap > 0) ? t : o.p + (t - o.p) * (window.ME_lenis ? .32 : o.mode === 'sheet' ? .14 : .085);
+      o.p = (still || o.snap > 0) ? t : o.p + (t - o.p) * (o.mode === 'sheet' ? .14 : .085);
       if (o.snap > 0) o.snap--;
       if (Math.abs(t - o.p) < .00025) o.p = t;
       var p = o.p, st = o.el.style;
