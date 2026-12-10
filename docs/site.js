@@ -313,7 +313,7 @@
     }
     if (state.mat !== 'All' && tokens(p.mat).indexOf(state.mat.toLowerCase()) === -1) return false;
     if (state.clr !== 'All' && tokens(p.color).indexOf(state.clr.toLowerCase()) === -1) return false;
-    if (state.col && String(p.collection || '').toLowerCase() !== state.col) return false;
+    if (state.col && String(p.collection || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') !== state.col) return false;
     /* the dropdown filters: several choices in one group widen, groups narrow */
     var M = state.multi;
     if (M.av.length && M.av.indexOf(p.label) === -1) return false;
@@ -327,6 +327,9 @@
     if (state.sort === 'feat' && document.querySelector('[data-page="collection"]')) {
       var lit = l.filter(function (p) { return p.on && p.off; });
       if (lit.length) l = lit.concat(l.filter(function (p) { return !(p.on && p.off); }));
+      /* pieces given an "Order on All pieces" in Sanity come first, in that order; the rest keep the order above */
+      var set = l.filter(function (p) { return p.oAll != null; }).sort(function (a, b) { return a.oAll - b.oAll; });
+      if (set.length) l = set.concat(l.filter(function (p) { return p.oAll == null; }));
     }
     if (state.sort === 'az') l.sort(function (a, b) { return a.name.localeCompare(b.name); });
     else if (state.sort === 'lo' || state.sort === 'hi') {
@@ -586,18 +589,20 @@
     on($('.fl-b'), 'click', function (e) { e.preventDefault(); openSheet(false); });
     on($('.fl-s'), 'click', function (e) { e.preventDefault(); openSheet(false, 'sort'); });
     /* chandelier collections: tabs on the page, and links from the menu (chandeliers.html#modern) */
-    $$('.ct-tabs a[href^="#"]').forEach(function (a) {
-      on(a, 'click', function (e) {
+    /* one listener for the tabs, so tabs built later from Sanity work too */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.ct-tabs a[href^="#"]'); if (!a) return;
+      (function () {
         e.preventDefault();
         var k = a.getAttribute('href').slice(1);
         state.col = k === 'all' ? '' : k;
         try { history.replaceState(null, '', k === 'all' ? location.pathname + location.search : '#' + k); } catch (er) {}
         paintTabs(); renderGrids();
-      });
+      })();
     });
     /* a link can arrive with a filter already chosen */
     var h = (location.hash || '').slice(1);
-    if (/^(baccarat)$/.test(h) && $('.ct-tabs a[href="#' + h + '"]')) state.col = h;
+    if (/^[a-z0-9-]+$/.test(h) && h !== 'all' && $('.ct-tabs a[href="#' + h + '"]')) state.col = h;
     var AV = { 'new': 'New', 'on-display': 'On display', 'in-stock': 'In stock', 'in-the-showroom': 'On display', 'made-to-order': 'In stock', 'last-piece': 'Last piece' };
     if (AV[h]) {
       state.av = AV[h];
@@ -610,7 +615,7 @@
     paintTabs();
     window.addEventListener('hashchange', function () {
       var k = (location.hash || '').slice(1);
-      if (/^(baccarat|all)$/.test(k)) { state.col = k === 'all' ? '' : k; paintTabs(); renderGrids(); }
+      if (k === 'all' || (/^[a-z0-9-]+$/.test(k) && $('.ct-tabs a[href="#' + k + '"]'))) { state.col = k === 'all' ? '' : k; paintTabs(); renderGrids(); }
     });
   }
   function paintTabs() {
@@ -1329,4 +1334,46 @@
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
+
+/* the menu: each kind of piece opens its collections as photo cards (option B), from Sanity; a kind with no collection opens nothing.
+   A collection's photo is its first piece in that kind, in the category order. */
+(function () {
+  var PAGE = { 'Chandelier': 'chandeliers.html', 'Pendant': 'pendants.html', 'Applique': 'appliques.html', 'Table lamp': 'table-lamps.html', 'Floor lamp': 'floor-lamps.html', 'Outdoor': 'outdoor.html' };
+  function slug(s) { return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function src(u) { return !u ? '' : /^(https?:)?\/\//.test(u) ? u : (window.BASE || '') + u; }
+  var here = (location.pathname.split('/').pop() || 'index.html');
+  /* the collection tabs on a kind's own page follow the same list */
+  function tabs(cols, label) {
+    var nav = document.querySelector('.ct-tabs'), h1 = document.getElementById('ct-h1');
+    if (!nav) {
+      var box = h1 && h1.parentElement && h1.parentElement.parentElement && h1.parentElement.parentElement.parentElement; if (!box) return;
+      var w = document.createElement('div'); w.className = 'px'; w.innerHTML = '<nav aria-label="Collections" class="ct-tabs"></nav>'; box.insertAdjacentElement('afterend', w); nav = w.firstChild;
+    }
+    nav.innerHTML = '<a aria-current="page" class="ct-t on" href="#all">All ' + esc(label.toLowerCase()) + '</a>' + Object.keys(cols).sort().map(function (n) { return '<a aria-current="false" class="ct-t" href="#' + slug(n) + '">' + esc(n) + '</a>'; }).join('');
+    try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {}
+  }
+  function build(pieces) {
+    var by = {};
+    pieces.forEach(function (p) {
+      var pg = p && p.collection && PAGE[p.cat]; if (!pg) return;
+      var c = by[pg] || (by[pg] = {}), e = c[p.collection] || (c[p.collection] = { n: 0, img: p.v1 || p.img || p.sq || '' });
+      e.n++;
+    });
+    [].forEach.call(document.querySelectorAll('.nv-i'), function (it) {
+      var b = it.querySelector('.nv-b'); if (!b) return;
+      var href = b.getAttribute('href') || '', key = href.split('/').pop().split('#')[0], cols = by[key], p = it.querySelector('.nv-p');
+      if (!cols) { if (p) p.remove(); if (key === here) { var t = document.querySelector('.ct-tabs'); if (t && t.parentElement) t.parentElement.remove(); } return; }
+      if (!p) { p = document.createElement('div'); it.appendChild(p); }
+      p.className = 'nv-p nv-pa nv-pb';
+      if (key === here) tabs(cols, b.textContent.trim());
+      p.innerHTML = '<div class="nv-pw px"><div class="nv-cc">' + Object.keys(cols).sort().map(function (n) {
+        var c = cols[n];
+        return '<a class="nv-cd" href="' + esc(href) + '#' + slug(n) + '">' + (c.img ? '<img src="' + esc(src(c.img)) + '" alt="" loading="lazy" decoding="async">' : '') + '<span>' + esc(n) + '</span></a>';
+      }).join('') + '</div><a class="nv-all" href="' + esc(href) + '"><span>All ' + esc(b.textContent.trim().toLowerCase()) + '</span></a></div>';
+    });
+  }
+  function go() { if (window.ME_catalog) window.ME_catalog().then(function (j) { if (j && j.pieces && j.pieces.length) build(j.pieces); }).catch(function () {}); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

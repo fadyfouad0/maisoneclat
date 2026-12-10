@@ -129,7 +129,9 @@ export const product = defineType({
       description: 'Optional. A few sentences about the piece, shown on its page under the type and materials. Leave a blank line to start a new paragraph.',
     }),
     defineField({name: 'hidden', title: 'Hide from the site', type: 'boolean', group: 'main', initialValue: false}),
-    defineField({name: 'order', title: 'Display order', type: 'number', group: 'main', description: 'Lower numbers show first.'}),
+    defineField({name: 'order', title: 'Order in its category', type: 'number', group: 'main', description: 'Its place on its category page (Chandeliers, Pendants...). Lower numbers show first.'}),
+    defineField({name: 'homeOrder', title: 'Order on the homepage', type: 'number', group: 'main', description: 'Its place in the homepage row its label puts it in (New, On display, In stock). Lower numbers show first. Empty uses the category order.'}),
+    defineField({name: 'allOrder', title: 'Order on All pieces', type: 'number', group: 'main', description: 'Its place on the All pieces page. Pieces with a number come first, lowest first. Empty pieces follow.'}),
 
     /* ---------- photos ---------- */
     defineField({
@@ -224,7 +226,7 @@ export const product = defineType({
       ],
     }),
   ],
-  orderings: [{title: 'Display order', name: 'order', by: [{field: 'order', direction: 'asc'}]}],
+  orderings: [{title: 'Order in its category', name: 'order', by: [{field: 'order', direction: 'asc'}]}, {title: 'Order on the homepage', name: 'homeOrder', by: [{field: 'homeOrder', direction: 'asc'}]}, {title: 'Order on All pieces', name: 'allOrder', by: [{field: 'allOrder', direction: 'asc'}]}],
   preview: {
     select: {title: 'name', subtitle: 'category.singular', media: 'photos.0', hidden: 'hidden'},
     prepare: ({title, subtitle, media, hidden}) => ({title: hidden ? `${title} (hidden)` : title, subtitle, media}),

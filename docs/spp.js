@@ -27,6 +27,18 @@
   var MAP = 'https://www.google.com/maps/search/?api=1&query=Maison%20%C3%89clat%20Cairo';
   var WM = 'assets/wordmark.png';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* pieces that have a builder in the atelier get a way in from their page */
+  var BUILD = {
+    'bomma-pebbles-large': ['p', 'Stack the glass in your own order and colours, see it lit, then send us your design.'],
+    'bocci': ['c', 'Blow your own cluster to the size of your room, then send us your design.'],
+    'dali': ['f', 'Choose the leather and the glass, see it lit, then send us your design.'],
+    'noctambule': ['gf', 'Choose how many glass sections it has, see it lit, then send us your design.'],
+    'noctambule-suspension-lamp-with-bowl': ['gp', 'Choose how many glass sections it has, see it lit, then send us your design.']
+  };
+  function atelier(p) {
+    var b = BUILD[p.slug]; if (!b) return '';
+    return '<a class="spp-atl" href="' + BASE + 'customize.html?b=' + b[0] + '"><span class="spp-atl-t"><b>Make it your own</b><small>' + esc(b[1]) + '</small></span><span class="spp-atl-go">Open the builder</span></a>';
+  }
   function dd(s) { return String(s == null ? '' : s).replace(/Ø\s*/g, 'D'); }
   /* sizes in the catalogue are in millimetres; say so when no unit is written */
   function mm(s) { s = String(s == null ? '' : s).trim(); return /\d$/.test(s) && !/(mm|cm|m|in|")$/i.test(s) ? s + ' mm' : s; }
@@ -73,11 +85,18 @@
     /* colours: each can carry its own photo (from Sanity); older pieces list finishes without one */
     var fins = (p.colours && p.colours.length ? p.colours : (p.finishes || [])).filter(function (f) { return f && f.name; })
       .map(function (f) { return { name: f.name, hex: f.swatch || f.hex || hexOf(f.name), img: f.image || '' }; });
-    var swatch = fins.every(function (f) { return f.hex; });
+    var swatch = false; /* colours read as words: the client asked for names, not circles */
+    /* a piece made of two parts, entered in Sanity as "Leather: black, brown" and "Glass: clear, orange",
+       gets one picker per part instead of two long buttons */
+    var groups = fins.length > 0 && fins.every(function (f) { return /^\s*[^:,]{1,30}:\s*\S/.test(f.name); }) ? fins.map(function (f) {
+      var m = f.name.match(/^\s*([^:]+):\s*(.+)$/);
+      return { label: m[1].trim().charAt(0).toUpperCase() + m[1].trim().slice(1), opts: m[2].split(/\s*,\s*|\s+and\s+/).map(function (o) { o = o.trim(); return o.charAt(0).toUpperCase() + o.slice(1); }).filter(Boolean) };
+    }) : null, gsel = groups ? groups.map(function () { return 0; }) : [];
+    if (groups) fins = [];
     /* materials: a list with photos and a note, or one line of text */
     var mtl = Array.isArray(p.materials) ? p.materials.filter(function (m) { return m && m.name; }).map(function (m) { return { name: m.name, img: m.image || '', note: m.note || '' }; }) : [];
     var matLine = p.materialsText || (mtl.length ? mtl.map(function (m) { return m.name; }).join(', ') : (typeof p.materials === 'string' && p.materials) || p.mat);
-    var mtlPh = mtl.length && mtl.every(function (m) { return m.img; });
+    var mtlPh = false; /* materials read as words, like the colours; a material's photo still shows when it is picked */
     /* a colour's or a material's photo joins the photographs, and picking it shows it */
     fins.concat(mtl).forEach(function (o) { if (o.img && photos.indexOf(o.img) < 0) photos.push(o.img); });
     var n = photos.length;
@@ -124,11 +143,14 @@
         + sizes.map(function (s, k) { return '<button type="button" data-k="' + k + '">' + esc(s.label) + '</button>'; }).join('') + '</div><p class="spp-dm"></p></div>' : '')
       + (fins.length ? '<div><div class="spp-lab">Colour <span class="spp-cl"></span></div><div class="spp-sw" role="group" aria-label="Colour">'
         + fins.map(function (f, k) { return swatch ? '<button type="button" data-k="' + k + '" aria-label="' + esc(f.name) + '"><i style="--c:' + esc(f.hex) + '"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(f.name) + '</button>'; }).join('') + '</div></div>' : '')
+      + (groups ? groups.map(function (g, gi) { return '<div><div class="spp-lab">' + esc(g.label) + ' <span class="spp-gl" data-g="' + gi + '"></span></div><div class="spp-sw spp-gr" data-g="' + gi + '" role="group" aria-label="' + esc(g.label) + '">'
+        + g.opts.map(function (o, k) { return '<button type="button" class="txt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div></div>'; }).join('') : '')
       + (mtl.length > 1 ? '<div><div class="spp-lab">Material <span class="spp-ml"></span></div><div class="spp-sw spp-mt" role="group" aria-label="Material">'
         + mtl.map(function (m, k) { return mtlPh ? '<button type="button" class="mi" data-k="' + k + '" aria-label="' + esc(m.name) + '"><i style="background-image:url(\'' + BASE + esc(m.img) + '\')"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(m.name) + '</button>'; }).join('') + '</div><p class="spp-dm spp-mn"></p></div>' : '')
       + '<div class="spp-cta"><a class="spp-go" target="_blank" rel="noopener">Ask about it on WhatsApp</a><button type="button" class="pdp-sv spp-sv" data-slug="' + esc(p.slug) + '" aria-pressed="false" aria-label="Save ' + esc(p.name) + '"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"/></svg></button></div><p class="spp-pick"></p>'
       + '<ul class="spp-facts"><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 4.5h9.5v7.5H1.5zM11 7.5h3.2l2.3 2.5v2h-5.5"/><circle cx="4.5" cy="13.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/></svg><span>Delivered and set up by our team in Cairo. For other cities, <a class="spp-oc" href="' + WA + '" target="_blank" rel="noopener">ask us on WhatsApp</a>.</span></li>'
       + '<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 16V7l6-4 6 4v9"/><path d="M7 16v-5h4v5"/></svg><span>Showroom open Sat to Thu, 11:00 to 21:00</span></li></ul>'
+      + atelier(p)
       + '<div class="spp-acc">' + secs.map(function (s, k) { return '<details><summary>' + s[0] + '<i aria-hidden="true"></i></summary><div class="spp-bd">' + (s[1].indexOf('<p') === 0 || s[1].indexOf('<dl') === 0 ? s[1] : '<dl>' + s[1] + '</dl>') + '</div></details>'; }).join('') + '</div>'
       + '</div></main>'
       + '<section class="spp-rel spp-px" aria-labelledby="spp-rl"><div class="spp-rel-t"><h2 id="spp-rl">More ' + esc(cat[1].toLowerCase()) + '</h2><a href="' + BASE + cat[0] + '">All ' + esc(cat[1].toLowerCase()) + '</a></div><div class="spp-cards">'
@@ -231,7 +253,7 @@
     }
 
     /* size and colour, carried into the price and the WhatsApp message */
-    var si = 0, ci = 0, mi = 0, szb = root.querySelectorAll('.spp-sz button'), tk = root.querySelector('.spp-tk'), swb = root.querySelectorAll('.spp-sw:not(.spp-mt) button'), mtb = root.querySelectorAll('.spp-mt button');
+    var si = 0, ci = 0, mi = 0, szb = root.querySelectorAll('.spp-sz button'), tk = root.querySelector('.spp-tk'), swb = root.querySelectorAll('.spp-sw:not(.spp-mt):not(.spp-gr) button'), mtb = root.querySelectorAll('.spp-mt button');
     function sync() {
       szb.forEach(function (b, k) { b.setAttribute('aria-pressed', k === si); });
       swb.forEach(function (b, k) { b.setAttribute('aria-pressed', k === ci); });
@@ -242,10 +264,14 @@
       var ml = root.querySelector('.spp-ml'); if (ml && m) ml.textContent = m.name;
       var mn = root.querySelector('.spp-mn'); if (mn && m) { mn.textContent = m.note; mn.hidden = !m.note; }
       var cl = root.querySelector('.spp-cl'); if (cl && f) cl.textContent = f.name;
+      if (groups) groups.forEach(function (g, gi) {
+        root.querySelectorAll('.spp-gr[data-g="' + gi + '"] button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === gsel[gi]); });
+        var gl = root.querySelector('.spp-gl[data-g="' + gi + '"]'); if (gl) gl.textContent = g.opts[gsel[gi]];
+      });
       var price = s && s.price ? s.price : p.price;
       root.querySelector('.spp-pr').innerHTML = priceHTML(price);
       var name = s ? (s.label.indexOf(p.name) === 0 ? s.label : p.name + ' (' + s.label + ')') : p.name;
-      var opt = [f ? f.name.toLowerCase() : '', m ? m.name.toLowerCase() : ''].filter(Boolean).join(', ');
+      var opt = [f ? f.name.toLowerCase() : '', groups ? groups.map(function (g, gi) { return g.opts[gsel[gi]].toLowerCase() + ' ' + g.label.toLowerCase(); }).join(', ') : '', m ? m.name.toLowerCase() : ''].filter(Boolean).join(', ');
       var what = name + ' ' + catWord + (opt ? ' in ' + opt : '');
       /* "the Retro", but "The Floating Glass" (no doubled "the") */
       var the = /^the\s/i.test(name) ? '' : 'the ';
@@ -259,6 +285,7 @@
     function show(img) { var k = img ? photos.indexOf(img) : -1; if (k > -1) go(k); }
     swb.forEach(function (b, k) { b.onclick = function () { ci = k; sync(); show(fins[k].img); }; });
     mtb.forEach(function (b, k) { b.onclick = function () { mi = k; sync(); show(mtl[k].img); }; });
+    root.querySelectorAll('.spp-gr').forEach(function (grp) { var gi = +grp.dataset.g; grp.querySelectorAll('button').forEach(function (b, k) { b.onclick = function () { gsel[gi] = k; sync(); }; }); });
     sync();
 
     /* save: the same list as the hearts on the cards (site.js toggles it on click) */

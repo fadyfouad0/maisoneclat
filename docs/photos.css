@@ -298,3 +298,23 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
 /* the wordmark is Bordeaux wherever it sits on a light ground: header, menu and footers. Over the dark hero it stays light */
 .wm{color:#421A1A}
 :is(.d3,.mn,.sv-bar) .h3-bar .nv:hover .wm{color:#421A1A}
+
+/* the menu dropdown: one short line of collections (option A) */
+:is(.d3,.mn,.sv-bar) .nv-pa .nv-pw{display:flex;align-items:center;gap:48px;padding-top:26px;padding-bottom:26px}
+:is(.d3,.mn,.sv-bar) .nv-pa .nv-k{flex:none;padding:0}
+:is(.d3,.mn,.sv-bar) .nv-pa .nv-cl{display:flex;flex-wrap:wrap;gap:12px 40px;flex:1;min-width:0}
+:is(.d3,.mn,.sv-bar) .nv .nv-pa .nv-cl>a{display:inline-flex;align-items:baseline;gap:10px;color:#0d0907;transition:opacity .3s ease}
+:is(.d3,.mn,.sv-bar) .nv-pa .nv-cl b{font-weight:400;font-size:30px;line-height:1;letter-spacing:-.04em}
+:is(.d3,.mn,.sv-bar) .nv-pa .nv-cl small{font-size:13px;color:var(--mu)}
+:is(.d3,.mn,.sv-bar) .nv-pa .nv-cl:hover>a:not(:hover){opacity:.45}
+:is(.d3,.mn,.sv-bar) .nv-pa .nv-all{flex:none;margin:0}
+
+/* the menu dropdown: collections as photo cards (option B) */
+:is(.d3,.mn,.sv-bar) .nv-pb .nv-pw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px;padding-top:24px;padding-bottom:28px}
+:is(.d3,.mn,.sv-bar) .nv-pb .nv-cc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+:is(.d3,.mn,.sv-bar) .nv .nv-pb .nv-cd{position:relative;display:block;height:clamp(240px,34vh,340px);overflow:hidden;background:#EAE3D8;color:#F4EFE7}
+:is(.d3,.mn,.sv-bar) .nv .nv-pb .nv-cd img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+:is(.d3,.mn,.sv-bar) .nv .nv-pb .nv-cd:hover img{transform:scale(1.04)}
+:is(.d3,.mn,.sv-bar) .nv .nv-pb .nv-cd::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 45%,rgba(13,9,7,.7));pointer-events:none}
+:is(.d3,.mn,.sv-bar) .nv .nv-pb .nv-cd span{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;font-weight:400;font-size:26px;line-height:1;letter-spacing:-.03em}
+:is(.d3,.mn,.sv-bar) .nv-pb .nv-all{margin:0 0 4px}

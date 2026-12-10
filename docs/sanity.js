@@ -2,11 +2,12 @@
    Every page asks window.ME_catalog() for the catalogue. It reads Sanity's public CDN once per page
    and turns each published product into the shape the pages already use. */
 (function () {
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
   var PROJECT = 'hnoq2gu0', DATASET = 'production', VERSION = 'v2025-01-01';
   var BASE = window.BASE || '';
 
   var Q = '*[_type == "product" && hidden != true && defined(slug.current)] | order(coalesce(order, 9999) asc, name asc){'
-    + '"slug": slug.current, name, "cat": category->title, availability, statement, price, collection, supplier,'
+    + '"slug": slug.current, name, order, homeOrder, allOrder, "cat": category->title, availability, statement, price, collection, supplier,'
     + ' materialLine, material, materialDetail, filterColours,'
     + ' "photos": coalesce(photos, [image] + coalesce(gallery, []))[defined(asset)]{"url": asset->url, "w": asset->metadata.dimensions.width,'
     + ' "h": asset->metadata.dimensions.height, hotspot, "bg": asset->metadata.palette.dominant.background,'
@@ -54,7 +55,7 @@
     var materials = (d.materials || []).filter(function (m) { return m && m.name; })
       .map(function (m) { return { name: m.name, note: m.note || '', image: one(m.image, 2400) }; });
     return {
-      slug: d.slug, name: d.name || '', cat: cat(d.cat),
+      slug: d.slug, name: d.name || '', cat: cat(d.cat), oCat: num(d.order), oHome: num(d.homeOrder), oAll: num(d.allOrder),
       mat: d.materialLine || d.material || '', materialsText: d.materialDetail || '', materials: materials,
       price: egp(d.price), label: AV[d.availability] || '', statement: !!d.statement,
       collection: d.collection || '', maker: d.collection || '', supplier: d.supplier || '', blurb: '', description: d.description || '',
@@ -145,6 +146,8 @@
       R.forEach(function (r) {
         var sec = document.querySelector(r[0]); if (!sec) return;
         var cards = [].slice.call(sec.querySelectorAll('.kc')), list = D.pieces.filter(function (p) { return p.label === r[1]; });
+        /* each homepage row has its own order (Order on the homepage), falling back to the category order */
+        list = list.map(function (p, i) { return [p, i]; }).sort(function (x, y) { var a = x[0].oHome != null ? x[0].oHome : (x[0].oCat != null ? x[0].oCat : 9999), b = y[0].oHome != null ? y[0].oHome : (y[0].oCat != null ? y[0].oCat : 9999); return a - b || x[1] - y[1]; }).map(function (x) { return x[0]; });
         if (!list.length) { sec.hidden = true; return; }
         cards.forEach(function (c, i) {
           var p = list[i]; if (!p) { c.hidden = true; return; }
