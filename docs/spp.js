@@ -105,7 +105,8 @@
 
     /* details: only what the catalogue has */
     var dimK = /diam|drop|height|width|length|depth|size|cable/i, litK = /light|bulb|lamp|kelvin|lumen|dimm/i, matK = /material|finish|glass|metal/i, ordK = /lead|deliver|install/i;
-    function rows(list) { return list.filter(function (r) { return r && r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join(''); }
+    /* a plain "Size" or "Material" row shows just its value: the section title already says what it is */
+    function rows(list) { return list.filter(function (r) { return r && r[1]; }).map(function (r) { return /^\s*(size|material)\s*$/i.test(r[0]) ? '<div class="spp-v"><dd>' + esc(r[1]) + '</dd></div>' : '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join(''); }
     var secs = [];
     var dims = sizes.length > 1 ? sizes.map(function (s) { return [s.label, s.detail]; }) : [];
     dims = dims.concat((sizes.length === 1 ? [[sizes[0].label, sizes[0].detail]] : []).concat(specs.filter(function (r) { return dimK.test(r.k); }).map(function (r) { return [r.k, mm(dd(r.v))]; })));
@@ -116,7 +117,6 @@
     if (lit.length) secs.push(['Light', rows(lit)]);
     var ord = specs.filter(function (r) { return ordK.test(r.k); }).map(function (r) { return [r.k, r.v]; });
     secs.push(['Delivery and installation', (ord.length ? '<dl>' + rows(ord) + '</dl>' : '') + '<p' + (ord.length ? ' style="margin-top:10px"' : '') + '>Our team delivers it and sets it up for you in Cairo.</p>']);
-    secs.push(['Care', '<p>Switch it off and let it cool, then dust it with a soft, dry cloth.</p>']);
 
     /* more pieces: same kind first */
     /* "More pendants": the first four of the same kind, by the client's Display order - category */
@@ -137,7 +137,7 @@
       + '</div></div>'
       + '<div class="spp-by"><span class="spp-crm"><a href="' + BASE + 'collection.html">Collection</a> / <a href="' + BASE + cat[0] + '">' + esc(cat[1]) + '</a></span>'
       + '<div class="spp-nm"><h1>' + esc(p.name) + '</h1><p class="spp-pr">' + priceHTML(p.price) + '</p></div>'
-      + '<p class="spp-mk"><b>' + esc(p.cat) + '</b><span>' + esc(p.mat) + '</span>' + (p.supplier ? '<span class="spp-su">Supplier <b>' + esc(p.supplier) + '</b></span>' : '') + '</p>'
+      + '<p class="spp-mk"><b>' + esc(p.cat) + '</b>' + (p.supplier ? '<span class="spp-su">Supplier <b>' + esc(p.supplier) + '</b></span>' : '') + '</p>'
       /* the description, when the client writes one in Sanity: a few lines, with Read more for longer text */
       + (p.description ? '<div class="spp-ds"><p>' + esc(p.description).replace(/\n\s*\n/g, '</p><p>') + '</p><button class="spp-dsm" type="button" hidden>Read more</button></div>' : '')
       + (sizes.length > 1 ? '<div><div class="spp-lab">Size</div><div class="spp-sz" role="group" aria-label="Size"><span class="spp-tk" aria-hidden="true" style="width:calc((100% - 8px) / ' + sizes.length + ')"></span>'
@@ -149,8 +149,6 @@
       + (mtl.length > 1 ? '<div><div class="spp-lab">Material <span class="spp-ml"></span></div><div class="spp-sw spp-mt" role="group" aria-label="Material">'
         + mtl.map(function (m, k) { return mtlPh ? '<button type="button" class="mi" data-k="' + k + '" aria-label="' + esc(m.name) + '"><i style="background-image:url(\'' + BASE + esc(m.img) + '\')"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(m.name) + '</button>'; }).join('') + '</div><p class="spp-dm spp-mn"></p></div>' : '')
       + '<div class="spp-cta"><a class="spp-go" target="_blank" rel="noopener">Ask about it on WhatsApp</a><button type="button" class="pdp-sv spp-sv" data-slug="' + esc(p.slug) + '" aria-pressed="false" aria-label="Save ' + esc(p.name) + '"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 13.6S1.7 9.9 1.7 5.9A3.15 3.15 0 0 1 8 4.6a3.15 3.15 0 0 1 6.3 1.3c0 4-6.3 7.7-6.3 7.7z"/></svg></button></div><p class="spp-pick"></p>'
-      + '<ul class="spp-facts"><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 4.5h9.5v7.5H1.5zM11 7.5h3.2l2.3 2.5v2h-5.5"/><circle cx="4.5" cy="13.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/></svg><span>Delivered and set up by our team in Cairo. For other cities, <a class="spp-oc" href="' + WA + '" target="_blank" rel="noopener">ask us on WhatsApp</a>.</span></li>'
-      + '<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 16V7l6-4 6 4v9"/><path d="M7 16v-5h4v5"/></svg><span>Showroom open Sat to Thu, 11:00 to 21:00</span></li></ul>'
       + atelier(p)
       + '<div class="spp-acc">' + secs.map(function (s, k) { return '<details><summary>' + s[0] + '<i aria-hidden="true"></i></summary><div class="spp-bd">' + (s[1].indexOf('<p') === 0 || s[1].indexOf('<dl') === 0 ? s[1] : '<dl>' + s[1] + '</dl>') + '</div></details>'; }).join('') + '</div>'
       + '</div></main>'
@@ -191,6 +189,8 @@
            (a wide screen makes the box wider than the photo): then show it whole on its own backdrop */
         var box = im.closest('.spp-fr'), fill = true;
         if (box && box.clientWidth && box.clientHeight) { var br = box.clientWidth / box.clientHeight, pr = w / h; fill = 1 - Math.min(pr / br, br / pr) <= .12; }
+        /* desktop stage: always the whole photo, on the page's own colour */
+        if (box && matchMedia('(min-width: 901px)').matches) { im.style.objectFit = 'contain'; im.style.backgroundColor = ''; return; }
         im.style.objectFit = fill ? 'cover' : 'contain';
         im.style.backgroundColor = !fill ? (plain || edge || '') : '';   /* the photo's own backdrop carries to the frame's edges */
       }
@@ -220,7 +220,10 @@
     var fr = root.querySelector('.spp-fr'), ims = fr.querySelectorAll(':scope>img');
     [].forEach.call(root.querySelectorAll('.spp-fr>img, .spp-th img'), fit);
     var th = root.querySelectorAll('.spp-th button'), ct = root.querySelector('.spp-ct'), i = 0;
-    function go(k) { i = (k + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); if (pair) fr.classList.toggle('ls-here', i === 0); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); if (j === i && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); if (ct) ct.textContent = (i + 1) + ' / ' + n; }
+    /* the frame takes the shape of the photo it shows (tall, square or wide), so the whole photo is seen with nothing cut off */
+    function shape() { var im = ims[i]; if (im && im.naturalWidth) fr.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(4)); }
+    ims.forEach(function (im, j) { if (!(im.complete && im.naturalWidth)) im.addEventListener('load', function () { if (j === i) shape(); }, { once: true }); });
+    function go(k) { i = (k + n) % n; ims.forEach(function (im, j) { im.classList.toggle('on', j === i); }); shape(); if (pair) fr.classList.toggle('ls-here', i === 0); th.forEach(function (b, j) { b.setAttribute('aria-current', j === i); if (j === i && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); if (ct) ct.textContent = (i + 1) + ' / ' + n; }
     fr.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { go(i + +b.dataset.s); }; });
     th.forEach(function (b) { b.onclick = function () { go(+b.dataset.k); }; });
     /* the column of thumbnails scrolls with a chevron under it when there are more than fit */

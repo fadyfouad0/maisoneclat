@@ -105,6 +105,7 @@ html.spp-on .d3,html.spp-on body{background:#F4EFE7}
 .spp-bd dl{margin:0}
 .spp-bd dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14px}
 .spp-bd dt{color:var(--spp-mute)}.spp-bd dd{margin:0;text-align:right;color:var(--spp-ink)}
+.spp-bd dl .spp-v dd{text-align:left}
 
 /* more pieces */
 .spp-rel{padding-block:96px}
@@ -309,3 +310,12 @@ html body .spp .spp-sv:hover{border-color:#421A1A!important;background:rgba(66,2
 .spp-atl-go{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid #0d0907;border-radius:999px;font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
 .spp-atl:hover .spp-atl-go{background:#0d0907;color:#F4EFE7}
 @media (max-width:600px){.spp-atl{flex-direction:column;align-items:flex-start}}
+
+/* Desktop: a fixed stage, the same size on every product. Each photo sits whole in the middle of it, in its own shape, on the page's
+   cream, so the arrows at the stage's sides never move. Phone: the frame follows the photo's shape, as wide as the screen. */
+@media (min-width:901px){
+  .spp-fr,.spp-ph:not(.has-th) .spp-fr{--H:max(440px,calc(100svh - var(--spp-top,80px) - 64px));flex:1;min-width:0;width:auto;height:var(--H);max-height:none;aspect-ratio:auto;background:transparent}
+}
+@media (max-width:900px){
+  .spp-fr,.spp-ph:not(.has-th) .spp-fr{--H:min(62svh,calc(100svh - var(--spp-top,56px) - 200px));width:min(100%,calc(var(--H) * var(--ar,.8)));height:auto;max-height:var(--H);aspect-ratio:var(--ar,.8);margin-inline:auto}
+}
