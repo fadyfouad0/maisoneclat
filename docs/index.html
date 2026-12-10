@@ -380,6 +380,8 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
 <script id="tour-js">
 (function(){
   function cl(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  /* write a style value only when it changed: an unchanged write still makes the browser restyle the whole hero on every frame */
+  function sp(el, k, v){ v = String(v); var c = el.__pc || (el.__pc = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } }
   function sm(a, b, v){ v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); }
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FEND = .86;              /* the walk ends here; the rest of the scroll belongs to the closing line */
@@ -394,7 +396,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
   function jump(){
     var y = endY(); if (!y) return;
     tours.forEach(function(o){ o.snap = 12; });
-    window.scrollTo(0, y);
+    if (window.ME_lenis) window.ME_lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
   }
 
   function Tour(sec){
@@ -420,7 +422,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
   function sheets(o, S, src, pre){
     o.S = S; o.mode = 'sheet'; o.v.style.display = 'none'; o.v.removeAttribute('src');
     var c = document.createElement('canvas'); c.className = 'tr-c tr-cs'; c.setAttribute('aria-hidden', 'true');
-    o.v.parentNode.insertBefore(c, o.v); o.c = c; o.ctx = c.getContext('2d'); o.imgs = []; o.last = -1;
+    o.v.parentNode.insertBefore(c, o.v); o.c = c; o.ctx = c.getContext('2d', { alpha: false }); o.imgs = []; o.last = -1;
     var k = 0, live = 0;
     (function next(){
       while (live < 4 && k < S.count) {
@@ -442,8 +444,8 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
   function frameAt(o, i){
     var si = Math.floor(i / o.S.per);
     for (var d = 0; d <= o.S.count; d++) {           /* nearest loaded sheet, so it never goes blank while loading */
-      if (o.imgs[si - d]) return { im: o.imgs[si - d], c: d ? o.S.per - 1 : i % o.S.per };
-      if (o.imgs[si + d]) return { im: o.imgs[si + d], c: d ? 0 : i % o.S.per };
+      if (o.imgs[si - d]) return { im: (o.bm && o.bm[si - d]) || o.imgs[si - d], c: d ? o.S.per - 1 : i % o.S.per };
+      if (o.imgs[si + d]) return { im: (o.bm && o.bm[si + d]) || o.imgs[si + d], c: d ? 0 : i % o.S.per };
     }
     return null;
   }
@@ -453,11 +455,25 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
     o.ctx.globalAlpha = a;
     o.ctx.drawImage(f.im, (f.c % o.S.cols) * o.S.fw, Math.floor(f.c / o.S.cols) * o.S.fh, o.S.fw, o.S.fh, (W - w) / 2, (H - h) / 2, w, h);
   }
+  /* desktop: the images just ahead of the scroll are decoded off the main thread (from the cached file, as a bitmap),
+     so drawing one never stops the page to decode it. Only a short run around the current one is kept, to stay light on memory. */
+  function warm(o, i){
+    if (!window.createImageBitmap || !window.fetch || o.sec.closest('.ph')) return;
+    var per = o.S.per, si = Math.floor(i / per), a = per === 1 ? 6 : 1, z = per === 1 ? 18 : 1, ka = per === 1 ? 12 : 1, kz = per === 1 ? 30 : 2;
+    if (o.wi === si) return; o.wi = si;
+    o.bm = o.bm || {}; o.bmp = o.bmp || {};
+    for (var k = si - a; k <= si + z; k++) {
+      var im = o.imgs[k]; if (!im || o.bm[k] || o.bmp[k]) continue;
+      (function(k, im){ o.bmp[k] = 1; fetch(im.currentSrc || im.src).then(function(r){ return r.blob(); }).then(function(bl){ return createImageBitmap(bl); }).then(function(b){ o.bmp[k] = 0; if (k < o.wi - ka || k > o.wi + kz) { if (b.close) b.close(); return; } o.bm[k] = b; }, function(){ o.bmp[k] = 0; }); })(k, im);
+    }
+    for (var key in o.bm) if (key < si - ka || key > si + kz) { if (o.bm[key].close) o.bm[key].close(); delete o.bm[key]; }
+  }
   function drawSheet(o, f){
     var r = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, o.S.fw * 1.25 / (o.c.clientWidth || 1))), W = Math.round(o.c.clientWidth * r)   /* never draw far beyond the frames' own size */, H = Math.round(o.c.clientHeight * r);
     if (o.c.width !== W || o.c.height !== H) { o.c.width = W; o.c.height = H; o.last = -1; }
     var x = f * (o.S.n - 1), i = Math.floor(x), fr = x - i, key = Math.round(x * 24);
     if (key === o.last) return; o.last = key;
+    warm(o, i);
     o.ctx.imageSmoothingEnabled = true; o.ctx.imageSmoothingQuality = 'high';
     blit(o, i, 1);
     if (fr > .02 && i + 1 < o.S.n) blit(o, i + 1, fr);  /* blend into the next frame, so the walk never steps */
@@ -487,40 +503,41 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
       var walk = span - H;                         /* the last screen of scroll is the hand-over */
       var t = walk > 0 ? cl(-r.top / walk) : 0;
       var q = walk > 0 ? cl((-r.top - walk) / H) : 0;
-      o.el.style.setProperty('--q', q.toFixed(4));
-      o.sec.style.setProperty('--qy', ((1 - q) * H).toFixed(1) + 'px');   /* where the next section's top edge is */
-      var nx = o.sec.nextElementSibling; if (nx) nx.style.setProperty('--sh', (q > 0 && q < 1 ? Math.min(1, (1 - q) * 4) : 0).toFixed(3));
-      if (still) { t = .95; q = 0; o.el.style.setProperty('--q', 0); o.sec.style.setProperty('--qy', H + 'px'); }
-      o.p = (still || o.snap > 0) ? t : o.p + (t - o.p) * (o.mode === 'sheet' ? .14 : .085);
+      sp(o.el, '--q', q.toFixed(4));
+      sp(o.sec, '--qy', ((1 - q) * H).toFixed(1) + 'px');   /* where the next section's top edge is */
+      var nx = o.sec.nextElementSibling; if (nx) sp(nx, '--sh', (q > 0 && q < 1 ? Math.min(1, (1 - q) * 4) : 0).toFixed(3));
+      if (still) { t = .95; q = 0; sp(o.el, '--q', 0); sp(o.sec, '--qy', H + 'px'); }
+      /* with the smooth desktop scroll the position already glides, so the walk follows it more closely instead of easing twice */
+      o.p = (still || o.snap > 0) ? t : o.p + (t - o.p) * (window.ME_lenis ? .32 : o.mode === 'sheet' ? .14 : .085);
       if (o.snap > 0) o.snap--;
       if (Math.abs(t - o.p) < .00025) o.p = t;
       var p = o.p, st = o.el.style;
       seek(o, cl(p / FEND));
       var sk = 1 - sm(.74, .8, p);   /* the way out is there from the first screen */
       if (o.ct) { var n = 0; o.ks.forEach(function(k, i){ if (p >= +k.getAttribute('data-a') - .02) n = i + 1; }); o.ct.innerHTML = '<b>' + ('0' + Math.max(1, n)).slice(-2) + '</b>&nbsp;/&nbsp;' + ('0' + o.ks.length).slice(-2); }
-      st.setProperty('--sk', sk.toFixed(3)); st.setProperty('--skp', sk > .5 ? 'auto' : 'none'); if (o.skip) o.skip.tabIndex = sk > .5 ? 0 : -1;
+      sp(o.el, '--sk', sk.toFixed(3)); sp(o.el, '--skp', sk > .5 ? 'auto' : 'none'); if (o.skip && o.skip.tabIndex !== (sk > .5 ? 0 : -1)) o.skip.tabIndex = sk > .5 ? 0 : -1;
       var lt = cl((performance.now() - o.t0) / 5000); lt = 1 - Math.pow(1 - lt, 3);
-      st.setProperty('--cz', (1.06 - .06 * lt + .03 * sm(.86, 1, p)).toFixed(4));
-      st.setProperty('--io', sm(.005, .05, p).toFixed(3));
+      sp(o.el, '--cz', (1.06 - .06 * lt + .03 * sm(.86, 1, p)).toFixed(4));
+      sp(o.el, '--io', sm(.005, .05, p).toFixed(3));
       o.ks.forEach(function(k){
         var a = +k.getAttribute('data-a'), b = +k.getAttribute('data-b');
         var v = Math.min(sm(a, a + .035, p), 1 - sm(b - .035, b, p));
-        k.style.setProperty('--k', v.toFixed(3));
-        k.style.setProperty('--kd', p > (a + b) / 2 ? -1 : 1);
+        sp(k, '--k', v.toFixed(3));
+        sp(k, '--kd', p > (a + b) / 2 ? -1 : 1);
       });
-      st.setProperty('--ro', (sm(.03, .07, p)).toFixed(3));
-      st.setProperty('--pr', cl(p / FEND).toFixed(4));
+      sp(o.el, '--ro', (sm(.03, .07, p)).toFixed(3));
+      sp(o.el, '--pr', cl(p / FEND).toFixed(4));
       var room = 0; ROOMS.forEach(function(x, i){ if (cl(p / FEND) >= x) room = i; });
-      o.rl.forEach(function(s, i){ s.classList.toggle('on', i === room); });
-      st.setProperty('--ed', sm(.8, .87, p).toFixed(3));
-      st.setProperty('--e1', sm(.8, .85, p).toFixed(3));
-      st.setProperty('--e2', sm(.81, .87, p).toFixed(3));
-      st.setProperty('--e3', sm(.83, .89, p).toFixed(3));
-      var e4 = sm(.86, .91, p); st.setProperty('--e4', e4.toFixed(3)); st.setProperty('--ep', e4 > .5 ? 'auto' : 'none');
-      st.setProperty('--xt', 0);
+      if (o.room !== room) { o.room = room; o.rl.forEach(function(s, i){ s.classList.toggle('on', i === room); }); }
+      sp(o.el, '--ed', sm(.8, .87, p).toFixed(3));
+      sp(o.el, '--e1', sm(.8, .85, p).toFixed(3));
+      sp(o.el, '--e2', sm(.81, .87, p).toFixed(3));
+      sp(o.el, '--e3', sm(.83, .89, p).toFixed(3));
+      var e4 = sm(.86, .91, p); sp(o.el, '--e4', e4.toFixed(3)); sp(o.el, '--ep', e4 > .5 ? 'auto' : 'none');
+      sp(o.el, '--xt', 0);
       var xd = q * .62;  /* the room dims as the next section covers it */
-      st.setProperty('--xd', xd.toFixed(3));
-      o.sec.style.setProperty('--xd', xd.toFixed(3));
+      sp(o.el, '--xd', xd.toFixed(3));
+      sp(o.sec, '--xd', xd.toFixed(3));
       
     });
     requestAnimationFrame(tick);

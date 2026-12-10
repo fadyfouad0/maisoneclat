@@ -1450,3 +1450,33 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+/* smooth scrolling on desktop (mouse wheel and trackpad): the page glides to a stop instead of stepping.
+   Touch screens keep their own native scrolling. Nothing else changes: the page still scrolls natively underneath,
+   so every scroll effect reads the same position as before. Off for people who ask for reduced motion. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js'; s.async = true;
+  s.onload = function () {
+    if (!window.Lenis) return;
+    var st = document.createElement('style');
+    st.textContent = 'html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth iframe{pointer-events:none}html.lenis{scroll-behavior:auto!important}';
+    document.head.appendChild(st);
+    var L = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, anchors: false, allowNestedScroll: true, autoRaf: true });
+    window.ME_lenis = L;
+    /* menus, the search and the lightbox lock the page by hiding its overflow: the glide pauses with them */
+    var de = document.documentElement, b = document.body, was = false;
+    function lockCheck() {
+      var h = getComputedStyle(de).overflowY, bo = getComputedStyle(b).overflowY;
+      var locked = h === 'hidden' || h === 'clip' || bo === 'hidden' || bo === 'clip';
+      if (locked === was) return; was = locked;
+      if (locked) L.stop(); else L.start();
+    }
+    var mo = new MutationObserver(lockCheck);
+    mo.observe(de, { attributes: true, attributeFilter: ['class', 'style'] });
+    mo.observe(b, { attributes: true, attributeFilter: ['class', 'style'] });
+    lockCheck();
+  };
+  document.head.appendChild(s);
+})();
