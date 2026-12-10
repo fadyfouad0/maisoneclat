@@ -2,9 +2,9 @@
 (function(){
   var CATS = [
     ['collection.html', 'All pieces'],
-    ['chandeliers.html', 'Chandeliers', [['chandeliers.html#baccarat', 'Baccarat']]],
+    ['chandeliers.html', 'Chandeliers'],
     ['pendants.html', 'Pendants'],
-    ['appliques.html', 'Appliques', [['appliques.html#baccarat', 'Baccarat']]],
+    ['appliques.html', 'Appliques'],
     ['table-lamps.html', 'Table lamps'],
     ['floor-lamps.html', 'Floor lamps'],
     ['outdoor.html', 'Outdoor'],
@@ -107,6 +107,16 @@
       h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
     });
   }
+
+  /* the collections under each kind are the subcategories in Sanity, in the client's order */
+  if (window.ME_subs) window.ME_subs().then(function(subs){
+    var changed = false;
+    CATS.forEach(function(c){
+      var mine = subs.filter(function(s){ return s.page === c[0]; });
+      if (mine.length) { c[2] = mine.map(function(s){ return [c[0] + '#' + s.slug, s.title]; }); changed = true; }
+    });
+    if (changed && root && !root.classList.contains('on')) { root.remove(); root = null; }
+  }).catch(function(){});
 
   function open(btn){
     if (!root) build();

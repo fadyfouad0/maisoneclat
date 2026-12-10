@@ -7,7 +7,7 @@
   var BASE = window.BASE || '';
 
   var Q = '*[_type == "product" && hidden != true && defined(slug.current)] | order(coalesce(order, 9999) asc, name asc){'
-    + '"slug": slug.current, name, order, homeOrder, allOrder, "cat": category->title, availability, statement, price, collection, supplier,'
+    + '"slug": slug.current, name, order, orderLabel, orderAll, "cat": category->title, "sub": subcategory->title, availability, statement, "stImg": statementImage.asset->url, price, collection, supplier,'
     + ' materialLine, material, materialDetail, filterColours,'
     + ' "photos": coalesce(photos, [image] + coalesce(gallery, []))[defined(asset)]{"url": asset->url, "w": asset->metadata.dimensions.width,'
     + ' "h": asset->metadata.dimensions.height, hotspot, "bg": asset->metadata.palette.dominant.background,'
@@ -55,7 +55,8 @@
     var materials = (d.materials || []).filter(function (m) { return m && m.name; })
       .map(function (m) { return { name: m.name, note: m.note || '', image: one(m.image, 2400) }; });
     return {
-      slug: d.slug, name: d.name || '', cat: cat(d.cat), oCat: num(d.order), oHome: num(d.homeOrder), oAll: num(d.allOrder),
+      slug: d.slug, name: d.name || '', cat: cat(d.cat), oCat: num(d.order), oHome: num(d.orderLabel), oAll: num(d.orderAll),
+      sub: d.sub || '', stImg: one(d.stImg, 1600),
       mat: d.materialLine || d.material || '', materialsText: d.materialDetail || '', materials: materials,
       price: egp(d.price), label: AV[d.availability] || '', statement: !!d.statement,
       collection: d.collection || '', maker: d.collection || '', supplier: d.supplier || '', blurb: '', description: d.description || '',
@@ -118,6 +119,28 @@
       }).catch(function (err) { if (window.console) console.error('Maison Éclat: could not load the categories from Sanity.', err); return []; });
     }
     return ccache;
+  };
+
+  /* subcategories are the collections inside a kind (Classic, Modern, Glass under Chandeliers):
+     the menu cards and the tabs on a kind's page. Image is optional; order is the client's. */
+  var SQ = '*[_type == "subcategory" && defined(title)] | order(coalesce(order, 99) asc, title asc){title, order, "cat": parent->title, "img": image{"url": asset->url, hotspot}}';
+  var scache = null;
+  window.ME_subs = function () {
+    if (!scache) {
+      var u = 'https://' + PROJECT + '.apicdn.sanity.io/' + VERSION + '/data/query/' + DATASET + '?perspective=published&query=' + encodeURIComponent(SQ);
+      scache = fetch(u).then(function (r) { if (!r.ok) throw new Error('sanity ' + r.status); return r.json(); }).then(function (j) { return j.result || []; }, function (err) {
+        /* the design preview can't reach Sanity; its own copy may carry the list */
+        return fetch(BASE + 'preview-data.json').then(function (r) { if (!r.ok) throw err; return r.json(); }).then(function (j) { return j.subs || []; });
+      }).then(function (list) {
+        return list.map(function (c) {
+          var k = cat(c.cat);
+          return { key: k, page: PAGE[k] || '', title: c.title || '', order: num(c.order),
+            slug: String(c.title || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+            img: c.img && c.img.url ? (/^https?:/.test(c.img.url) ? url(c.img, 900, 1125) : c.img.url) : '' };
+        }).filter(function (c) { return c.page && c.title; });
+      }).catch(function (err) { if (window.console) console.error('Maison Éclat: could not load the subcategories from Sanity.', err); return []; });
+    }
+    return scache;
   };
 
   /* a category page's top photo comes from its Cover image in Sanity */

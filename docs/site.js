@@ -304,7 +304,7 @@
   function matches(p) {
     var q = state.q.trim().toLowerCase();
     if (q) {
-      var hay = [p.name, p.cat, p.mat, p.maker, p.collection].join(' ').toLowerCase();
+      var hay = [p.name, p.cat, p.mat, p.maker, p.collection, p.sub].join(' ').toLowerCase();
       if (hay.indexOf(q) === -1) return false;
     }
     if (state.av !== 'All') {
@@ -313,7 +313,7 @@
     }
     if (state.mat !== 'All' && tokens(p.mat).indexOf(state.mat.toLowerCase()) === -1) return false;
     if (state.clr !== 'All' && tokens(p.color).indexOf(state.clr.toLowerCase()) === -1) return false;
-    if (state.col && String(p.collection || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') !== state.col) return false;
+    if (state.col && String(p.sub || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') !== state.col) return false;
     /* the dropdown filters: several choices in one group widen, groups narrow */
     var M = state.multi;
     if (M.av.length && M.av.indexOf(p.label) === -1) return false;
@@ -748,7 +748,8 @@
         d.classList.toggle('on', j === i);
       });
     }
-    dots.forEach(function (d, j) { on(d, 'click', function () { go(j); rest(); }); });
+    function wire(list) { list.forEach(function (d) { if (d.__w) return; d.__w = 1; on(d, 'click', function () { go(dots.indexOf(d)); rest(); }); }); }
+    wire(dots);
     if (opts.prev) on($(opts.prev), 'click', function () { go(i - 1); rest(); });
     if (opts.next) on($(opts.next), 'click', function () { go(i + 1); rest(); });
     function rest() { if (timer) { clearInterval(timer); timer = null; } start(); }
@@ -768,7 +769,9 @@
       area.addEventListener('touchcancel', function () { x0 = null; }, { passive: true });
     }
     go(0); start();
-    return { go: go };
+    /* slides added later (statement pieces from Sanity) join the loop */
+    function refresh() { dots = $$(opts.dots); n = dots.length; wire(dots); go(i); }
+    return { go: go, refresh: refresh };
   }
 
   function setOnly(nodes, i) {
@@ -778,15 +781,17 @@
     });
   }
 
+  var SP_SL = {};
   function homeSliders() {
     /* statement pieces */
-    var lamps = $$('.d3 .sp-l'), words = $$('.d3 .sp-w'), metas = $$('.d3 .sp-s'), cards = $$('.d3 .sp-card');
-    if (lamps.length) {
-      slider({
-        dots: '.d3 .sp-dots .sp-dot', every: 3200,
-        apply: function (i) { setOnly(lamps, i); setOnly(words, i); setOnly(metas, i); setOnly(cards, i); }
-      });
+    function spApply(R) {
+      return function (i) {
+        ['.sp-l', '.sp-w', '.sp-card'].forEach(function (k) { setOnly($$(R + ' ' + k), i); });
+        var sides = $$(R + ' .sp-side');
+        if (sides.length) sides.forEach(function (sd) { setOnly($$('.sp-s', sd), i); }); else setOnly($$(R + ' .sp-s'), i);
+      };
     }
+    if ($('.d3 .sp-l')) SP_SL.d3 = slider({ dots: '.d3 .sp-dots .sp-dot', every: 3200, apply: spApply('.d3') });
     /* see them in a room */
     var ims = $$('.d3 .lk-im'), cap = $('.d3 .lk-cap'), lcards = $$('.d3 .lk-card');
     var hs = $$('.d3 .lk-hs');
@@ -817,11 +822,7 @@
       });
     }
     /* the phone has the same two, with its own markup */
-    var pl = $$('.ph .sp-l'), pw = $$('.ph .sp-w'), ps = $$('.ph .sp-s'), pc = $$('.ph .sp-card');
-    if (pl.length) {
-      slider({ dots: '.ph .sp-dots .sp-dot', every: 3200, swipe: 'section',
-        apply: function (i) { setOnly(pl, i); setOnly(pw, i); setOnly(ps, i); setOnly(pc, i); } });
-    }
+    if ($('.ph .sp-l')) SP_SL.ph = slider({ dots: '.ph .sp-dots .sp-dot', every: 3200, swipe: 'section', apply: spApply('.ph') });
     var rim = $$('.ph .rm-im'), rcap = $$('.ph .rm-cap b'), rset = $$('.ph .rm-set');
     if (rim.length) {
       slider({ dots: '.ph .rm-dots .rm-dot', every: 6000,
@@ -1098,6 +1099,55 @@
     paintSaved();
   }
 
+  /* ---------------------------------------------------------------- statement pieces the client adds in Sanity:
+     Statement piece switched on and a cut-out photo (no background) uploaded. A piece already in the slider takes her photo;
+     a new one joins at the end. */
+  function statementAdd() {
+    var add = DATA.pieces.filter(function (p) { return p.statement && p.stImg; });
+    if (!add.length) return;
+    var STAND = { 'Floor lamp': 'floor', 'Table lamp': 'floor', 'Applique': 'wall', 'Outdoor': 'floor' };
+    ['.d3', '.ph'].forEach(function (R) {
+      var lamps = $$(R + ' .sp-l'); if (!lamps.length) return;
+      var grew = false;
+      add.forEach(function (p) {
+        var have = lamps.filter(function (im) { return im.getAttribute('data-slug') === p.slug; })[0];
+        if (have) { have.src = p.stImg; return; }
+        var last = lamps[lamps.length - 1], im = last.cloneNode(false);
+        im.className = 'sp-l'; im.src = p.stImg; im.alt = p.name; im.setAttribute('data-slug', p.slug);
+        if (STAND[p.cat]) im.setAttribute('data-stand', STAND[p.cat]); else im.removeAttribute('data-stand');
+        last.parentNode.appendChild(im); lamps.push(im);
+        var w0 = $$(R + ' .sp-w').pop();
+        if (w0) {
+          var w = document.createElement('span'); w.className = 'sp-w';
+          /* the big word was sized for names of up to eight letters; a longer name gets smaller so it stays on screen */
+          if (p.name.length > 8) w.style.fontSize = (8 / p.name.length).toFixed(3) + 'em';
+          w.innerHTML = p.name.split('').map(function (ch, k) { return '<span class="sp-c" style="transition-delay: ' + (0.05 + k * 0.03).toFixed(2) + 's;">' + (ch === ' ' ? '&nbsp;' : ch.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })) + '</span>'; }).join('');
+          w0.parentNode.appendChild(w);
+        }
+        var sides = $$(R + ' .sp-side');
+        (sides.length ? sides : [null]).forEach(function (sd) {
+          var s0 = sd ? $$('.sp-s', sd).pop() : $$(R + ' .sp-s').pop(); if (!s0) return;
+          var s = s0.cloneNode(true); s.classList.remove('on', 'out');
+          var a = $('span', s), b = $('b', s);
+          if (sd && sd.classList.contains('sp-sr')) { if (b) txt(b, p.price || 'On request'); }
+          else { if (a) txt(a, p.cat); if (b) txt(b, p.name); }
+          s0.parentNode.appendChild(s);
+        });
+        var c0 = $$(R + ' .sp-card').pop();
+        if (c0) {
+          var c = c0.cloneNode(true); c.classList.remove('on', 'out');
+          var ci = $('.sp-ci img', c); if (ci) { var cu = p.v1 || p.img; ci.src = /^https?:/.test(cu) ? cu : BASE + cu; ci.alt = p.name; ci.style.backgroundColor = p.bg || ''; }
+          var nb = $('.sp-ct > b', c); if (nb) txt(nb, p.name);
+          c0.parentNode.appendChild(c);
+        }
+        var d0 = $$(R + ' .sp-dot').pop();
+        if (d0) { var d = d0.cloneNode(false); d.__w = 0; d.setAttribute('aria-label', p.name); d.setAttribute('aria-pressed', 'false'); d.classList.remove('on'); d0.parentNode.appendChild(d); }
+        grew = true;
+      });
+      var sl = SP_SL[R.slice(1)]; if (grew && sl && sl.refresh) sl.refresh();
+    });
+  }
+
   /* ---------------------------------------------------------------- statement pieces, from the catalogue */
   function statementCards() {
     /* the cards beside the slider were typed in by hand and had drifted from the catalogue (Evette's price, Mira's link) */
@@ -1294,6 +1344,7 @@
     loadCatalogue().then(function () {
       if (PAGE === 'saved') savedPageWire();
       paintSaved();
+      statementAdd();
       statementCards();
       if (PAGE === 'piece') piecePage();
       else if (hasGrid() && ($('.d3-grid') || $('.ph .g2'))) { wireFilters(); lmRestore(); renderGrids(true); }
@@ -1336,14 +1387,14 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
 
-/* the menu: each kind of piece opens its collections as photo cards (option B), from Sanity; a kind with no collection opens nothing.
-   A collection's photo is its first piece in that kind, in the category order. */
+/* the menu: each kind of piece opens its collections as photo cards (option B). The collections are the subcategories in Sanity,
+   in the client's order; a kind with none opens nothing. A card's photo is the subcategory's own image, otherwise its first piece,
+   otherwise a piece of that kind not already used on another card. */
 (function () {
-  var PAGE = { 'Chandelier': 'chandeliers.html', 'Pendant': 'pendants.html', 'Applique': 'appliques.html', 'Table lamp': 'table-lamps.html', 'Floor lamp': 'floor-lamps.html', 'Outdoor': 'outdoor.html' };
-  function slug(s) { return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function src(u) { return !u ? '' : /^(https?:)?\/\//.test(u) ? u : (window.BASE || '') + u; }
   var here = (location.pathname.split('/').pop() || 'index.html');
+  function ord(a, b) { return (a.oCat == null ? 1e9 : a.oCat) - (b.oCat == null ? 1e9 : b.oCat); }
   /* the collection tabs on a kind's own page follow the same list */
   function tabs(cols, label) {
     var nav = document.querySelector('.ct-tabs'), h1 = document.getElementById('ct-h1');
@@ -1351,15 +1402,24 @@
       var box = h1 && h1.parentElement && h1.parentElement.parentElement && h1.parentElement.parentElement.parentElement; if (!box) return;
       var w = document.createElement('div'); w.className = 'px'; w.innerHTML = '<nav aria-label="Collections" class="ct-tabs"></nav>'; box.insertAdjacentElement('afterend', w); nav = w.firstChild;
     }
-    nav.innerHTML = '<a aria-current="page" class="ct-t on" href="#all">All ' + esc(label.toLowerCase()) + '</a>' + Object.keys(cols).sort().map(function (n) { return '<a aria-current="false" class="ct-t" href="#' + slug(n) + '">' + esc(n) + '</a>'; }).join('');
+    nav.innerHTML = '<a aria-current="page" class="ct-t on" href="#all">All ' + esc(label.toLowerCase()) + '</a>' + cols.map(function (c) { return '<a aria-current="false" class="ct-t" href="#' + c.slug + '">' + esc(c.title) + '</a>'; }).join('');
     try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {}
   }
-  function build(pieces) {
+  function build(subs, pieces) {
     var by = {};
-    pieces.forEach(function (p) {
-      var pg = p && p.collection && PAGE[p.cat]; if (!pg) return;
-      var c = by[pg] || (by[pg] = {}), e = c[p.collection] || (c[p.collection] = { n: 0, img: p.v1 || p.img || p.sq || '' });
-      e.n++;
+    subs.forEach(function (c) { (by[c.page] || (by[c.page] = [])).push(c); });
+    Object.keys(by).forEach(function (pg) {
+      var key = by[pg][0].key, kind = pieces.filter(function (p) { return p.cat === key; }).sort(ord), used = {};
+      by[pg].forEach(function (c) {
+        if (c.img) return;
+        var mine = kind.filter(function (p) { return p.sub === c.title; })[0];
+        if (mine) { c.pic = mine.v1 || mine.img; used[mine.slug] = 1; }
+      });
+      by[pg].forEach(function (c) {
+        if (c.img || c.pic) return;
+        var spare = kind.filter(function (p) { return !used[p.slug]; })[0];
+        if (spare) { c.pic = spare.v1 || spare.img; used[spare.slug] = 1; }
+      });
     });
     [].forEach.call(document.querySelectorAll('.nv-i'), function (it) {
       var b = it.querySelector('.nv-b'); if (!b) return;
@@ -1368,12 +1428,25 @@
       if (!p) { p = document.createElement('div'); it.appendChild(p); }
       p.className = 'nv-p nv-pa nv-pb';
       if (key === here) tabs(cols, b.textContent.trim());
-      p.innerHTML = '<div class="nv-pw px"><div class="nv-cc">' + Object.keys(cols).sort().map(function (n) {
-        var c = cols[n];
-        return '<a class="nv-cd" href="' + esc(href) + '#' + slug(n) + '">' + (c.img ? '<img src="' + esc(src(c.img)) + '" alt="" loading="lazy" decoding="async">' : '') + '<span>' + esc(n) + '</span></a>';
+      p.innerHTML = '<div class="nv-pw px"><div class="nv-cc">' + cols.map(function (c) {
+        var im = c.img || c.pic;
+        return '<a class="nv-cd" href="' + esc(href) + '#' + c.slug + '">' + (im ? '<img src="' + esc(src(im)) + '" alt="" loading="lazy" decoding="async">' : '') + '<span>' + esc(c.title) + '</span></a>';
       }).join('') + '</div><a class="nv-all" href="' + esc(href) + '"><span>All ' + esc(b.textContent.trim().toLowerCase()) + '</span></a></div>';
     });
+    /* the full-screen menu lists the same collections under each kind */
+    [].forEach.call(document.querySelectorAll('.mn-r > .mn-rn'), function (a) {
+      var href = a.getAttribute('href') || '', cols = by[href.split('/').pop()], r = a.parentElement, old = r.querySelector('.mn-rs');
+      if (old) old.remove();
+      if (!cols) return;
+      var sp = document.createElement('span'); sp.className = 'mn-rs';
+      sp.innerHTML = cols.map(function (c) { return '<a href="' + esc(href) + '#' + c.slug + '">' + esc(c.title) + '</a>'; }).join('');
+      r.appendChild(sp);
+    });
   }
-  function go() { if (window.ME_catalog) window.ME_catalog().then(function (j) { if (j && j.pieces && j.pieces.length) build(j.pieces); }).catch(function () {}); }
+  function go() {
+    if (!window.ME_subs || !window.ME_catalog) return;
+    Promise.all([window.ME_subs(), window.ME_catalog().catch(function () { return { pieces: [] }; })])
+      .then(function (r) { build(r[0], (r[1] && r[1].pieces) || []); }).catch(function () {});
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

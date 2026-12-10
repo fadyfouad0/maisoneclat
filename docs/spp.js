@@ -119,9 +119,10 @@
     secs.push(['Care', '<p>Switch it off and let it cool, then dust it with a soft, dry cloth.</p>']);
 
     /* more pieces: same kind first */
-    var rel = all.filter(function (x) { return x.slug !== p.slug && x.cat === p.cat; });
-    if (rel.length < 4) rel = rel.concat(all.filter(function (x) { return x.slug !== p.slug && x.cat !== p.cat; }));
-    rel = rel.slice(0, 4);
+    /* "More pendants": the first four of the same kind, by the client's Display order - category */
+    var rel = all.map(function (x, k) { return [x, k]; }).filter(function (e) { return e[0].slug !== p.slug && e[0].cat === p.cat; })
+      .sort(function (a, b) { var oa = a[0].oCat == null ? 1e9 : a[0].oCat, ob = b[0].oCat == null ? 1e9 : b[0].oCat; return oa - ob || a[1] - b[1]; })
+      .map(function (e) { return e[0]; }).slice(0, 4);
 
     var h = '<main class="spp-main spp-px">'
       /* thumbnails in a column beside the photo, as on a shop's product page */
@@ -153,8 +154,8 @@
       + atelier(p)
       + '<div class="spp-acc">' + secs.map(function (s, k) { return '<details><summary>' + s[0] + '<i aria-hidden="true"></i></summary><div class="spp-bd">' + (s[1].indexOf('<p') === 0 || s[1].indexOf('<dl') === 0 ? s[1] : '<dl>' + s[1] + '</dl>') + '</div></details>'; }).join('') + '</div>'
       + '</div></main>'
-      + '<section class="spp-rel spp-px" aria-labelledby="spp-rl"><div class="spp-rel-t"><h2 id="spp-rl">More ' + esc(cat[1].toLowerCase()) + '</h2><a href="' + BASE + cat[0] + '">All ' + esc(cat[1].toLowerCase()) + '</a></div><div class="spp-cards">'
-      + rel.map(function (x) { return '<a href="' + BASE + 'piece.html?p=' + esc(x.slug) + '"><div class="im"><img src="' + BASE + esc(x.img) + '" alt="" loading="lazy"></div><p>' + esc(x.name) + '</p><small>' + esc(x.mat) + '</small></a>'; }).join('') + '</div></section>'
+      + (rel.length ? '<section class="spp-rel spp-px" aria-labelledby="spp-rl"><div class="spp-rel-t"><h2 id="spp-rl">More ' + esc(cat[1].toLowerCase()) + '</h2><a href="' + BASE + cat[0] + '">All ' + esc(cat[1].toLowerCase()) + '</a></div><div class="spp-cards">'
+      + rel.map(function (x) { return '<a href="' + BASE + 'piece.html?p=' + esc(x.slug) + '"><div class="im"><img src="' + BASE + esc(x.img) + '" alt="" loading="lazy"></div><p>' + esc(x.name) + '</p><small>' + esc(x.mat) + '</small></a>'; }).join('') + '</div></section>' : '')
       + '<section class="spp-shb" aria-labelledby="spp-vs"><img class="spp-shb-ph" src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="" aria-hidden="true" loading="lazy">'
       + '<div class="spp-shb-top"><img src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="The showroom front at night, lit from inside" loading="lazy"></div><div class="spp-shb-in">'
       + '<span class="spp-open"><i aria-hidden="true"></i><span></span></span>'
