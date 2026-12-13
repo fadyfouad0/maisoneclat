@@ -131,8 +131,8 @@
   function mount() {
     F = window.ME_filter; if (!F) return;
     load();
-    /* a link from the homepage (collection.html#new, #in-the-showroom) arrives with that availability picked in the bar */
-    var HAV = { 'new': 'new', 'on-display': 'show', 'in-stock': 'order', 'in-the-showroom': 'show', 'made-to-order': 'order', 'last-piece': 'last' }[(location.hash || '').slice(1)];
+    /* a link from the homepage (collection.html#new, #in-stock) arrives with that availability picked in the bar */
+    var HAV = { 'new': 'new', 'on-display': 'show', 'in-stock': 'order', 'last-piece': 'last' }[(location.hash || '').slice(1)];
     if (HAV) { F.state.av = 'All'; F.state.multi.av = [HAV]; F.state.multi.mat = []; F.state.multi.clr = []; save(); }
     var cf = document.querySelector('.d3 section.cf');
     if (cf) { var d = build(false); cf.parentNode.insertBefore(d.el, cf); bars.push(d); }

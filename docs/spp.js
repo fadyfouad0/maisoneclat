@@ -89,7 +89,7 @@
     var sizes = (p.sizes || []).filter(function (s) { return s && s.label; }).map(function (s) { return { label: dd(s.label), detail: mm(dd(s.detail)), price: s.price }; });
     /* colours: each can carry its own photo (from Sanity); older pieces list finishes without one */
     var fins = (p.colours && p.colours.length ? p.colours : (p.finishes || [])).filter(function (f) { return f && f.name; })
-      .map(function (f) { return { name: f.name, hex: f.swatch || f.hex || hexOf(f.name), img: f.image || '' }; });
+      .map(function (f) { return { name: f.name, hex: f.swatch || f.hex || hexOf(f.name), img: f.image || '', stock: f.inStock === true }; });
     var swatch = false; /* colours read as words: the client asked for names, not circles */
     /* a piece made of two parts, entered in Sanity as "Leather: black, brown" and "Glass: clear, orange",
        gets one picker per part instead of two long buttons */
@@ -150,7 +150,7 @@
       + (sizes.length > 1 ? '<div><div class="spp-lab">Size</div><div class="spp-sz" role="group" aria-label="Size"><span class="spp-tk" aria-hidden="true" style="width:calc((100% - 8px) / ' + sizes.length + ')"></span>'
         + sizes.map(function (s, k) { return '<button type="button" data-k="' + k + '">' + esc(s.label) + '</button>'; }).join('') + '</div><p class="spp-dm"></p></div>' : '')
       + (fins.length ? '<div><div class="spp-lab">Colour <span class="spp-cl"></span></div><div class="spp-sw" role="group" aria-label="Colour">'
-        + fins.map(function (f, k) { return swatch ? '<button type="button" data-k="' + k + '" aria-label="' + esc(f.name) + '"><i style="--c:' + esc(f.hex) + '"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(f.name) + '</button>'; }).join('') + '</div></div>' : '')
+        + fins.map(function (f, k) { return swatch ? '<button type="button" data-k="' + k + '" aria-label="' + esc(f.name) + '"><i style="--c:' + esc(f.hex) + '"></i></button>' : '<button type="button" class="txt" data-k="' + k + '">' + esc(f.name) + '</button>'; }).join('') + '</div>' + '</div>' : '')
       + (groups ? groups.map(function (g, gi) { return '<div><div class="spp-lab">' + esc(g.label) + ' <span class="spp-gl" data-g="' + gi + '"></span></div><div class="spp-sw spp-gr" data-g="' + gi + '" role="group" aria-label="' + esc(g.label) + '">'
         + g.opts.map(function (o, k) { return '<button type="button" class="txt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div></div>'; }).join('') : '')
       + (mtl.length > 1 ? '<div><div class="spp-lab">Material <span class="spp-ml"></span></div><div class="spp-sw spp-mt" role="group" aria-label="Material">'
@@ -274,7 +274,8 @@
       var dm = root.querySelector('.spp-dm:not(.spp-mn)'); if (dm && s) dm.textContent = s.detail || '';
       var ml = root.querySelector('.spp-ml'); if (ml && m) ml.textContent = m.name;
       var mn = root.querySelector('.spp-mn'); if (mn && m) { mn.textContent = m.note; mn.hidden = !m.note; }
-      var cl = root.querySelector('.spp-cl'); if (cl && f) cl.textContent = f.name;
+      /* the chosen colour's name, and "In stock" beside it when that colour is marked in stock in Sanity */
+      var cl = root.querySelector('.spp-cl'); if (cl && f) cl.innerHTML = esc(f.name) + (f.stock ? ' <span class="spp-ok">– In stock</span>' : '');
       if (groups) groups.forEach(function (g, gi) {
         root.querySelectorAll('.spp-gr[data-g="' + gi + '"] button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === gsel[gi]); });
         var gl = root.querySelector('.spp-gl[data-g="' + gi + '"]'); if (gl) gl.textContent = g.opts[gsel[gi]];

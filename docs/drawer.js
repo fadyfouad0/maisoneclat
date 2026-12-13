@@ -65,7 +65,7 @@
       l.innerHTML = s.map(function (slug) {
         var p = BY[slug], href = BASE + (p.href || ('piece.html?p=' + slug));
         return '<div class="svd-r" data-slug="' + esc(slug) + '"><a class="svd-t" href="' + href + '" tabindex="-1" aria-hidden="true"><img alt="" src="' + BASE + esc(p.v1 || p.img) + '"></a>'
-          + '<div><a class="svd-n" href="' + href + '">' + esc(p.name) + '</a><span class="svd-m">' + esc(p.cat) + ' · ' + esc(p.mat) + '</span><span class="svd-p">' + esc(p.price) + '</span>'
+          + '<div><a class="svd-n" href="' + href + '">' + esc(p.name) + '</a><span class="svd-m">' + [p.cat, p.mat].filter(Boolean).map(esc).join(' · ') + '</span><span class="svd-p">' + esc(p.price) + '</span>'
           + '<button class="svd-rm" type="button" data-slug="' + esc(slug) + '" aria-pressed="true" aria-label="Remove ' + esc(p.name) + '">Remove</button></div></div>';
       }).join('');
     }

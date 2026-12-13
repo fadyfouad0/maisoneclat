@@ -14,11 +14,12 @@
     + ' "dark": asset->metadata.palette.dominant.foreground == "#fff", alt},'
     + ' "lit": lit.asset->url, "unlit": unlit.asset->url, description,'
     + ' sizes[]{label, dimensions, details, price},'
-    + ' colours[]{name, swatch, filter, "image": image.asset->url},'
+    + ' colours[]{name, swatch, filter, inStock, "image": image.asset->url},'
     + ' materials[]{name, note, "image": image.asset->url},'
     + ' specs[]{label, value, title, text}}';
 
-  var AV = { 'New': 'new', 'In the showroom': 'show', 'Made to order': 'order', 'Last piece': 'last' };
+  /* the availability names in Sanity */
+  var AV = { 'New': 'new', 'On display': 'show', 'In stock': 'order', 'Last piece': 'last' };
 
   /* Sanity's categories are documents ("Wall lights", "Chandeliers"); the site has six fixed pages */
   function cat(t) {
@@ -51,7 +52,7 @@
     var ph = (d.photos || []).filter(function (x) { return x && x.url; });
     var p0 = ph[0] || {}, p1 = ph[1] || p0;
     var colours = (d.colours || []).filter(function (c) { return c && c.name; })
-      .map(function (c) { return { name: c.name, swatch: c.swatch || '', image: one(c.image, 2400), filter: c.filter || '' }; });
+      .map(function (c) { return { name: c.name, swatch: c.swatch || '', image: one(c.image, 2400), filter: c.filter || '', inStock: c.inStock === true }; });
     var materials = (d.materials || []).filter(function (m) { return m && m.name; })
       .map(function (m) { return { name: m.name, note: m.note || '', image: one(m.image, 2400) }; });
     return {
@@ -159,7 +160,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', heroes); else heroes();
 
-  /* homepage rows (New arrivals, In the showroom now, Made to order) follow the availability set in Sanity */
+  /* homepage rows (New arrivals, On display, In stock) follow the availability set in Sanity */
   function rows() {
     var R = [['#d3-new', 'new'], ['#d3-now', 'show'], ['#d3-order', 'order'],
       ['section[aria-labelledby="s-new"]', 'new'], ['section[aria-labelledby="s-now"]', 'show'], ['section[aria-labelledby="s-ord"]', 'order']];

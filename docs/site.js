@@ -184,7 +184,7 @@
       $('.svp-im', li).href = BASE + p.href; $('.svp-nm', li).href = BASE + p.href;
       $('img', li).src = BASE + (p.v1 || p.img);
       txt($('.svp-nm', li), p.name);
-      txt($('.svp-m', li), p.cat + ' · ' + p.mat);
+      txt($('.svp-m', li), [p.cat, p.mat].filter(Boolean).join(' · '));
       txt($('.svp-p', li), p.price);
       var x = $('.svp-x', li);
       if (x) {
@@ -611,7 +611,7 @@
     /* a link can arrive with a filter already chosen */
     var h = (location.hash || '').slice(1);
     if (/^[a-z0-9-]+$/.test(h) && h !== 'all' && $('.ct-tabs a[href="#' + h + '"]')) state.col = h;
-    var AV = { 'new': 'New', 'on-display': 'On display', 'in-stock': 'In stock', 'in-the-showroom': 'On display', 'made-to-order': 'In stock', 'last-piece': 'Last piece' };
+    var AV = { 'new': 'New', 'on-display': 'On display', 'in-stock': 'In stock', 'last-piece': 'Last piece' };
     if (AV[h]) {
       state.av = AV[h];
       $$('.sh-av button, .cf-c').forEach(function (o) {
@@ -1433,12 +1433,17 @@
       var href = b.getAttribute('href') || '', key = href.split('/').pop().split('#')[0], cols = by[key], p = it.querySelector('.nv-p');
       if (!cols) { if (p) p.remove(); if (key === here) { var t = document.querySelector('.ct-tabs'); if (t && t.parentElement) t.parentElement.remove(); } return; }
       if (!p) { p = document.createElement('div'); it.appendChild(p); }
-      p.className = 'nv-p nv-pa nv-pb';
+      /* the collections listed on the left, a photo on the right; pointing at a name shows that collection's photo */
+      p.className = 'nv-p';
       if (key === here) tabs(cols, b.textContent.trim());
-      p.innerHTML = '<div class="nv-pw px"><div class="nv-cc">' + cols.map(function (c) {
+      var all = 'All ' + esc(b.textContent.trim().toLowerCase());
+      function card(c, cls) {
         var im = c.img || c.pic;
-        return '<a class="nv-cd" href="' + esc(href) + '#' + c.slug + '">' + (im ? '<img src="' + esc(src(im)) + '" alt="" loading="lazy" decoding="async">' : '') + '<span>' + esc(c.title) + '</span></a>';
-      }).join('') + '</div><a class="nv-all" href="' + esc(href) + '"><span>All ' + esc(b.textContent.trim().toLowerCase()) + '</span></a></div>';
+        return '<a class="nv-c ' + cls + '" href="' + esc(href) + '#' + c.slug + '"><span class="nv-sm">' + (im ? '<img src="' + esc(src(im)) + '" alt="' + esc(c.title) + '" loading="lazy" decoding="async">' : '') + '</span><span class="nv-sx"><span class="nv-sk">Collection</span><b>' + esc(c.title) + '</b></span></a>';
+      }
+      p.innerHTML = '<div class="nv-pw px two al"><div class="nv-col"><span class="nv-k">Collections</span>' + cols.map(function (c) {
+        return '<a class="nv-pl" href="' + esc(href) + '#' + c.slug + '">' + esc(c.title) + '</a>';
+      }).join('') + '<a class="nv-all" href="' + esc(href) + '"><span>' + all + '</span></a></div><div class="nv-pv">' + card(cols[0], 'def') + cols.map(function (c) { return card(c, 'nvpv'); }).join('') + '</div></div>';
     });
     /* the full-screen menu lists the same collections under each kind */
     [].forEach.call(document.querySelectorAll('.mn-r > .mn-rn'), function (a) {
@@ -1450,10 +1455,26 @@
       r.appendChild(sp);
     });
   }
+  /* the dropdown's list and photo sit between the page edges and the nav links */
+  function line() {
+    [].forEach.call(document.querySelectorAll('.nv-pw.al'), function (w) {
+      var nv = w.closest('.nv'), ls = nv && nv.querySelectorAll('.nv-ls .nv-b'), p = w.parentElement;
+      if (!ls || ls.length < 2 || !ls[0].offsetWidth) { w.style.marginLeft = w.style.width = w.style.paddingLeft = w.style.paddingRight = ''; return; }
+      w.style.marginLeft = w.style.width = w.style.paddingLeft = w.style.paddingRight = '';
+      var a = ls[0].getBoundingClientRect(), z = ls[ls.length - 1].getBoundingClientRect(), r = p.getBoundingClientRect(), g = parseFloat(getComputedStyle(w).paddingLeft) || 0;
+      /* halfway between the page edge and the nav links on each side */
+      var L = (g + (a.left - r.left)) / 2, R = ((z.right - r.left) + (r.width - g)) / 2;
+      w.style.paddingLeft = w.style.paddingRight = '0';
+      w.style.marginLeft = L + 'px';
+      w.style.width = (R - L) + 'px';
+    });
+  }
+  window.addEventListener('resize', line);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(line);
   function go() {
     if (!window.ME_subs || !window.ME_catalog) return;
     Promise.all([window.ME_subs(), window.ME_catalog().catch(function () { return { pieces: [] }; })])
-      .then(function (r) { build(r[0], (r[1] && r[1].pieces) || []); }).catch(function () {});
+      .then(function (r) { build(r[0], (r[1] && r[1].pieces) || []); line(); }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

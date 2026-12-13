@@ -269,6 +269,16 @@
 .at-dfacts div{border-top:1px solid var(--line);padding-top:10px}
 .at-dfacts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .at-dfacts dd{margin:4px 0 0;font-size:15px}
+
+/* the hero cards: the photo, then the piece's name underneath it */
+.at-pc,.at-pk .at-pc{background:transparent;border-radius:0;overflow:visible}
+.at-pc::after{display:none}
+.at-pc-im{position:relative;display:block;border-radius:6px;overflow:hidden;background:#15110e}
+.at-pc-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,7,0) 62%,rgba(13,9,7,.55) 100%);pointer-events:none}
+.at-pc .at-pc-go{position:absolute;left:14px;bottom:14px;z-index:1}
+.at-pc .at-pc-t,.at-pk .at-pc .at-pc-t{position:static;display:block;padding:14px 2px 0}
+.at-pc .at-pc-t b,.at-pk .at-pc .at-pc-t b{font-size:19px;text-shadow:none;color:var(--ecru)}
+@media (max-width:900px){.at-pc .at-pc-go{left:12px;bottom:12px}.at-pk .at-pc .at-pc-t b{font-size:18px}}
 </style>
 
 <div class="at" id="at">
@@ -280,15 +290,15 @@
       <p class="at-lede">Nine of our lights, built the way you want them. Choose the glass, pull the cord to see it lit, then send us the picture. Our team makes it in Cairo and replies with the price.</p>
     </div>
     <div class="at-pk">
-      <button type="button" class="at-pc" data-go="p"><img src="assets/p/v/bomma-pebbles-large-1.webp" alt="Pebbles floor lamp, switched on beside a sofa" decoding="async"><span class="at-pc-t"><span><b>Pebbles</b><small>Glass stacked on a rod, standing or hanging</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="c"><img src="assets/p/v/bocci-2.webp" alt="Céleste glass pieces hanging beside a bed, switched on" decoding="async"><span class="at-pc-t"><span><b>Céleste</b><small>Hand-blown glass, hung as one cluster</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="f"><img src="assets/p/dali.webp" alt="The Floating Glass, three glass bowls in leather straps, one switched on" decoding="async"><span class="at-pc-t"><span><b>The Floating Glass</b><small>A glass bowl in a leather strap</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="gp"><img src="assets/p/v/noctambule-suspension-lamp-with-bowl-1.webp" alt="The Glass Dome I pendant, glass sections lit on rings of light" decoding="async"><span class="at-pc-t"><span><b>The Glass Dome I</b><small>A pendant of glass sections</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="gf"><img src="assets/p/v/noctambule-1.webp" alt="The Glass Dome III floor lamp, glass sections lit on rings of light" decoding="async"><span class="at-pc-t"><span><b>The Glass Dome III</b><small>A floor lamp of glass sections</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="sw"><img src="assets/p/v/sculptural-flocking-glass-stick-1.webp" alt="Sway, glass rods hung in a ring" decoding="async"><span class="at-pc-t"><span><b>Sway</b><small>Glass rods in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="bo"><img src="assets/p/v/vargov-sculptural-glass-composition-1.webp" alt="Boucle, curls of amber glass hung as a sphere" decoding="async"><span class="at-pc-t"><span><b>Boucle</b><small>Glass curls in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="rp"><img src="assets/p/v/vargov-sculptural-ribbon-composition-1.webp" alt="Ripple, pleated glass ribbons" decoding="async"><span class="at-pc-t"><span><b>Ripple</b><small>Glass ribbons in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
-      <button type="button" class="at-pc" data-go="fl"><img src="assets/p/v/vargov-sculptural-glass-composition-02-1.webp" alt="Flame, glass dishes each holding a flame" decoding="async"><span class="at-pc-t"><span><b>Flame</b><small>Glass flames in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
+      <button type="button" class="at-pc" data-go="p"><span class="at-pc-im"><img src="assets/p/v/bomma-pebbles-large-1.webp" alt="Pebbles floor lamp, switched on beside a sofa" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Pebbles</b><small>Glass stacked on a rod, standing or hanging</small></span></button>
+      <button type="button" class="at-pc" data-go="c"><span class="at-pc-im"><img src="assets/p/v/bocci-2.webp" alt="Céleste glass pieces hanging beside a bed, switched on" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Céleste</b><small>Hand-blown glass, hung as one cluster</small></span></button>
+      <button type="button" class="at-pc" data-go="f"><span class="at-pc-im"><img src="assets/p/dali.webp" alt="The Floating Glass, three glass bowls in leather straps, one switched on" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>The Floating Glass</b><small>A glass bowl in a leather strap</small></span></button>
+      <button type="button" class="at-pc" data-go="gp"><span class="at-pc-im"><img src="assets/p/v/noctambule-suspension-lamp-with-bowl-1.webp" alt="The Glass Dome I pendant, glass sections lit on rings of light" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>The Glass Dome I</b><small>A pendant of glass sections</small></span></button>
+      <button type="button" class="at-pc" data-go="gf"><span class="at-pc-im"><img src="assets/p/v/noctambule-1.webp" alt="The Glass Dome III floor lamp, glass sections lit on rings of light" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>The Glass Dome III</b><small>A floor lamp of glass sections</small></span></button>
+      <button type="button" class="at-pc" data-go="sw"><span class="at-pc-im"><img src="assets/p/v/sculptural-flocking-glass-stick-1.webp" alt="Sway, glass rods hung in a ring" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Sway</b><small>Glass rods in your shape</small></span></button>
+      <button type="button" class="at-pc" data-go="bo"><span class="at-pc-im"><img src="assets/p/v/vargov-sculptural-glass-composition-1.webp" alt="Boucle, curls of amber glass hung as a sphere" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Boucle</b><small>Glass curls in your shape</small></span></button>
+      <button type="button" class="at-pc" data-go="rp"><span class="at-pc-im"><img src="assets/p/v/vargov-sculptural-ribbon-composition-1.webp" alt="Ripple, pleated glass ribbons" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Ripple</b><small>Glass ribbons in your shape</small></span></button>
+      <button type="button" class="at-pc" data-go="fl"><span class="at-pc-im"><img src="assets/p/v/vargov-sculptural-glass-composition-02-1.webp" alt="Flame, glass dishes each holding a flame" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Flame</b><small>Glass flames in your shape</small></span></button>
     </div>
   </div>
 </section>
@@ -662,22 +672,31 @@ function dRing(ctx,cx,y,w,S,t,lit,below){
   if(t>0){ctx.save();ctx.shadowColor='rgba(255,220,170,'+t+')';ctx.shadowBlur=30*S;ctx.fillStyle=lg;rr(ctx,cx-w/2+1*S,ly,w-2*S,lh,lh/2);ctx.fill();ctx.restore()}
   ctx.fillStyle=lg;rr(ctx,cx-w/2+1*S,ly,w-2*S,lh,lh/2);ctx.fill();
 }
-function dBowl(ctx,cx,y,r,dep,up,S,t){
-  /* the glass bowl. Floor lamp: a cup open to the ceiling, its rim at y. Pendant: a dome hanging from y, its rim below */
-  var ry=up?y:y+dep,e=r*.15;
-  ctx.save();ctx.beginPath();
-  if(up){ctx.ellipse(cx,ry,r,dep,0,0,Math.PI)}else{ctx.ellipse(cx,ry,r,dep,0,Math.PI,Math.PI*2)}
-  ctx.closePath();
-  var g=ctx.createRadialGradient(cx,up?ry:y,r*.08,cx,up?ry:y,r*1.1);g.addColorStop(0,'rgba(255,240,215,'+(.55*t)+')');g.addColorStop(.6,'rgba(255,255,255,'+(.12+.06*t)+')');g.addColorStop(1,'rgba(110,102,94,'+(.32-.12*t)+')');ctx.fillStyle=g;ctx.fill();
-  ctx.lineWidth=1.4*S;ctx.strokeStyle='rgba(70,62,56,'+(.55-.2*t)+')';ctx.stroke();ctx.restore();
-  /* the rim, a thin ellipse: the far edge fainter than the near one */
-  ctx.lineWidth=1.3*S;ctx.strokeStyle='rgba(70,62,56,'+(.28-.1*t)+')';ctx.beginPath();ctx.ellipse(cx,ry,r,e,0,Math.PI,Math.PI*2);ctx.stroke();
-  ctx.strokeStyle='rgba(70,62,56,'+(.55-.2*t)+')';ctx.beginPath();ctx.ellipse(cx,ry,r,e,0,0,Math.PI);ctx.stroke();
-  ctx.strokeStyle='rgba(255,255,255,'+(.5+.25*t)+')';ctx.lineWidth=1*S;ctx.beginPath();ctx.ellipse(cx,ry,r-2*S,e-1*S,0,Math.PI*1.05,Math.PI*1.6);ctx.stroke();
-  /* a reflection down the left of the glass */
-  ctx.strokeStyle='rgba(255,255,255,'+(.55+.2*t)+')';ctx.lineWidth=2.2*S;ctx.lineCap='round';ctx.beginPath();
-  if(up)ctx.ellipse(cx,ry,r*.86,dep*.86,0,Math.PI*.62,Math.PI*.84);else ctx.ellipse(cx,ry,r*.86,dep*.86,0,Math.PI*1.16,Math.PI*1.38);
-  ctx.stroke();ctx.lineCap='butt';
+function dBowl(ctx,cx,y,r,dep,up,S,t,rn){
+  /* the glass bowl, as in the photos: about twice as wide as the glass sections, a near half sphere that starts narrow at the ring.
+     Pendant: a dome hanging from the ring at y. Floor lamp: a cup rising from the ring at y, open to the ceiling */
+  var d=up?-1:1,yr=y+d*dep,e=r*.13;rn=rn||r*.22;
+  function side(){ctx.moveTo(cx-rn,y);ctx.bezierCurveTo(cx-rn-(r-rn)*.8,y,cx-r,y+d*dep*.42,cx-r,yr)}
+  ctx.save();ctx.beginPath();side();
+  if(up)ctx.ellipse(cx,yr,r,e,0,Math.PI,Math.PI*2,false);else ctx.ellipse(cx,yr,r,e,0,Math.PI,0,true);
+  ctx.bezierCurveTo(cx+r,y+d*dep*.42,cx+rn+(r-rn)*.8,y,cx+rn,y);ctx.closePath();
+  /* clear glass: darker at its edges where it is seen through more glass, almost nothing in the middle */
+  var g=ctx.createLinearGradient(cx-r,0,cx+r,0);
+  g.addColorStop(0,'rgba(84,76,70,'+(.34-.14*t)+')');g.addColorStop(.07,'rgba(255,255,255,'+(.42+.2*t)+')');g.addColorStop(.2,'rgba(255,255,255,'+(.1+.05*t)+')');
+  g.addColorStop(.5,'rgba(255,255,255,'+(.04+.04*t)+')');g.addColorStop(.82,'rgba(255,255,255,'+(.12+.06*t)+')');g.addColorStop(.94,'rgba(255,255,255,'+(.3+.12*t)+')');g.addColorStop(1,'rgba(84,76,70,'+(.36-.14*t)+')');
+  ctx.fillStyle=g;ctx.fill();
+  if(t>0){var gl=ctx.createRadialGradient(cx,y+d*dep*.15,2*S,cx,y+d*dep*.4,r*1.05);gl.addColorStop(0,'rgba(255,238,210,'+.6*t+')');gl.addColorStop(1,'rgba(255,224,180,'+.06*t+')');ctx.fillStyle=gl;ctx.fill()}
+  ctx.lineWidth=1.1*S;ctx.strokeStyle='rgba(52,46,42,'+(.42-.18*t)+')';ctx.stroke();ctx.restore();
+  /* the rim: a thin bright edge of glass, the far half fainter */
+  ctx.lineWidth=1.2*S;
+  ctx.strokeStyle='rgba(52,46,42,'+(up?.38-.15*t:.16-.06*t)+')';ctx.beginPath();ctx.ellipse(cx,yr,r,e,0,Math.PI,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='rgba(52,46,42,'+(.42-.18*t)+')';ctx.beginPath();ctx.ellipse(cx,yr,r,e,0,0,Math.PI);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,'+(.7+.2*t)+')';ctx.lineWidth=1*S;ctx.beginPath();ctx.ellipse(cx,yr+d*.6*S,r-1.5*S,e-.6*S,0,Math.PI*.15,Math.PI*.55);ctx.stroke();
+  /* reflections down the curve of the glass */
+  ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,'+(.75+.2*t)+')';ctx.lineWidth=2*S;ctx.beginPath();
+  ctx.moveTo(cx-rn-(r-rn)*.42,y+d*dep*.08);ctx.quadraticCurveTo(cx-r*.84,y+d*dep*.32,cx-r*.88,y+d*dep*.78);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,'+(.35+.15*t)+')';ctx.lineWidth=1.2*S;ctx.beginPath();
+  ctx.moveTo(cx+rn+(r-rn)*.5,y+d*dep*.12);ctx.quadraticCurveTo(cx+r*.86,y+d*dep*.36,cx+r*.9,y+d*dep*.7);ctx.stroke();ctx.lineCap='butt';
 }
 function dCone(ctx,cx,y,rn,rw,h,up,S,t){
   /* a tapered glass shade: narrow where it meets the ring, wide at the rim */
@@ -711,7 +730,7 @@ function ddraw(ctx,W,H,t,opt){
     for(var i=0;i<n;i++){var h=tubeCm*pc;dTube(ctx,cx-tw/2,y-h,tw,h,t,S);y-=h;dRing(ctx,cx,y-ringCm*pc,rw,S,t,i===n-1,false);y-=ringCm*pc}
     if(st.shape==='flat')dCap(ctx,cx,y,rw*.9,S,t,true);
     else if(st.shape==='cone')dCone(ctx,cx,y,tw*.42,19*pc,30*pc,true,S,t);
-    else{var fb=21*pc;dBowl(ctx,cx,y-fb*.66,fb,fb*.66,true,S,t)}
+    else dBowl(ctx,cx,y,27*pc,25*pc,true,S,t,rw*.44);
     if(t>0&&st.shape!=='flat'){var bl=ctx.createRadialGradient(cx,y-15*pc,6*S,cx,y-15*pc,45*pc);bl.addColorStop(0,'rgba(255,224,180,'+.45*t+')');bl.addColorStop(1,'rgba(255,224,180,0)');ctx.fillStyle=bl;ctx.fillRect(0,0,W,H)}
   }else{
     var pw=64*S,pg=ctx.createLinearGradient(cx-pw/2,0,cx+pw/2,0);pg.addColorStop(0,mixc([40,33,29],[26,20,17],t));pg.addColorStop(.4,mixc([92,80,72],[60,50,44],t));pg.addColorStop(1,mixc([28,23,20],[18,14,12],t));
@@ -723,7 +742,7 @@ function ddraw(ctx,W,H,t,opt){
     if(t>0&&st.shape!=='flat'){var bl2=ctx.createRadialGradient(cx,y2+12*pc,6*S,cx,y2+12*pc,55*pc);bl2.addColorStop(0,'rgba(255,224,180,'+.5*t+')');bl2.addColorStop(1,'rgba(255,224,180,0)');ctx.fillStyle=bl2;ctx.fillRect(0,0,W,H)}
     if(st.shape==='flat')dCap(ctx,cx,y2,rw*.9,S,t,false);
     else if(st.shape==='cone')dCone(ctx,cx,y2,tw*.42,21*pc,30*pc,false,S,t);
-    else dBowl(ctx,cx,y2,20*pc,20*pc*.72,false,S,t);
+    else dBowl(ctx,cx,y2,29*pc,25*pc,false,S,t,rw*.44);
   }
   return{g:true};
 }
@@ -772,11 +791,12 @@ var VP={
       sizes:[['s','Small',16],['m','Medium',22],['l','Large',28]],glass:['clear','amber','smoke'],
       def:{shape:'dome',L:160,W:160,H:110,size:'m',glass:'clear',dens:'med',spin:'rows'},
       pre:[['A dome over a round table',{shape:'dome',L:160,W:160,H:110,spin:'rows'}],['A cylinder for a stair void',{shape:'cyl',L:120,W:120,H:240,spin:'chaos'}],['A low cloud over a long table',{shape:'wave',L:260,W:100,H:50,spin:'rows'}]]},
-  rp:{n:'Ripple',slug:'vargov-sculptural-ribbon-composition',el:'ribbon',what:'glass ribbons',one:'ribbon',k:.45,
-      t:'Shape your <i>own</i> Ripple',sub:'Pleated glass ribbons, each on its own cable, set into the shape and size of your room.',
-      sizes:[['s','Short',40],['m','Medium',60],['l','Long',80]],glass:['clear','amber','smoke'],
-      def:{shape:'wave',L:240,W:120,H:60,size:'m',glass:'clear',dens:'med',spin:'chaos'},
-      pre:[['A wave over a long table',{shape:'wave',L:260,W:110,H:60,spin:'chaos'}],['A ring for a round entrance',{shape:'ring',L:200,W:200,H:70,spin:'centre'}],['A sphere for a double-height hall',{shape:'sphere',L:170,W:170,H:170,spin:'chaos'}]]}
+  rp:{n:'Ripple',slug:'vargov-sculptural-ribbon-composition',el:'ribbon',what:'glass ribbons',one:'ribbon',k:1,
+      t:'Shape your <i>own</i> Ripple',sub:'Long pleated glass ribbons on fine cables, flowing through the shape and size of your room.',
+      sizes:[['s','One ribbon',1],['m','Two ribbons',2],['l','Three ribbons',3]],glass:['clear','amber','smoke'],
+      shapes:[['wave','Flowing'],['ring','Loop'],['spiral','Spiral']],
+      def:{shape:'wave',L:260,W:120,H:70,size:'m',glass:'clear',dens:'med',spin:'chaos'},
+      pre:[['One ribbon over a long table',{shape:'wave',L:280,W:90,H:60,size:'s'}],['Two ribbons in a loop for a round entrance',{shape:'ring',L:220,W:220,H:80,size:'m'}],['Three ribbons spiralling down a stair void',{shape:'spiral',L:170,W:170,H:260,size:'l'}]]}
 };
 var VG={clear:{n:'Clear',c:[236,236,230],a:.5,g:[255,214,160],sw:'linear-gradient(135deg,#fff,#d8d4cc)'},
         amber:{n:'Amber',c:[214,156,78],a:.72,g:[255,186,104],sw:'linear-gradient(135deg,#f3c47c,#a6662a)'},
@@ -785,15 +805,17 @@ var VSH=[['box','Box'],['sphere','Sphere'],['dome','Dome'],['cone','Cone'],['cyl
 var VSHI={box:'<path d="M5 9l9-4 9 4v11l-9 4-9-4z M5 9l9 4 9-4 M14 13v11"/>',sphere:'<circle cx="14" cy="14" r="9.5"/><ellipse cx="14" cy="14" rx="9.5" ry="3.2"/>',
   dome:'<ellipse cx="14" cy="9" rx="10" ry="3"/><path d="M4 9a10 12 0 0 0 20 0"/>',cone:'<ellipse cx="14" cy="7" rx="10" ry="3"/><path d="M4 7l10 17 10-17"/>',
   cyl:'<ellipse cx="14" cy="7" rx="8" ry="2.6"/><path d="M6 7v14a8 2.6 0 0 0 16 0V7"/>',ring:'<ellipse cx="14" cy="14" rx="11" ry="5"/><ellipse cx="14" cy="14" rx="5.5" ry="2"/>',
-  wave:'<path d="M3 15c4-7 7-7 11 0s7 7 11 0"/><path d="M3 10c4-7 7-7 11 0s7 7 11 0" opacity=".45"/>'};
+  wave:'<path d="M3 15c4-7 7-7 11 0s7 7 11 0"/><path d="M3 10c4-7 7-7 11 0s7 7 11 0" opacity=".45"/>',
+  spiral:'<ellipse cx="14" cy="6" rx="10" ry="2.6"/><path d="M4 6c0 3 20 3 20 6s-16 3-16 6 12 3 12 6"/>'};
 var VD={airy:['Airy',1.75],med:['Medium',1.3],dense:['Dense',1]};
 var VS={chaos:'Chaotic',centre:'Swirl from the centre',rows:'In rows'};
 var VMAX=260;
 var V={prod:'sw',inited:false,yaw:.7,pitch:.3,drag:null,pts:null,key:'',capped:false,ceil:300,gap:30};
 function vP(){return VP[V.prod]}
-function vApply(k,o){var p=VP[k];V.prod=k;var d=o||p.def;['shape','L','W','H','size','glass','dens','spin'].forEach(function(n){if(d[n]!=null)V[n]=d[n];else if(!o)V[n]=p.def[n]});if(p.glass.indexOf(V.glass)<0)V.glass=p.glass[0];V.inited=true;V.pts=null}
+function vApply(k,o){var p=VP[k];V.prod=k;var d=o||p.def;['shape','L','W','H','size','glass','dens','spin'].forEach(function(n){if(d[n]!=null)V[n]=d[n];else if(!o)V[n]=p.def[n]});if(p.glass.indexOf(V.glass)<0)V.glass=p.glass[0];if(!vShapes().some(function(x){return x[0]===V.shape}))V.shape=p.def.shape;V.inited=true;V.pts=null}
 function vSize(){var s=vP().sizes;for(var i=0;i<s.length;i++)if(s[i][0]===V.size)return s[i];return s[1]}
-function vShapeName(){for(var i=0;i<VSH.length;i++)if(VSH[i][0]===V.shape)return VSH[i][1];return ''}
+function vShapes(){return vP().shapes||VSH}
+function vShapeName(){var l=vShapes();for(var i=0;i<l.length;i++)if(l[i][0]===V.shape)return l[i][1];return ''}
 function vRng(seed){var a=seed>>>0;return function(){a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* is a point inside the shape? u and v run -1..1 across the length and width, h 0..1 from the bottom up */
 function vIn(sh,u,v,h){var r2=u*u+v*v;
@@ -830,10 +852,28 @@ function vGen(){
   });
   V.pts=pts;V.key=key;return pts;
 }
+/* Ripple: each ribbon is one long band of pleated glass, held up by a cable every 25 cm or so */
+function vRib(){
+  var key=['rib',V.shape,V.L,V.W,V.H,V.size].join('|');if(V.rib&&V.rk===key)return V.rib;
+  var n=vSize()[2],out=[];
+  for(var r=0;r<n;r++){
+    var P=[],len=0,o=r/n,ph=r*2.3+.6,M=240;
+    for(var i=0;i<=M;i++){var u=i/M,x,y,z;
+      if(V.shape==='ring'){var a=u*Math.PI*2*.9+o*Math.PI*2*.55,rr=.72+.14*Math.sin(a*3+ph)-.1*r/n;x=Math.cos(a)*V.L/2*rr;z=Math.sin(a)*V.W/2*rr;y=V.H*(.5+.32*Math.sin(a*2+ph))}
+      else if(V.shape==='spiral'){var a2=u*Math.PI*3.4+o*Math.PI*2,rr2=.4+.5*(1-u)+.08*Math.sin(u*9+ph);x=Math.cos(a2)*V.L/2*rr2;z=Math.sin(a2)*V.W/2*rr2;y=V.H*(.95-.9*u)+V.H*.05*Math.sin(u*14+ph)}
+      else{x=(u-.5)*V.L*(.92-.12*o);z=V.W/2*(.7*Math.sin(u*Math.PI*1.7+ph)+.2*Math.sin(u*Math.PI*4.3+ph*2))*(n>1?.9:.6)+(n>1?(o-.5+.5/n)*V.W*.3:0);y=V.H*(.5+.3*Math.sin(u*Math.PI*2.6+ph)+.12*Math.sin(u*Math.PI*6.2+ph))}
+      if(i)len+=Math.hypot(x-P[i-1][0],y-P[i-1][1],z-P[i-1][2]);P.push([x,y,z])}
+    var TH=[],WD=[],cab=[],next=0,acc=0;
+    for(i=0;i<=M;i++){var u3=i/M;TH.push(Math.sin(u3*Math.PI*3.2+ph)*1.15+Math.sin(u3*Math.PI*9+ph*1.7)*.35);WD.push(13*(.55+.45*Math.sin(Math.PI*Math.min(1,u3*6,(1-u3)*6)/2))*(.85+.15*Math.sin(u3*17+ph)));
+      if(i)acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]);if(acc>=next){cab.push(i);next+=25}}
+    out.push({P:P,TH:TH,WD:WD,cab:cab,len:len});
+  }
+  V.rib=out;V.rk=key;return out;
+}
 var vGlow=null;
 function vGlowSprite(){if(vGlow)return vGlow;var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,214,160,.9)');g.addColorStop(.35,'rgba(255,190,120,.35)');g.addColorStop(1,'rgba(255,170,90,0)');x.fillStyle=g;x.fillRect(0,0,64,64);vGlow=c;return c}
 function vdraw(ctx,W,H,t,opt){
-  var still=opt&&opt.still,p=vP(),G=VG[V.glass],pts=vGen(),sz=vSize()[2];
+  var still=opt&&opt.still,p=vP(),G=VG[V.glass],rib=p.el==='ribbon',pts=rib?[]:vGen(),sz=rib?20:vSize()[2];
   /* it turns only when someone drags it */
   var cy_=Math.cos(V.yaw),sy_=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);
   var top=V.ceil,bot=V.ceil-V.gap-V.H,ym=(top+bot)/2,span=Math.max(V.L,V.W)*1.12,vert=(top-bot);
@@ -851,7 +891,9 @@ function vdraw(ctx,W,H,t,opt){
   var L=pts.map(function(q){var w=pr(q.x,bot+q.y,q.z);return{q:q,s:w}}).sort(function(a,b){return a.s.z-b.s.z});
   var ink=t>.5?'rgba(244,239,231,':'rgba(13,9,7,';
   ctx.lineWidth=.6;ctx.strokeStyle=ink+(t>.5?.16:.22)+')';ctx.beginPath();
-  L.forEach(function(o){var q=o.q,c=pr(q.x,top,q.z);ctx.moveTo(c.x,c.y);ctx.lineTo(o.s.x,o.s.y-sz*.28*pc*o.s.f)});ctx.stroke();
+  L.forEach(function(o){var q=o.q,c=pr(q.x,top,q.z),up=p.el==='flame'?sz*q.s*.62:p.el==='curl'?sz*q.s*.58:sz*.28;ctx.moveTo(c.x,c.y);ctx.lineTo(o.s.x,o.s.y-up*pc*o.s.f)});
+  if(rib)vRib().forEach(function(R){R.cab.forEach(function(i){var q=R.P[i],c=pr(q[0],top,q[2]),e=pr(q[0],bot+q[1]+R.WD[i]*.8,q[2]);ctx.moveTo(c.x,c.y);ctx.lineTo(e.x,e.y)})});
+  ctx.stroke();
   var gs=vGlowSprite(),col=G.c,a=G.a,lo=shade(col,-.45);
   var warm=mixc2(col,G.g,.6),hot=[255,236,206];
   function vz(x,y,z){var Z=x*sy_+z*cy_;return y*sp+Z*cp}
@@ -859,28 +901,35 @@ function vdraw(ctx,W,H,t,opt){
   function nrm(v){var l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]}
   function crs(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
   /* a strip of glass along a curve, twisting as it goes: each facet is shaded by how much it faces us, so it reads as folded glass */
-  function strip(q,cw,cy0,P,TH,WD,pleat,fade){
-    var n=P.length,E1=[],E2=[],F=[],Zs=[];
+  function strip(q,cw,cy0,P,TH,WD,pleat,fade,thick){
+    var n=P.length,E1=[],E2=[],F=[],Zs=[],Mid=[];
     for(var i=0;i<n;i++){
       var a0=P[Math.max(0,i-1)],a1=P[Math.min(n-1,i+1)],T=nrm([a1[0]-a0[0],a1[1]-a0[1],a1[2]-a0[2]]),U=Math.abs(T[1])>.9?[1,0,0]:[0,1,0],B=nrm(crs(T,U)),N=crs(B,T),c=Math.cos(TH[i]),s2=Math.sin(TH[i]),D=[N[0]*c+B[0]*s2,N[1]*c+B[1]*s2,N[2]*c+B[2]*s2],w=WD[i];
       var p1=rotL([P[i][0]+D[0]*w,P[i][1]+D[1]*w,P[i][2]+D[2]*w],q),p2=rotL([P[i][0]-D[0]*w,P[i][1]-D[1]*w,P[i][2]-D[2]*w],q),fn=rotL(crs(T,D),q);
-      E1.push(pr(cw[0]+p1[0],cy0+p1[1],cw[2]+p1[2]));E2.push(pr(cw[0]+p2[0],cy0+p2[1],cw[2]+p2[2]));F.push(Math.abs(vz(fn[0],fn[1],fn[2])));
+      E1.push(pr(cw[0]+p1[0],cy0+p1[1],cw[2]+p1[2]));E2.push(pr(cw[0]+p2[0],cy0+p2[1],cw[2]+p2[2]));F.push(Math.abs(vz(fn[0],fn[1],fn[2])));var pm=rotL(P[i],q);Mid.push(pr(cw[0]+pm[0],cy0+pm[1],cw[2]+pm[2]));
     }
     var ord=[];for(var j=0;j<n-1;j++)ord.push(j);ord.sort(function(x,y){return (E1[x].z+E2[x].z)-(E1[y].z+E2[y].z)});
     ord.forEach(function(j){
-      var f=(F[j]+F[j+1])/2,pl=pleat?(j%2?.62:1):1,lit=f*pl;
-      var off=rgba(mixc2(lo,col,.35+.65*lit),(.16+.42*lit)*a*fade+.06),on=rgba(mixc2(warm,hot,lit*.8),(.28+.55*lit)*fade);
+      var f=(F[j]+F[j+1])/2,pl=pleat?(j%2?(t>.5?.62:.4):1):1,lit=f*pl;
+      var off=rgba(mixc2(lo,col,.35+.65*lit),(.16+.42*lit)*a*fade+(thick?.22:pleat?.12:.06)),on=rgba(mixc2(warm,hot,lit*.8),(.28+.55*lit)*fade);
       ctx.fillStyle=t>.5?on:off;
       ctx.beginPath();ctx.moveTo(E1[j].x,E1[j].y);ctx.lineTo(E1[j+1].x,E1[j+1].y);ctx.lineTo(E2[j+1].x,E2[j+1].y);ctx.lineTo(E2[j].x,E2[j].y);ctx.closePath();ctx.fill();
+      if(pleat&&t<=.5&&j%2){ctx.strokeStyle=rgba(lo,.16*fade);ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(E1[j].x,E1[j].y);ctx.lineTo(E2[j].x,E2[j].y);ctx.stroke()}
       if(lit>.82){ctx.fillStyle=t>.5?'rgba(255,246,228,'+(.35*(lit-.82)/.18)+')':'rgba(255,255,255,'+(.55*(lit-.82)/.18)+')';ctx.fill()}
     });
     /* the glass edges catch the light */
-    ctx.lineWidth=Math.max(.6,.9*pc);ctx.strokeStyle=t>.5?'rgba(255,232,196,'+(.85*fade)+')':rgba(mixc2(lo,[40,32,26],.3),.5*fade);
+    if(thick){
+      /* thick glass: a bright streak runs down the band where it turns towards us */
+      ctx.lineCap='round';for(var g2=0;g2<n-1;g2++){var fl=(F[g2]+F[g2+1])/2;if(fl<.45)continue;ctx.strokeStyle=t>.5?'rgba(255,246,226,'+(.75*(fl-.45)/.55*fade)+')':'rgba(255,255,255,'+(.7*(fl-.45)/.55*fade)+')';ctx.lineWidth=Math.max(.7,thick*pc*.5);ctx.beginPath();ctx.moveTo((Mid[g2].x*2+E1[g2].x)/3,(Mid[g2].y*2+E1[g2].y)/3);ctx.lineTo((Mid[g2+1].x*2+E1[g2+1].x)/3,(Mid[g2+1].y*2+E1[g2+1].y)/3);ctx.stroke()}
+    }
+    ctx.lineWidth=Math.max(.6,(thick?thick*.9:.9)*pc);ctx.strokeStyle=t>.5?'rgba(255,232,196,'+((thick?.55:.85)*fade)+')':rgba(mixc2(lo,[40,32,26],.3),(thick?.4:.5)*fade);
     ctx.beginPath();E1.forEach(function(p,i){if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.stroke();
     ctx.beginPath();E2.forEach(function(p,i){if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.stroke();
   }
   /* a soft glow from the whole composition when it is lit, not a blur on every piece */
   if(t>0){var gc=pr(0,bot+V.H/2,0),gr=Math.max(V.L,V.H)*pc*.9,gg=ctx.createRadialGradient(gc.x,gc.y,0,gc.x,gc.y,gr);gg.addColorStop(0,rgba(G.g,.22*t));gg.addColorStop(1,rgba(G.g,0));ctx.fillStyle=gg;ctx.fillRect(0,0,W,H)}
+  if(rib){var q0={tilt:0,yaw:0},RB=vRib().map(function(R){var m=pr(R.P[R.P.length>>1][0],bot,R.P[R.P.length>>1][2]);return{R:R,z:m.z}}).sort(function(a,b){return a.z-b.z});
+    RB.forEach(function(o){strip(q0,[0,0,0],bot,o.R.P,o.R.TH,o.R.WD,true,1)})}
   L.forEach(function(o){
     var q=o.q,s=o.s,k=pc*s.f,len=sz*q.s,fade=.78+.22*cl((s.z+span)/(2*span),0,1),cw=[q.x,0,q.z],cy0=bot+q.y,i;
     if(p.el==='rod'){
@@ -894,42 +943,69 @@ function vdraw(ctx,W,H,t,opt){
       ctx.fillStyle=t>.5?'rgba(255,250,236,.9)':'rgba(255,255,255,.9)';for(i=1;i<4;i++){var ff=(i+q.e*.8)/4.4;ctx.beginPath();ctx.arc(A.x+dx*ff-nx*w*.1,A.y+dy*ff-ny*w*.1,Math.max(.35,w*.14),0,Math.PI*2);ctx.fill()}
       if(t>.5){ctx.fillStyle='rgba(255,244,220,.95)';[A,B].forEach(function(E){ctx.beginPath();ctx.arc(E.x,E.y,w*.4,0,Math.PI*2);ctx.fill()})}
     }else if(p.el==='curl'){
-      /* a folded curl: a ruffled ribbon looping round on itself */
-      var R=len/2,N2=30,P=[],TH=[],WD=[];
-      for(i=0;i<=N2;i++){var u=i/N2,an=u*Math.PI*2.15+q.e*6,rr=R*(.62+.32*Math.sin(an*1.5+q.a*6));
-        P.push([rr*Math.cos(an),R*.42*Math.sin(an*1.3+q.b*5),rr*.62*Math.sin(an)]);TH.push(u*Math.PI*1.3+Math.sin(an*3+q.c*4)*.7);WD.push(R*.34*(.65+.35*Math.sin(an*2.2+q.a*3))*(u<.06||u>.94?.6:1))}
-      strip(q,cw,cy0,P,TH,WD,false,fade);
-    }else if(p.el==='ribbon'){
-      /* a long pleated ribbon: an accordion of glass, waving through the air */
-      var N3=64,P3=[],T3=[],W3=[];
-      for(i=0;i<=N3;i++){var u3=i/N3;P3.push([(u3-.5)*len,Math.sin(u3*Math.PI*2.1+q.e*6)*len*.11,Math.sin(u3*Math.PI*1.3+q.a*5)*len*.2]);T3.push(u3*Math.PI*.8+q.c*2);W3.push(len*.13*(.8+.2*Math.sin(u3*Math.PI*3+q.b*4)))}
-      strip(q,cw,cy0,P3,T3,W3,true,fade);
+      /* as in the photos: a loop of thick amber glass, folded and twisted as it was pulled, hanging from a brass cap */
+      var R=len/2,N2=64,P2=[],Wd=[],Fc=[],ph=q.a*6,i2;
+      for(i2=0;i2<=N2;i2++){var u=i2/N2,an=u*Math.PI*2,tw=Math.sin(u*Math.PI*(q.e>.5?3:2)+q.b*6);
+        var lp=[R*(.46*Math.sin(an)+.14*Math.sin(2*an+ph)),-R*(.5-.5*Math.cos(an))*1.9+R*.12*Math.sin(3*an+q.c*6),R*(.28*Math.sin(2*an+q.c*5)+.1*Math.cos(an+ph))];
+        var w3=rotL(lp,q);P2.push(pr(q.x+w3[0],cy0+R*.95+w3[1],q.z+w3[2]));Wd.push(R*(.05+.22*Math.abs(tw)));Fc.push(Math.abs(tw))}
+      /* each loop is drawn solid on a scratch canvas, then laid on the scene as see-through glass, so strokes don't bead where they meet */
+      var cv2=ctx.canvas,oc=V.oc||(V.oc=document.createElement('canvas'));if(oc.width!==cv2.width||oc.height!==cv2.height){oc.width=cv2.width;oc.height=cv2.height}
+      var o2=oc.getContext('2d'),M=ctx.getTransform(),mx=1e9,my=1e9,Mx=-1e9,My=-1e9,pad=R*k*.7+4;
+      P2.forEach(function(P){if(P.x<mx)mx=P.x;if(P.y<my)my=P.y;if(P.x>Mx)Mx=P.x;if(P.y>My)My=P.y});mx-=pad;my-=pad;Mx+=pad;My+=pad;
+      var dx0=Math.max(0,Math.floor(M.a*mx+M.e)),dy0=Math.max(0,Math.floor(M.d*my+M.f)),dw=Math.min(oc.width,Math.ceil(M.a*Mx+M.e))-dx0,dh=Math.min(oc.height,Math.ceil(M.d*My+M.f))-dy0;
+      if(dw>0&&dh>0){
+      o2.setTransform(1,0,0,1,0,0);o2.clearRect(dx0,dy0,dw,dh);o2.setTransform(M);
+      var seg2=[];for(i2=0;i2<N2;i2++)seg2.push(i2);seg2.sort(function(a2,b2){return P2[a2].z+P2[a2+1].z-P2[b2].z-P2[b2+1].z});
+      o2.lineCap='round';o2.lineJoin='round';
+      var deep=t>.5?mixc2(col,[140,70,24],.55):mixc2(lo,col,.3),mid=t>.5?mixc2(col,warm,.6):mixc2(col,[250,236,210],.25),pale=t>.5?mixc2(warm,hot,.55):mixc2(col,[255,246,226],.6);
+      [0,1,2,3].forEach(function(L2){seg2.forEach(function(j2){var A=P2[j2],B=P2[j2+1],w=(Wd[j2]+Wd[j2+1])/2*k*2,f=(Fc[j2]+Fc[j2+1])/2;
+        if(L2===0){o2.strokeStyle=rgba(deep,1);o2.lineWidth=w+1}
+        else if(L2===1){o2.strokeStyle=rgba(mid,1);o2.lineWidth=w*.74}
+        else if(L2===2){o2.strokeStyle=rgba(mixc2(mid,pale,.3+.7*f),1);o2.lineWidth=w*.32}
+        else{if(f<.4)return;o2.strokeStyle=t>.5?'rgba(255,250,238,'+((f-.4)/.6)+')':'rgba(255,255,255,'+((f-.4)/.6)+')';o2.lineWidth=Math.max(.6,w*.11)}
+        var dx2=B.x-A.x,dy2=B.y-A.y,l2=Math.hypot(dx2,dy2)||1,ox=L2>1?-dy2/l2*w*.17:0,oy=L2>1?dx2/l2*w*.17:0;
+        o2.beginPath();o2.moveTo(A.x+ox,A.y+oy);o2.lineTo(B.x+ox,B.y+oy);o2.stroke()})});
+      ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=(t>.5?.8:.62+.2*a)*fade;ctx.drawImage(oc,dx0,dy0,dw,dh,dx0,dy0,dw,dh);ctx.restore();
+      }
+      /* the brass cap at the top of the loop */
+      var tp=P2[0],cwb=Math.max(2,R*.16*k),chb=Math.max(2.4,R*.22*k),bgr=ctx.createLinearGradient(tp.x-cwb,0,tp.x+cwb,0);bgr.addColorStop(0,'#7a5c2a');bgr.addColorStop(.45,'#ecd394');bgr.addColorStop(1,'#6e5226');
+      ctx.fillStyle=bgr;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tp.x-cwb/2,tp.y-chb,cwb,chb,cwb*.3);else ctx.rect(tp.x-cwb/2,tp.y-chb,cwb,chb);ctx.fill();
+      if(t>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=t*.22;var fr2=R*k*1.3;ctx.drawImage(gs,s.x-fr2,s.y-fr2,fr2*2,fr2*2);ctx.restore()}
     }else{
-      /* a fluted glass dish, a small flame standing in it */
-      var r=len*k*.5,ry=r*(.2+.55*Math.abs(sp)),lob=7,n4;
-      ctx.beginPath();for(n4=0;n4<=40;n4++){var th=n4/40*Math.PI*2,rr2=1+.08*Math.sin(th*lob+q.e*6);var px2=s.x+Math.cos(th)*r*rr2,py2=s.y+Math.sin(th)*ry*rr2+Math.sin(th*2+q.a*6)*r*.06;if(n4)ctx.lineTo(px2,py2);else ctx.moveTo(px2,py2)}ctx.closePath();
-      var dg=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,r);
-      if(t>.5){dg.addColorStop(0,rgba(hot,.85*fade));dg.addColorStop(.5,rgba(warm,.55*fade));dg.addColorStop(1,rgba(warm,.25*fade))}else{dg.addColorStop(0,rgba(col,.25*a));dg.addColorStop(.7,rgba(mixc2(lo,col,.5),.35*a*fade));dg.addColorStop(1,rgba(lo,.5*a*fade))}
-      ctx.fillStyle=dg;ctx.fill();ctx.strokeStyle=t>.5?'rgba(255,232,196,.9)':rgba(lo,.55*fade);ctx.lineWidth=Math.max(.6,.8*k);ctx.stroke();
-      var fh=r*1.1,fw=Math.max(1.6,r*.16);
-      ctx.fillStyle=t>.5?'rgba(255,240,210,1)':'rgba(250,246,238,.95)';ctx.strokeStyle=t>.5?'rgba(255,220,170,.6)':'rgba(120,108,96,.45)';ctx.lineWidth=.6;
-      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(s.x-fw/2,s.y-fh,fw,fh,fw/2);else ctx.rect(s.x-fw/2,s.y-fh,fw,fh);ctx.fill();ctx.stroke();
-      if(t>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=t*.85;var fr=fw*4;ctx.drawImage(gs,s.x-fr,s.y-fh-fr,fr*2,fr*2);ctx.restore()}
+      /* as in the photos: a brass cap on the cable, a slim glass candle below it, and a wavy glass dish at its foot */
+      var r=len*k*.5,ry=r*(.16+.5*Math.abs(sp)),ch=r*1.25,cwid=Math.max(1.4,r*.12),capH=Math.max(2,r*.24),lob=3,n4,tx=s.x,ty=s.y,tl=Math.sin(q.tilt)*.25;
+      /* the dish: a shallow saucer with a softly waving rim */
+      function rim(sc){ctx.beginPath();for(n4=0;n4<=48;n4++){var th=n4/48*Math.PI*2,w2=1+.1*Math.sin(th*lob+q.e*6);var px2=tx+Math.cos(th)*r*w2*sc,py2=ty+Math.sin(th)*ry*w2*sc-Math.sin(th*2+q.a*6)*r*.09*sc;if(n4)ctx.lineTo(px2,py2);else ctx.moveTo(px2,py2)}ctx.closePath()}
+      rim(1);var dg=ctx.createLinearGradient(tx-r,ty-ry,tx+r,ty+ry);
+      if(t>.5){dg.addColorStop(0,rgba(warm,.35*fade));dg.addColorStop(.45,rgba(hot,.75*fade));dg.addColorStop(1,rgba(warm,.3*fade))}
+      else{dg.addColorStop(0,rgba(mixc2(lo,col,.6),.32*a*fade+.08));dg.addColorStop(.5,'rgba(255,255,255,'+(.42*fade)+')');dg.addColorStop(1,rgba(mixc2(lo,col,.4),.4*a*fade+.08))}
+      ctx.fillStyle=dg;ctx.fill();ctx.lineWidth=Math.max(.7,1.1*k*.5);ctx.strokeStyle=t>.5?'rgba(255,236,204,'+(.95*fade)+')':rgba(mixc2(lo,[40,32,26],.3),.6*fade);ctx.stroke();
+      rim(.42);ctx.fillStyle=t>.5?rgba(hot,.5*fade):'rgba(255,255,255,'+(.22*fade)+')';ctx.fill();
+      /* the candle, flaring a little into the dish */
+      var bx=tx+tl*ch,by=ty-ch;
+      ctx.beginPath();ctx.moveTo(bx-cwid/2,by);ctx.lineTo(bx+cwid/2,by);ctx.quadraticCurveTo(tx+cwid*.55,ty-ch*.25,tx+cwid*1.6,ty-ry*.1);ctx.lineTo(tx-cwid*1.6,ty-ry*.1);ctx.quadraticCurveTo(tx-cwid*.55,ty-ch*.25,bx-cwid/2,by);ctx.closePath();
+      var cg=ctx.createLinearGradient(tx-cwid,0,tx+cwid,0);
+      if(t>.5){cg.addColorStop(0,rgba(warm,.85));cg.addColorStop(.5,'rgba(255,248,232,1)');cg.addColorStop(1,rgba(warm,.85))}else{cg.addColorStop(0,rgba(mixc2(lo,col,.5),.55*fade));cg.addColorStop(.45,'rgba(255,255,255,'+(.9*fade)+')');cg.addColorStop(1,rgba(mixc2(lo,col,.5),.6*fade))}
+      ctx.fillStyle=cg;ctx.fill();ctx.strokeStyle=t>.5?'rgba(255,226,180,.7)':rgba(lo,.45*fade);ctx.lineWidth=.6;ctx.stroke();
+      /* the brass cap */
+      var bg=ctx.createLinearGradient(bx-cwid,0,bx+cwid,0);bg.addColorStop(0,'#8a6a34');bg.addColorStop(.45,'#e9cf8f');bg.addColorStop(1,'#7a5c2a');ctx.fillStyle=bg;
+      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx-cwid*.62,by-capH,cwid*1.24,capH,cwid*.25);else ctx.rect(bx-cwid*.62,by-capH,cwid*1.24,capH);ctx.fill();
+      if(t>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=t*.7;var fr=r*1.3;ctx.drawImage(gs,tx-fr,ty-ch*.45-fr,fr*2,fr*2);ctx.restore()}
     }
   });
   return null;
 }
 function seg3(n,o,v){return seg(n,o,v).replace('class="at-seg"','class="at-seg" style="grid-template-columns:repeat(3,1fr)"')}
 function panelV(){
-  var p=vP();
+  var p=vP(),rb=p.el==='ribbon',nn=rb?5:6;
   panel.innerHTML=
-   '<div class="at-step"><div class="at-sh"><h3><small>01</small>The '+p.one+'</h3><span id="at-vszn"></span></div>'+seg3('vsize',p.sizes.map(function(s){return [s[0],s[1]+', '+s[2]+' cm']}),V.size)+'</div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>01</small>'+(rb?'Ribbons':'The '+p.one)+'</h3><span id="at-vszn"></span></div>'+seg3('vsize',p.sizes.map(function(s){return [s[0],rb?s[1]:s[1]+', '+s[2]+' cm']}),V.size)+'</div>'+
    '<div class="at-step"><div class="at-sh"><h3><small>02</small>Glass</h3><span id="at-vgn">'+VG[V.glass].n+'</span></div><div class="at-sw" role="group" aria-label="Glass colour">'+p.glass.map(function(c){return '<button type="button" data-vg="'+c+'" aria-pressed="'+(c===V.glass)+'"><i style="background:'+VG[c].sw+'"></i>'+VG[c].n+'</button>'}).join('')+'</div></div>'+
    '<div class="at-step"><div class="at-sh"><h3><small>03</small>Size of the composition</h3><span id="at-vdn"></span></div>'+
      [['L','Length'],['W','Width'],['H','Height']].map(function(r){return '<div class="at-row"><span>'+r[1]+'</span><div class="at-num"><button type="button" data-vd="'+r[0]+':-10" aria-label="'+r[1]+' 10 cm less">−</button><output id="at-v'+r[0]+'">'+V[r[0]]+' cm</output><button type="button" data-vd="'+r[0]+':10" aria-label="'+r[1]+' 10 cm more">+</button></div></div>'}).join('')+'</div>'+
-   '<div class="at-step"><div class="at-sh"><h3><small>04</small>Shape</h3><span id="at-vshn">'+vShapeName()+'</span></div><div class="at-vsh" role="group" aria-label="Shape">'+VSH.map(function(s){return '<button type="button" data-vsh="'+s[0]+'" aria-pressed="'+(s[0]===V.shape)+'"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">'+VSHI[s[0]]+'</svg><span>'+s[1]+'</span></button>'}).join('')+'</div></div>'+
-   '<div class="at-step"><div class="at-sh"><h3><small>05</small>Density and arrangement</h3></div>'+seg3('vdens',[['airy','Airy'],['med','Medium'],['dense','Dense']],V.dens)+seg3('vspin',[['chaos','Chaotic'],['centre','Swirl'],['rows','In rows']],V.spin)+'</div>'+
-   '<div class="at-step"><div class="at-sh"><h3><small>06</small>Your ceiling</h3></div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>04</small>Shape</h3><span id="at-vshn">'+vShapeName()+'</span></div><div class="at-vsh" role="group" aria-label="Shape">'+vShapes().map(function(s){return '<button type="button" data-vsh="'+s[0]+'" aria-pressed="'+(s[0]===V.shape)+'"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">'+VSHI[s[0]]+'</svg><span>'+s[1]+'</span></button>'}).join('')+'</div></div>'+
+   (rb?'':'<div class="at-step"><div class="at-sh"><h3><small>05</small>Density and arrangement</h3></div>'+seg3('vdens',[['airy','Airy'],['med','Medium'],['dense','Dense']],V.dens)+seg3('vspin',[['chaos','Chaotic'],['centre','Swirl'],['rows','In rows']],V.spin)+'</div>')+
+   '<div class="at-step"><div class="at-sh"><h3><small>0'+nn+'</small>Your ceiling</h3></div>'+
      '<div class="at-row"><span>Ceiling height</span><div class="at-num"><button type="button" data-vd="ceil:-10" aria-label="Ceiling 10 cm lower">−</button><output id="at-vceil">'+V.ceil+' cm</output><button type="button" data-vd="ceil:10" aria-label="Ceiling 10 cm higher">+</button></div></div>'+
      '<div class="at-row"><span>Space above the glass</span><div class="at-num"><button type="button" data-vd="gap:-5" aria-label="5 cm less">−</button><output id="at-vgap">'+V.gap+' cm</output><button type="button" data-vd="gap:5" aria-label="5 cm more">+</button></div></div>'+
      '<dl class="at-dfacts" id="at-vfacts"></dl></div>'+
@@ -947,7 +1023,13 @@ function updV(note){
 }
 function vLow(){return V.ceil-V.gap-V.H}
 function infoV(){
-  var p=vP(),n=vGen().length,low=vLow(),sz=vSize();
+  var p=vP(),rb=p.el==='ribbon',R=rb?vRib():null,n=rb?R.length:vGen().length,low=vLow(),sz=vSize();
+  if(rb){var m=Math.round(R.reduce(function(a,x){return a+x.len},0)/10)/10,cb=R.reduce(function(a,x){return a+x.cab.length},0);
+    $('at-hint').textContent=p.n+' · '+vShapeName()+' · '+n+' '+(n>1?'glass ribbons':'glass ribbon');
+    $('at-dim').textContent=V.L+' × '+V.W+' × '+V.H+' cm · drag to turn it';
+    if($('at-vszn'))$('at-vszn').textContent='About '+m+' m of pleated glass';
+    if($('at-vfacts'))$('at-vfacts').innerHTML='<div><dt>Ribbons</dt><dd>'+n+'</dd></div><div><dt>Cables to the ceiling</dt><dd>'+cb+'</dd></div><div><dt>Lowest point</dt><dd>'+low+' cm above the floor</dd></div>'+(low<200?'<div><dt>Note</dt><dd>Low enough to keep over a table, not a walkway</dd></div>':'');
+    $('at-coach').style.opacity=0;common();return}
   $('at-hint').textContent=p.n+' · '+vShapeName()+' · '+n+' '+p.what;
   $('at-dim').textContent=V.L+' × '+V.W+' × '+V.H+' cm · drag to turn it';
   if($('at-vszn'))$('at-vszn').textContent='Each about '+sz[2]+' cm';
@@ -972,7 +1054,10 @@ function vClick(b,g){
 /* ================= the real piece, under the builder: its photos from Sanity ================= */
 var REAL={p:['bomma-pebbles-large'],c:['bocci'],f:['dali'],g:['the-glass-dome-i','noctambule-suspension-lamp-with-bowl','noctambule']};
 var realCat=null;
-function realSlug(){if(A.k==='v')return vP().slug;var l=REAL[A.k]||[];return A.k==='g'?(D.fit==='floor'?l[1]:l[0]):l[0]}
+function realSlug(){if(A.k==='v')return vP().slug;var l=REAL[A.k]||[];if(A.k!=='g')return l[0];
+  /* Dome III is the floor lamp; Dome I, the pendant, has gone by two slugs */
+  if(D.fit==='floor')return 'noctambule';
+  return realCat&&realCat.some(function(x){return x.slug===l[0]})?l[0]:l[1]}
 function real(){
   var box=$('at-real');if(!box)return;
   if(!realCat){if(window.ME_catalog&&!real.busy){real.busy=1;window.ME_catalog().then(function(j){realCat=(j&&j.pieces)||[];real()}).catch(function(){})}return}
@@ -1330,6 +1415,7 @@ function decode(s){
 }
 function link(){return location.href.split('#')[0].split('?')[0]+'?d='+code()}
 function words(){
+  if(A.k==='v'&&vP().el==='ribbon'){var rn=vRib().length;return 'Ripple as a '+vShapeName().toLowerCase()+' composition, '+V.L+' × '+V.W+' × '+V.H+' cm: '+rn+(rn>1?' pleated glass ribbons':' pleated glass ribbon')+' in '+VG[V.glass].n.toLowerCase()+' glass. Ceiling '+V.ceil+' cm, the glass starting '+V.gap+' cm below it, lowest point '+vLow()+' cm above the floor.'}
   if(A.k==='v'){var vp=vP();return vp.n+' as a '+vShapeName().toLowerCase()+' composition, '+V.L+' × '+V.W+' × '+V.H+' cm: about '+vGen().length+' '+vSize()[1].toLowerCase()+' '+vp.what+' ('+vSize()[2]+' cm) in '+VG[V.glass].n.toLowerCase()+' glass, '+VD[V.dens][0].toLowerCase()+' density, arranged '+VS[V.spin].toLowerCase()+'. Ceiling '+V.ceil+' cm, the glass starting '+V.gap+' cm below it, lowest point '+vLow()+' cm above the floor.'}
   if(A.k==='g'){var gi=dInfo();return 'The Glass Dome as a '+(D.fit==='floor'?'floor lamp':'pendant')+': '+dShapeName().toLowerCase()+', '+dN()+' '+(dS().cyl==='high'?'tall':'short')+(dN()===1?' glass section':' glass sections')+(D.fit==='floor'?', '+gi.base+' base, about '+gi.cm+' cm tall.':', glass about '+gi.cm+' cm long.')}
   if(A.k==='f')return 'The Floating Glass, with '+F.lth+' leather and '+F.gls+' glass.';
@@ -1356,7 +1442,7 @@ function card(){
   x.fillStyle='#0d0907';x.font='500 52px "Inter Tight",Helvetica,Arial,sans-serif';x.fillText(A.k==='v'?vP().n:A.k==='p'?'Pebbles':A.k==='f'?'The Floating Glass':A.k==='g'?(D.fit==='floor'?'The Glass Dome III':'The Glass Dome I'):'Céleste',64,SH2+180);
   x.font='400 22px "Inter Tight",Helvetica,Arial,sans-serif';x.fillStyle='rgba(13,9,7,.72)';
   var mnx=1e9,mxx=-1e9;K.pods.forEach(function(p){var w=KS[p.size].cm;mnx=Math.min(mnx,p.x-w/2);mxx=Math.max(mxx,p.x+w/2)});
-  var lines=A.k==='v'?[vShapeName()+' composition, '+V.L+' × '+V.W+' × '+V.H+' cm','About '+vGen().length+' '+vP().what+' in '+VG[V.glass].n.toLowerCase()+' glass, '+VD[V.dens][0].toLowerCase()+', '+VS[V.spin].toLowerCase()]:A.k==='g'?[(D.fit==='floor'?'Floor lamp, ':'Pendant, ')+dShapeName().toLowerCase(),dN()+' '+(dS().cyl==='high'?'tall':'short')+(dN()===1?' glass section':' glass sections')+(D.fit==='floor'?', about '+dInfo().cm+' cm':', glass about '+dInfo().cm+' cm')]:A.k==='f'?['Pendant',cap(F.lth)+' leather, '+F.gls+' glass']:A.k==='p'?[(P.fit==='floor'?'Floor lamp':'Pendant')+', '+(P.size==='large'?'large':'small'),cap(P.stack.map(function(p){return pname(p).toLowerCase()}).join(', ')||'No glass yet')]:[K.pods.length+' pieces, about '+Math.round(mxx-mnx)+' cm wide',K.ceil+' cm ceiling, over '+(K.over==='table'?'a dining table':'a walkway')];
+  var lines=A.k==='v'&&vP().el==='ribbon'?[vShapeName()+' composition, '+V.L+' × '+V.W+' × '+V.H+' cm',vRib().length+' pleated '+(vRib().length>1?'ribbons':'ribbon')+' in '+VG[V.glass].n.toLowerCase()+' glass']:A.k==='v'?[vShapeName()+' composition, '+V.L+' × '+V.W+' × '+V.H+' cm','About '+vGen().length+' '+vP().what+' in '+VG[V.glass].n.toLowerCase()+' glass, '+VD[V.dens][0].toLowerCase()+', '+VS[V.spin].toLowerCase()]:A.k==='g'?[(D.fit==='floor'?'Floor lamp, ':'Pendant, ')+dShapeName().toLowerCase(),dN()+' '+(dS().cyl==='high'?'tall':'short')+(dN()===1?' glass section':' glass sections')+(D.fit==='floor'?', about '+dInfo().cm+' cm':', glass about '+dInfo().cm+' cm')]:A.k==='f'?['Pendant',cap(F.lth)+' leather, '+F.gls+' glass']:A.k==='p'?[(P.fit==='floor'?'Floor lamp':'Pendant')+', '+(P.size==='large'?'large':'small'),cap(P.stack.map(function(p){return pname(p).toLowerCase()}).join(', ')||'No glass yet')]:[K.pods.length+' pieces, about '+Math.round(mxx-mnx)+' cm wide',K.ceil+' cm ceiling, over '+(K.over==='table'?'a dining table':'a walkway')];
   var ly=SH2+222;lines.forEach(function(l){var w=l.split(' '),s='';w.forEach(function(t){var tt=s?s+' '+t:t;if(x.measureText(tt).width>560&&s){x.fillText(s,64,ly);ly+=30;s=t}else s=tt});if(s){x.fillText(s,64,ly);ly+=30}});
   x.textAlign='right';x.fillStyle='rgba(13,9,7,.56)';x.font='400 17px "Inter Tight",Helvetica,Arial,sans-serif';x.fillText((A.lit?'Shown switched on':'Shown switched off')+'   '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),W-64,H-36);
   x.textAlign='left';return c;

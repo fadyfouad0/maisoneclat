@@ -7,7 +7,7 @@
   var WA = 'https://wa.me/201111863064', KEYS = 'maison-eclat.saved';
   var CAT = { 'Chandelier': 'chandeliers.html', 'Pendant': 'pendants.html', 'Applique': 'appliques.html',
     'Table lamp': 'table-lamps.html', 'Floor lamp': 'floor-lamps.html', 'Outdoor': 'outdoor.html' };
-  var LB = { show: 'On display in our showroom', last: 'The last one, on display now', 'new': 'New in', order: 'Made to order' };
+  var LB = { show: 'On display in our showroom', last: 'The last one, on display now', 'new': 'New in', order: 'In stock' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var HEART = '<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 13.5S2 10 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5z"/></svg>';
   var SHARE = '<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3 9v5h10V9"/></svg>';

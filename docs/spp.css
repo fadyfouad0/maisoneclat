@@ -319,3 +319,5 @@ html body .spp .spp-sv:hover{border-color:#5A1414!important;background:rgba(90,2
 @media (max-width:900px){
   .spp-fr,.spp-ph:not(.has-th) .spp-fr{--H:min(62svh,calc(100svh - var(--spp-top,56px) - 200px));width:min(100%,calc(var(--H) * var(--ar,.8)));height:auto;max-height:var(--H);aspect-ratio:var(--ar,.8);margin-inline:auto}
 }
+/* beside the chosen colour's name: In stock, when that colour is */
+.spp-ok{color:#2f7a4d}

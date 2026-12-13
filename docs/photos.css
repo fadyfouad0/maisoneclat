@@ -318,3 +318,7 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
 :is(.d3,.mn,.sv-bar) .nv .nv-pb .nv-cd::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 45%,rgba(13,9,7,.7));pointer-events:none}
 :is(.d3,.mn,.sv-bar) .nv .nv-pb .nv-cd span{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;font-weight:400;font-size:26px;line-height:1;letter-spacing:-.03em}
 :is(.d3,.mn,.sv-bar) .nv-pb .nv-all{margin:0 0 4px}
+
+/* compact collections dropdown: list under "All pieces", photo ending under "Make your own" */
+:is(.d3,.mn,.sv-bar) .nv-pw.two.al{grid-template-columns:auto 300px;justify-content:space-between;gap:40px;align-items:start;padding-top:28px;padding-bottom:30px;box-sizing:border-box;max-width:none}
+:is(.d3,.mn,.sv-bar) .nv-pw.al .nv-pv{margin-top:0;height:438px}
