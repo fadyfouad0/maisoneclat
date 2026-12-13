@@ -119,7 +119,7 @@
     var lit = specs.filter(function (r) { return litK.test(r.k); }).map(function (r) { return [r.k, r.v]; });
     if (lit.length) secs.push(['Light', rows(lit)]);
     var ord = specs.filter(function (r) { return ordK.test(r.k); }).map(function (r) { return [r.k, r.v]; });
-    secs.push(['Delivery and installation', (ord.length ? '<dl>' + rows(ord) + '</dl>' : '') + '<p' + (ord.length ? ' style="margin-top:10px"' : '') + '>Our team delivers it and sets it up for you in Cairo.</p>']);
+    secs.push(['Delivery and installation', (ord.length ? '<dl>' + rows(ord) + '</dl>' : '') + '<p' + (ord.length ? ' style="margin-top:10px"' : '') + '>Delivery and installation by our team are available at an additional charge.</p>']);
 
     /* more pieces: same kind first */
     /* "More pendants": the first four of the same kind, by the client's Display order - category */
