@@ -55,7 +55,7 @@
 
   /* ---------------------------------------------------------------- the filter bar (option B) */
   var AVN = { 'New': 'new', 'On display': 'show', 'In stock': 'order', 'Last piece': 'last' };
-  var GROUPS = [['av', 'Availability'], ['mat', 'Material'], ['clr', 'Colour']];
+  var GROUPS = [['sub', 'Collection'], ['av', 'Availability'], ['mat', 'Material'], ['clr', 'Colour']];
   var SW = { Amber: '#c8873a', Black: '#141414', Blue: '#3e5f8a', Brown: '#6b4a32', Clear: 'clear', Gold: '#c9a24a', Green: '#5d7a4f', Natural: '#cbb48f', Red: '#a8322d', Silver: '#c3c3c3', Smoke: '#6e6a66', White: '#ffffff', Yellow: '#e3c33a' };
   var DN = '<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
   var X = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8"/></svg>';
@@ -63,10 +63,14 @@
   var F, bars = [], open = null, KEY = 'maison-eclat.fb.' + (document.querySelector('[data-page]') || {}).getAttribute('data-page');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function sw(c) { return SW[c] === 'clear' ? '<span class="fb-sw clear"></span>' : '<span class="fb-sw" style="background:' + (SW[c] || '#ccc') + '"></span>'; }
-  function vals(k) { var o = F.opts()[k] || []; return k === 'av' ? o.map(function (n) { return [AVN[n], n]; }) : o.map(function (v) { return [v, v]; }); }
+  function vals(k) {
+    var o = (F.opts()[k] || []).slice();
+    if (k === 'sub') { var R = window.ME_subOrder || {}; o.sort(function (a, b) { return (a in R ? R[a] : 99) - (b in R ? R[b] : 99) || a.localeCompare(b); }); }
+    return k === 'av' ? o.map(function (n) { return [AVN[n], n]; }) : o.map(function (v) { return [v, v]; });
+  }
   function nameOf(k, v) { var r = vals(k).filter(function (x) { return x[0] === v; })[0]; return r ? r[1] : v; }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(F.state.multi)); } catch (e) {} }
-  function load() { try { var o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (o && o.av) F.state.multi = o; } catch (e) {} }
+  function load() { try { var o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (o && o.av) { o.sub = o.sub || []; F.state.multi = o; } } catch (e) {} }
 
   function paint() {
     if (!F) return;
@@ -104,6 +108,8 @@
       if (e.target.closest('.fb-lt')) { setLights(!lightsOn()); return; }
       /* phone sheet: Done, or a tap on the shade behind it, closes it */
       if (e.target.closest('[data-done]') || (b.phone && open && open.bar === b && !e.target.closest('.fb-pop') && !e.target.closest('[data-dd]'))) { open = null; paint(); return; }
+      /* a click anywhere in the bar outside the open menu closes it too */
+      if (open && !e.target.closest('.fb-dd')) { open = null; paint(); }
       var t = e.target.closest('[data-dd]');
       if (t) { var k = t.getAttribute('data-dd'); open = open && open.bar === b && open.k === k ? null : { bar: b, k: k }; paint(); return; }
       var it = e.target.closest('.fb-it, .fb-pill');
@@ -114,7 +120,7 @@
         if (open && it.classList.contains('fb-it')) open.focus = v;
         save(); F.render(); return;
       }
-      if (e.target.closest('[data-clear]')) { F.state.multi = { av: [], mat: [], clr: [] }; save(); F.render(); }
+      if (e.target.closest('[data-clear]')) { F.state.multi = { av: [], mat: [], clr: [], sub: [] }; save(); F.render(); }
     });
     return b;
   }
@@ -133,7 +139,7 @@
     load();
     /* a link from the homepage (collection.html#new, #in-stock) arrives with that availability picked in the bar */
     var HAV = { 'new': 'new', 'on-display': 'show', 'in-stock': 'order', 'last-piece': 'last' }[(location.hash || '').slice(1)];
-    if (HAV) { F.state.av = 'All'; F.state.multi.av = [HAV]; F.state.multi.mat = []; F.state.multi.clr = []; save(); }
+    if (HAV) { F.state.av = 'All'; F.state.multi.av = [HAV]; F.state.multi.mat = []; F.state.multi.clr = []; F.state.multi.sub = []; save(); }
     var cf = document.querySelector('.d3 section.cf');
     if (cf) { var d = build(false); cf.parentNode.insertBefore(d.el, cf); bars.push(d); }
     var fl = document.querySelector('.ph .fl');

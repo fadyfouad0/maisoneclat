@@ -139,6 +139,11 @@
             slug: String(c.title || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
             img: c.img && c.img.url ? (/^https?:/.test(c.img.url) ? url(c.img, 900, 1125) : c.img.url) : '' };
         }).filter(function (c) { return c.page && c.title; });
+      }).then(function (list) {
+        /* the Collection filter lists the names in the client's order */
+        var o = {}; list.forEach(function (c) { if (!(c.title in o)) o[c.title] = c.order != null ? c.order : 99; }); window.ME_subOrder = o;
+        if (window.ME_filterPaint) window.ME_filterPaint();
+        return list;
       }).catch(function (err) { if (window.console) console.error('Maison Éclat: could not load the subcategories from Sanity.', err); return []; });
     }
     return scache;

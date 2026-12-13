@@ -290,7 +290,7 @@
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var LB = { 'new': ['New', 'lb-new'], 'show': ['On display', 'lb-show'],
              'order': ['In stock', 'lb-order'], 'last': ['Last piece', 'lb-last'] };
-  var state = { q: '', av: 'All', mat: 'All', clr: 'All', sort: 'feat', col: '', multi: { av: [], mat: [], clr: [] } };
+  var state = { q: '', av: 'All', mat: 'All', clr: 'All', sort: 'feat', col: '', multi: { av: [], mat: [], clr: [], sub: [] } };
 
   function priceOf(p) {
     var m = String(p.price || '').replace(/,/g, '').match(/\d+/);
@@ -319,6 +319,8 @@
     if (M.av.length && M.av.indexOf(p.label) === -1) return false;
     if (M.mat.length && !M.mat.some(function (v) { return tokens(p.mat).indexOf(v.toLowerCase()) > -1; })) return false;
     if (M.clr.length && !M.clr.some(function (v) { return tokens(p.color).indexOf(v.toLowerCase()) > -1; })) return false;
+    /* Collection: the subcategory, by name, so Timeless on All pieces finds the Timeless pieces of every kind */
+    if (M.sub && M.sub.length && M.sub.indexOf(p.sub) === -1) return false;
     return true;
   }
   function sorted(list) {
@@ -515,7 +517,8 @@
     var opts = {
       av: Object.keys(AVC).filter(function (k) { return labels[AVC[k]]; }),
       mat: listOf('mat'),
-      clr: listOf('color')
+      clr: listOf('color'),
+      sub: (function () { var o = {}; have.forEach(function (p) { if (p.sub) o[p.sub] = 1; }); return Object.keys(o); })()
     };
     var panel = $('.cf-p');
     if (panel) {
@@ -541,7 +544,7 @@
     if (!$('.cf-g')) { var cb = $('.cf-b'); if (cb) cb.style.display = 'none'; }
     FOPTS = opts;
   }
-  var FOPTS = { av: [], mat: [], clr: [] };
+  var FOPTS = { av: [], mat: [], clr: [], sub: [] };
   /* how many pieces a choice would give with everything else kept: the count beside each chip */
   function countWith(key, v) {
     var keep = state[key]; state[key] = v;
@@ -733,7 +736,7 @@
   }
   function clearAll() {
     state.q = ''; state.av = 'All'; state.mat = 'All'; state.clr = 'All'; state.col = '';
-    state.multi = { av: [], mat: [], clr: [] };
+    state.multi = { av: [], mat: [], clr: [], sub: [] };
     var q = $('#sh-q'); if (q) q.value = '';
     paintTabs();
     $$('.sh-av button').forEach(function (o, i) {
