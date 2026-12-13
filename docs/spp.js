@@ -34,7 +34,11 @@
     'dali': ['f', 'Choose the leather and the glass, see it lit, then send us your design.'],
     'noctambule': ['gf', 'Choose how many glass sections it has, see it lit, then send us your design.'],
     'noctambule-suspension-lamp-with-bowl': ['gp', 'Choose how many glass sections it has, see it lit, then send us your design.'],
-    'the-glass-dome-i': ['gp', 'Choose how many glass sections it has, see it lit, then send us your design.']
+    'the-glass-dome-i': ['gp', 'Choose how many glass sections it has, see it lit, then send us your design.'],
+    'sculptural-flocking-glass-stick': ['sw', 'Choose the size and shape of the composition to fit your room, see it lit, then send us your design.'],
+    'vargov-sculptural-glass-composition': ['bo', 'Choose the size and shape of the composition to fit your room, see it lit, then send us your design.'],
+    'vargov-sculptural-ribbon-composition': ['rp', 'Choose the size and shape of the composition to fit your room, see it lit, then send us your design.'],
+    'vargov-sculptural-glass-composition-02': ['fl', 'Choose the size and shape of the composition to fit your room, see it lit, then send us your design.']
   };
   function atelier(p) {
     var b = BUILD[p.slug]; if (!b) return '';

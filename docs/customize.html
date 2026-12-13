@@ -37,7 +37,8 @@
 .at-in h1{margin:0;font-weight:500;font-size:clamp(52px,6.4vw,104px);line-height:.92;letter-spacing:-.05em;color:var(--ecru)}
 .at-in h1 span{display:block;font-weight:300}
 .at-lede{margin:26px 0 0;max-width:38ch;font-size:16px;line-height:1.6;color:rgba(244,239,231,.72)}
-.at-pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.at-pk{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px) / 5.4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px}
+.at-pk .at-pc{scroll-snap-align:start}
 .at-pk .at-pc img{aspect-ratio:3/5}
 .at-pk .at-pc-t small{display:none}
 .at-pk .at-pc-t{flex-direction:column;align-items:flex-start;gap:12px}
@@ -59,7 +60,7 @@
 .at-hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
 .at-hd .eye{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .at-hd h2{margin:0;font-weight:300;font-size:clamp(34px,4.6vw,60px);line-height:.98;letter-spacing:-.03em}
-.at-hd h2 i{font-style:italic;font-weight:400}
+.at-hd h2 i{font-style:normal;font-weight:inherit}
 .at-hd p{max-width:36ch;margin:0;color:var(--mute);font-size:15px;line-height:1.5}
 .at-cfg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-top:1px solid var(--noir);align-items:start}
 .at-stage{position:sticky;top:var(--at-top,16px);height:calc(100vh - var(--at-top,16px) - 24px);min-height:540px;max-height:860px;overflow:hidden;background:var(--beige);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -109,6 +110,10 @@
 .at-sh span{font-size:12px;color:var(--mute);text-align:right}
 .at-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--noir)}
 .at-seg+.at-seg{margin-top:10px}
+.at-vsh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.at-vsh button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:1px solid rgba(13,9,7,.18);font-size:12.5px;transition:border-color .2s,background .2s}
+.at-vsh button:hover{border-color:var(--noir)}
+.at-vsh button[aria-pressed=true]{border-color:var(--noir);background:var(--noir);color:var(--cream)}
 .at-seg button{padding:11px 10px;font-size:13px;transition:background .2s,color .2s}
 .at-seg button+button{border-left:1px solid var(--noir)}
 .at-seg button[aria-pressed=true]{background:var(--noir);color:var(--cream)}
@@ -272,7 +277,7 @@
     <div>
       <p class="at-k">The atelier</p>
       <h1 id="at-h">Make it<span>your own.</span></h1>
-      <p class="at-lede">Five of our lights, built the way you want them. Choose the glass, pull the cord to see it lit, then send us the picture. Our team makes it in Cairo and replies with the price.</p>
+      <p class="at-lede">Nine of our lights, built the way you want them. Choose the glass, pull the cord to see it lit, then send us the picture. Our team makes it in Cairo and replies with the price.</p>
     </div>
     <div class="at-pk">
       <button type="button" class="at-pc" data-go="p"><img src="assets/p/v/bomma-pebbles-large-1.webp" alt="Pebbles floor lamp, switched on beside a sofa" decoding="async"><span class="at-pc-t"><span><b>Pebbles</b><small>Glass stacked on a rod, standing or hanging</small></span><span class="at-pc-go">Build it</span></span></button>
@@ -280,13 +285,17 @@
       <button type="button" class="at-pc" data-go="f"><img src="assets/p/dali.webp" alt="The Floating Glass, three glass bowls in leather straps, one switched on" decoding="async"><span class="at-pc-t"><span><b>The Floating Glass</b><small>A glass bowl in a leather strap</small></span><span class="at-pc-go">Build it</span></span></button>
       <button type="button" class="at-pc" data-go="gp"><img src="assets/p/v/noctambule-suspension-lamp-with-bowl-1.webp" alt="The Glass Dome I pendant, glass sections lit on rings of light" decoding="async"><span class="at-pc-t"><span><b>The Glass Dome I</b><small>A pendant of glass sections</small></span><span class="at-pc-go">Build it</span></span></button>
       <button type="button" class="at-pc" data-go="gf"><img src="assets/p/v/noctambule-1.webp" alt="The Glass Dome III floor lamp, glass sections lit on rings of light" decoding="async"><span class="at-pc-t"><span><b>The Glass Dome III</b><small>A floor lamp of glass sections</small></span><span class="at-pc-go">Build it</span></span></button>
+      <button type="button" class="at-pc" data-go="sw"><img src="assets/p/v/sculptural-flocking-glass-stick-1.webp" alt="Sway, glass rods hung in a ring" decoding="async"><span class="at-pc-t"><span><b>Sway</b><small>Glass rods in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
+      <button type="button" class="at-pc" data-go="bo"><img src="assets/p/v/vargov-sculptural-glass-composition-1.webp" alt="Boucle, curls of amber glass hung as a sphere" decoding="async"><span class="at-pc-t"><span><b>Boucle</b><small>Glass curls in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
+      <button type="button" class="at-pc" data-go="rp"><img src="assets/p/v/vargov-sculptural-ribbon-composition-1.webp" alt="Ripple, pleated glass ribbons" decoding="async"><span class="at-pc-t"><span><b>Ripple</b><small>Glass ribbons in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
+      <button type="button" class="at-pc" data-go="fl"><img src="assets/p/v/vargov-sculptural-glass-composition-02-1.webp" alt="Flame, glass dishes each holding a flame" decoding="async"><span class="at-pc-t"><span><b>Flame</b><small>Glass flames in your shape</small></span><span class="at-pc-go">Build it</span></span></button>
     </div>
   </div>
 </section>
 
 <section class="at-st" id="at-st" aria-labelledby="at-t">
   <div class="at-hd"><div><p class="eye" id="at-eye">Pebbles</p><h2 id="at-t"></h2></div><p id="at-sub" hidden></p></div>
-  <div class="at-sw2" role="group" aria-label="Choose a piece"><span>Build</span><button type="button" data-go="p" aria-pressed="true">Pebbles</button><button type="button" data-go="c" aria-pressed="false">Céleste</button><button type="button" data-go="f" aria-pressed="false">The Floating Glass</button><button type="button" data-go="gp" aria-pressed="false">The Glass Dome I</button><button type="button" data-go="gf" aria-pressed="false">The Glass Dome III</button></div>
+  <div class="at-sw2" role="group" aria-label="Choose a piece"><span>Build</span><button type="button" data-go="p" aria-pressed="true">Pebbles</button><button type="button" data-go="c" aria-pressed="false">Céleste</button><button type="button" data-go="f" aria-pressed="false">The Floating Glass</button><button type="button" data-go="gp" aria-pressed="false">The Glass Dome I</button><button type="button" data-go="gf" aria-pressed="false">The Glass Dome III</button><button type="button" data-go="sw" aria-pressed="false">Sway</button><button type="button" data-go="bo" aria-pressed="false">Boucle</button><button type="button" data-go="rp" aria-pressed="false">Ripple</button><button type="button" data-go="fl" aria-pressed="false">Flame</button></div>
   <div class="at-cfg">
     <div class="at-stage" id="at-stage">
       <canvas id="at-cv" role="img" aria-label="Your light"></canvas>
@@ -744,10 +753,226 @@ function infoD(){
   if($('at-dfacts'))$('at-dfacts').innerHTML=(fl?'<div><dt>Height</dt><dd>About '+info.cm+' cm</dd></div><div><dt>Base</dt><dd>'+(info.base==='big'?'Big base':'Small base')+'</dd></div>':'<div><dt>Glass length</dt><dd>About '+info.cm+' cm</dd></div><div><dt>Cable</dt><dd>Cut to your ceiling</dd></div>');
   $('at-coach').style.opacity=0;common();
 }
+/* ================= Cloud compositions: Sway, Boucle, Flame, Ripple =================
+   one idea for four pieces: choose the element, the size of the composition and its shape,
+   and the glass fills that shape, each piece on its own cable from the ceiling. Drag the picture to turn it. */
+var VP={
+  sw:{n:'Sway',slug:'sculptural-flocking-glass-stick',el:'rod',what:'glass rods',one:'rod',k:.62,
+      t:'Shape your <i>own</i> Sway',sub:'Glass rods, each on its own cable, set into the shape and size of your room.',
+      sizes:[['s','Short',20],['m','Medium',30],['l','Long',40]],glass:['clear','amber','smoke'],
+      def:{shape:'ring',L:180,W:180,H:80,size:'m',glass:'clear',dens:'med',spin:'centre'},
+      pre:[['A ring over a round table',{shape:'ring',L:180,W:180,H:80,spin:'centre'}],['A long cloud over a dining table',{shape:'wave',L:260,W:110,H:60,spin:'rows'}],['A tall cone for a stair void',{shape:'cone',L:140,W:140,H:220,spin:'chaos'}]]},
+  bo:{n:'Boucle',slug:'vargov-sculptural-glass-composition',el:'curl',what:'glass curls',one:'curl',k:1,
+      t:'Shape your <i>own</i> Boucle',sub:'Curls of folded glass, each on its own cable, set into the shape and size of your room.',
+      sizes:[['s','Small',18],['m','Medium',26],['l','Large',34]],glass:['amber','clear','smoke'],
+      def:{shape:'sphere',L:140,W:140,H:120,size:'m',glass:'amber',dens:'med',spin:'chaos'},
+      pre:[['A sphere for a double-height hall',{shape:'sphere',L:150,W:150,H:150,spin:'chaos'}],['A dome over a round table',{shape:'dome',L:170,W:170,H:90,spin:'centre'}],['A long band over an island',{shape:'box',L:240,W:70,H:50,spin:'rows'}]]},
+  fl:{n:'Flame',slug:'vargov-sculptural-glass-composition-02',el:'flame',what:'glass flames',one:'flame',k:1.05,
+      t:'Shape your <i>own</i> Flame',sub:'Glass dishes, each holding a small flame of light, set into the shape and size of your room.',
+      sizes:[['s','Small',16],['m','Medium',22],['l','Large',28]],glass:['clear','amber','smoke'],
+      def:{shape:'dome',L:160,W:160,H:110,size:'m',glass:'clear',dens:'med',spin:'rows'},
+      pre:[['A dome over a round table',{shape:'dome',L:160,W:160,H:110,spin:'rows'}],['A cylinder for a stair void',{shape:'cyl',L:120,W:120,H:240,spin:'chaos'}],['A low cloud over a long table',{shape:'wave',L:260,W:100,H:50,spin:'rows'}]]},
+  rp:{n:'Ripple',slug:'vargov-sculptural-ribbon-composition',el:'ribbon',what:'glass ribbons',one:'ribbon',k:.45,
+      t:'Shape your <i>own</i> Ripple',sub:'Pleated glass ribbons, each on its own cable, set into the shape and size of your room.',
+      sizes:[['s','Short',40],['m','Medium',60],['l','Long',80]],glass:['clear','amber','smoke'],
+      def:{shape:'wave',L:240,W:120,H:60,size:'m',glass:'clear',dens:'med',spin:'chaos'},
+      pre:[['A wave over a long table',{shape:'wave',L:260,W:110,H:60,spin:'chaos'}],['A ring for a round entrance',{shape:'ring',L:200,W:200,H:70,spin:'centre'}],['A sphere for a double-height hall',{shape:'sphere',L:170,W:170,H:170,spin:'chaos'}]]}
+};
+var VG={clear:{n:'Clear',c:[236,236,230],a:.5,g:[255,214,160],sw:'linear-gradient(135deg,#fff,#d8d4cc)'},
+        amber:{n:'Amber',c:[214,156,78],a:.72,g:[255,186,104],sw:'linear-gradient(135deg,#f3c47c,#a6662a)'},
+        smoke:{n:'Smoke',c:[134,124,114],a:.7,g:[236,196,150],sw:'linear-gradient(135deg,#bdb5ab,#5d554e)'}};
+var VSH=[['box','Box'],['sphere','Sphere'],['dome','Dome'],['cone','Cone'],['cyl','Cylinder'],['ring','Ring'],['wave','Wave']];
+var VSHI={box:'<path d="M5 9l9-4 9 4v11l-9 4-9-4z M5 9l9 4 9-4 M14 13v11"/>',sphere:'<circle cx="14" cy="14" r="9.5"/><ellipse cx="14" cy="14" rx="9.5" ry="3.2"/>',
+  dome:'<ellipse cx="14" cy="9" rx="10" ry="3"/><path d="M4 9a10 12 0 0 0 20 0"/>',cone:'<ellipse cx="14" cy="7" rx="10" ry="3"/><path d="M4 7l10 17 10-17"/>',
+  cyl:'<ellipse cx="14" cy="7" rx="8" ry="2.6"/><path d="M6 7v14a8 2.6 0 0 0 16 0V7"/>',ring:'<ellipse cx="14" cy="14" rx="11" ry="5"/><ellipse cx="14" cy="14" rx="5.5" ry="2"/>',
+  wave:'<path d="M3 15c4-7 7-7 11 0s7 7 11 0"/><path d="M3 10c4-7 7-7 11 0s7 7 11 0" opacity=".45"/>'};
+var VD={airy:['Airy',1.75],med:['Medium',1.3],dense:['Dense',1]};
+var VS={chaos:'Chaotic',centre:'Swirl from the centre',rows:'In rows'};
+var VMAX=260;
+var V={prod:'sw',inited:false,yaw:.7,pitch:.3,drag:null,pts:null,key:'',capped:false,ceil:300,gap:30};
+function vP(){return VP[V.prod]}
+function vApply(k,o){var p=VP[k];V.prod=k;var d=o||p.def;['shape','L','W','H','size','glass','dens','spin'].forEach(function(n){if(d[n]!=null)V[n]=d[n];else if(!o)V[n]=p.def[n]});if(p.glass.indexOf(V.glass)<0)V.glass=p.glass[0];V.inited=true;V.pts=null}
+function vSize(){var s=vP().sizes;for(var i=0;i<s.length;i++)if(s[i][0]===V.size)return s[i];return s[1]}
+function vShapeName(){for(var i=0;i<VSH.length;i++)if(VSH[i][0]===V.shape)return VSH[i][1];return ''}
+function vRng(seed){var a=seed>>>0;return function(){a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* is a point inside the shape? u and v run -1..1 across the length and width, h 0..1 from the bottom up */
+function vIn(sh,u,v,h){var r2=u*u+v*v;
+  if(sh==='box')return true;
+  if(sh==='sphere')return r2+(2*h-1)*(2*h-1)<=1;
+  if(sh==='dome'){var r=1-(1-h)*(1-h);return r2<=r}
+  if(sh==='cone')return h>.04&&r2<=h*h;
+  if(sh==='cyl')return r2<=1;
+  if(sh==='ring'){var rr=Math.sqrt(r2);return ((rr-.7)/.3)*((rr-.7)/.3)+(2*h-1)*(2*h-1)<=1}
+  if(sh==='wave'){var m=.5+.32*Math.sin(u*Math.PI*1.5+v*.9);return Math.abs(h-m)<=.2}
+  return true}
+function vGen(){
+  var key=[V.prod,V.shape,V.L,V.W,V.H,V.size,V.dens,V.spin].join('|');if(V.pts&&V.key===key)return V.pts;
+  var p=vP(),sz=vSize()[2],d=Math.max(6,sz*p.k*VD[V.dens][1]),pts=[],tries=0;V.capped=false;
+  while(tries<6){
+    pts=[];var rnd=vRng(7+V.L*13+V.W*7+V.H*3+sz),nx=Math.max(1,Math.round(V.L/d)),nz=Math.max(1,Math.round(V.W/d)),ny=Math.max(1,Math.round(V.H/(d*.9)));
+    if(V.shape==='wave')ny=Math.max(1,Math.round(V.H*.4/(d*.9)));
+    for(var i=0;i<nx;i++)for(var j=0;j<nz;j++)for(var k=0;k<ny;k++){
+      var u=((i+.5+(rnd()-.5)*.8)/nx)*2-1,v=((j+.5+(rnd()-.5)*.8)/nz)*2-1,h=(k+.5+(rnd()-.5)*.8)/ny;
+      if(V.shape==='wave')h=.5+.32*Math.sin(u*Math.PI*1.5+v*.9)+(h-.5)*.36;
+      var a=rnd(),b=rnd(),c=rnd(),e=rnd();
+      if(!vIn(V.shape,u,v,cl(h,0,1)))continue;
+      pts.push({x:u*V.L/2,z:v*V.W/2,y:cl(h,0,1)*V.H,a:a,b:b,c:c,e:e});
+    }
+    if(pts.length<=VMAX||tries===5)break;d*=Math.pow(pts.length/VMAX,1/3)*1.02;tries++;V.capped=true;
+  }
+  if(pts.length>VMAX)pts.length=VMAX;
+  /* how each piece turns: at random, round the centre like a swirl, or all the same way in rows */
+  pts.forEach(function(q){
+    if(V.spin==='centre'){q.yaw=Math.atan2(q.z,q.x)+Math.PI/2+(q.a-.5)*.35;q.tilt=(q.b-.5)*.5}
+    else if(V.spin==='rows'){q.yaw=(q.a-.5)*.12;q.tilt=(q.b-.5)*.15}
+    else{q.yaw=q.a*Math.PI*2;q.tilt=(q.b-.5)*1.3}
+    q.s=.86+q.c*.28;
+  });
+  V.pts=pts;V.key=key;return pts;
+}
+var vGlow=null;
+function vGlowSprite(){if(vGlow)return vGlow;var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,214,160,.9)');g.addColorStop(.35,'rgba(255,190,120,.35)');g.addColorStop(1,'rgba(255,170,90,0)');x.fillStyle=g;x.fillRect(0,0,64,64);vGlow=c;return c}
+function vdraw(ctx,W,H,t,opt){
+  var still=opt&&opt.still,p=vP(),G=VG[V.glass],pts=vGen(),sz=vSize()[2];
+  /* it turns only when someone drags it */
+  var cy_=Math.cos(V.yaw),sy_=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);
+  var top=V.ceil,bot=V.ceil-V.gap-V.H,ym=(top+bot)/2,span=Math.max(V.L,V.W)*1.12,vert=(top-bot);
+  var pc=Math.min(W*.72/(span*1.05),H*.66/(vert*cp+span*sp*.9+20)),Dist=Math.max(span,vert)*3.2,cx=W/2,cyS=H*.52;
+  function pr(x,y,z){var X=x*cy_-z*sy_,Z=x*sy_+z*cy_,Yr=y-ym,Y2=Yr*cp-Z*sp,Zd=Yr*sp+Z*cp,f=Dist/(Dist-Zd);return{x:cx+X*pc*f,y:cyS-Y2*pc*f,z:Zd,f:f}}
+  function dv(dx,dy,dz){var X=dx*cy_-dz*sy_,Z=dx*sy_+dz*cy_,Y2=dy*cp-Z*sp;return{x:X*pc,y:-Y2*pc}}
+  /* the room: light when the glass is off, dark when it is lit */
+  ctx.fillStyle=mixc([234,227,216],[13,9,7],t);ctx.fillRect(0,0,W,H);
+  if(t>0){var wl=ctx.createRadialGradient(cx,cyS+H*.08,10,cx,cyS,Math.max(W,H)*.65);wl.addColorStop(0,rgba(G.g,.2*t));wl.addColorStop(1,rgba(G.g,0));ctx.fillStyle=wl;ctx.fillRect(0,0,W,H)}
+  /* the ceiling plate the cables hang from */
+  var cw=V.L*.42,cd=V.W*.42,c1=pr(-cw,top,-cd),c2=pr(cw,top,-cd),c3=pr(cw,top,cd),c4=pr(-cw,top,cd);
+  ctx.fillStyle=t>.5?'rgba(244,239,231,.05)':'rgba(13,9,7,.045)';ctx.strokeStyle=t>.5?'rgba(244,239,231,.12)':'rgba(13,9,7,.12)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(c1.x,c1.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(c3.x,c3.y);ctx.lineTo(c4.x,c4.y);ctx.closePath();ctx.fill();ctx.stroke();
+  /* each piece, far to near */
+  var L=pts.map(function(q){var w=pr(q.x,bot+q.y,q.z);return{q:q,s:w}}).sort(function(a,b){return a.s.z-b.s.z});
+  var ink=t>.5?'rgba(244,239,231,':'rgba(13,9,7,';
+  ctx.lineWidth=.6;ctx.strokeStyle=ink+(t>.5?.16:.22)+')';ctx.beginPath();
+  L.forEach(function(o){var q=o.q,c=pr(q.x,top,q.z);ctx.moveTo(c.x,c.y);ctx.lineTo(o.s.x,o.s.y-sz*.28*pc*o.s.f)});ctx.stroke();
+  var gs=vGlowSprite(),col=G.c,a=G.a,lo=shade(col,-.45);
+  var warm=mixc2(col,G.g,.6),hot=[255,236,206];
+  function vz(x,y,z){var Z=x*sy_+z*cy_;return y*sp+Z*cp}
+  function rotL(v,q){var ct=Math.cos(q.tilt),st=Math.sin(q.tilt),x=v[0]*ct-v[1]*st,y=v[0]*st+v[1]*ct,z=v[2],cw=Math.cos(q.yaw),sw=Math.sin(q.yaw);return [x*cw-z*sw,y,x*sw+z*cw]}
+  function nrm(v){var l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]}
+  function crs(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+  /* a strip of glass along a curve, twisting as it goes: each facet is shaded by how much it faces us, so it reads as folded glass */
+  function strip(q,cw,cy0,P,TH,WD,pleat,fade){
+    var n=P.length,E1=[],E2=[],F=[],Zs=[];
+    for(var i=0;i<n;i++){
+      var a0=P[Math.max(0,i-1)],a1=P[Math.min(n-1,i+1)],T=nrm([a1[0]-a0[0],a1[1]-a0[1],a1[2]-a0[2]]),U=Math.abs(T[1])>.9?[1,0,0]:[0,1,0],B=nrm(crs(T,U)),N=crs(B,T),c=Math.cos(TH[i]),s2=Math.sin(TH[i]),D=[N[0]*c+B[0]*s2,N[1]*c+B[1]*s2,N[2]*c+B[2]*s2],w=WD[i];
+      var p1=rotL([P[i][0]+D[0]*w,P[i][1]+D[1]*w,P[i][2]+D[2]*w],q),p2=rotL([P[i][0]-D[0]*w,P[i][1]-D[1]*w,P[i][2]-D[2]*w],q),fn=rotL(crs(T,D),q);
+      E1.push(pr(cw[0]+p1[0],cy0+p1[1],cw[2]+p1[2]));E2.push(pr(cw[0]+p2[0],cy0+p2[1],cw[2]+p2[2]));F.push(Math.abs(vz(fn[0],fn[1],fn[2])));
+    }
+    var ord=[];for(var j=0;j<n-1;j++)ord.push(j);ord.sort(function(x,y){return (E1[x].z+E2[x].z)-(E1[y].z+E2[y].z)});
+    ord.forEach(function(j){
+      var f=(F[j]+F[j+1])/2,pl=pleat?(j%2?.62:1):1,lit=f*pl;
+      var off=rgba(mixc2(lo,col,.35+.65*lit),(.16+.42*lit)*a*fade+.06),on=rgba(mixc2(warm,hot,lit*.8),(.28+.55*lit)*fade);
+      ctx.fillStyle=t>.5?on:off;
+      ctx.beginPath();ctx.moveTo(E1[j].x,E1[j].y);ctx.lineTo(E1[j+1].x,E1[j+1].y);ctx.lineTo(E2[j+1].x,E2[j+1].y);ctx.lineTo(E2[j].x,E2[j].y);ctx.closePath();ctx.fill();
+      if(lit>.82){ctx.fillStyle=t>.5?'rgba(255,246,228,'+(.35*(lit-.82)/.18)+')':'rgba(255,255,255,'+(.55*(lit-.82)/.18)+')';ctx.fill()}
+    });
+    /* the glass edges catch the light */
+    ctx.lineWidth=Math.max(.6,.9*pc);ctx.strokeStyle=t>.5?'rgba(255,232,196,'+(.85*fade)+')':rgba(mixc2(lo,[40,32,26],.3),.5*fade);
+    ctx.beginPath();E1.forEach(function(p,i){if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.stroke();
+    ctx.beginPath();E2.forEach(function(p,i){if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.stroke();
+  }
+  /* a soft glow from the whole composition when it is lit, not a blur on every piece */
+  if(t>0){var gc=pr(0,bot+V.H/2,0),gr=Math.max(V.L,V.H)*pc*.9,gg=ctx.createRadialGradient(gc.x,gc.y,0,gc.x,gc.y,gr);gg.addColorStop(0,rgba(G.g,.22*t));gg.addColorStop(1,rgba(G.g,0));ctx.fillStyle=gg;ctx.fillRect(0,0,W,H)}
+  L.forEach(function(o){
+    var q=o.q,s=o.s,k=pc*s.f,len=sz*q.s,fade=.78+.22*cl((s.z+span)/(2*span),0,1),cw=[q.x,0,q.z],cy0=bot+q.y,i;
+    if(p.el==='rod'){
+      /* a cast glass rod: a body, a bright core along it and the light caught at its ends */
+      var e1=rotL([len/2,0,0],q),e2=rotL([-len/2,0,0],q),A=pr(q.x+e1[0],cy0+e1[1],q.z+e1[2]),B=pr(q.x+e2[0],cy0+e2[1],q.z+e2[2]),w=Math.max(1.3,1.7*k),dx=B.x-A.x,dy=B.y-A.y,ll=Math.hypot(dx,dy)||1,nx=-dy/ll,ny=dx/ll;
+      ctx.lineCap='round';
+      if(t>.5){ctx.strokeStyle=rgba(warm,.22*fade);ctx.lineWidth=w*1.9;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke()}
+      ctx.strokeStyle=t>.5?rgba(mixc2(warm,hot,.4),.9*fade):rgba(mixc2(lo,col,.35),.55*fade);ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+      ctx.strokeStyle=t>.5?'rgba(255,248,232,'+(.95*fade)+')':'rgba(255,255,255,'+(.8*fade)+')';ctx.lineWidth=Math.max(.6,w*.3);ctx.beginPath();ctx.moveTo(A.x+nx*w*.18,A.y+ny*w*.18);ctx.lineTo(B.x+nx*w*.18,B.y+ny*w*.18);ctx.stroke();
+      /* the bumps of the cast glass */
+      ctx.fillStyle=t>.5?'rgba(255,250,236,.9)':'rgba(255,255,255,.9)';for(i=1;i<4;i++){var ff=(i+q.e*.8)/4.4;ctx.beginPath();ctx.arc(A.x+dx*ff-nx*w*.1,A.y+dy*ff-ny*w*.1,Math.max(.35,w*.14),0,Math.PI*2);ctx.fill()}
+      if(t>.5){ctx.fillStyle='rgba(255,244,220,.95)';[A,B].forEach(function(E){ctx.beginPath();ctx.arc(E.x,E.y,w*.4,0,Math.PI*2);ctx.fill()})}
+    }else if(p.el==='curl'){
+      /* a folded curl: a ruffled ribbon looping round on itself */
+      var R=len/2,N2=30,P=[],TH=[],WD=[];
+      for(i=0;i<=N2;i++){var u=i/N2,an=u*Math.PI*2.15+q.e*6,rr=R*(.62+.32*Math.sin(an*1.5+q.a*6));
+        P.push([rr*Math.cos(an),R*.42*Math.sin(an*1.3+q.b*5),rr*.62*Math.sin(an)]);TH.push(u*Math.PI*1.3+Math.sin(an*3+q.c*4)*.7);WD.push(R*.34*(.65+.35*Math.sin(an*2.2+q.a*3))*(u<.06||u>.94?.6:1))}
+      strip(q,cw,cy0,P,TH,WD,false,fade);
+    }else if(p.el==='ribbon'){
+      /* a long pleated ribbon: an accordion of glass, waving through the air */
+      var N3=64,P3=[],T3=[],W3=[];
+      for(i=0;i<=N3;i++){var u3=i/N3;P3.push([(u3-.5)*len,Math.sin(u3*Math.PI*2.1+q.e*6)*len*.11,Math.sin(u3*Math.PI*1.3+q.a*5)*len*.2]);T3.push(u3*Math.PI*.8+q.c*2);W3.push(len*.13*(.8+.2*Math.sin(u3*Math.PI*3+q.b*4)))}
+      strip(q,cw,cy0,P3,T3,W3,true,fade);
+    }else{
+      /* a fluted glass dish, a small flame standing in it */
+      var r=len*k*.5,ry=r*(.2+.55*Math.abs(sp)),lob=7,n4;
+      ctx.beginPath();for(n4=0;n4<=40;n4++){var th=n4/40*Math.PI*2,rr2=1+.08*Math.sin(th*lob+q.e*6);var px2=s.x+Math.cos(th)*r*rr2,py2=s.y+Math.sin(th)*ry*rr2+Math.sin(th*2+q.a*6)*r*.06;if(n4)ctx.lineTo(px2,py2);else ctx.moveTo(px2,py2)}ctx.closePath();
+      var dg=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,r);
+      if(t>.5){dg.addColorStop(0,rgba(hot,.85*fade));dg.addColorStop(.5,rgba(warm,.55*fade));dg.addColorStop(1,rgba(warm,.25*fade))}else{dg.addColorStop(0,rgba(col,.25*a));dg.addColorStop(.7,rgba(mixc2(lo,col,.5),.35*a*fade));dg.addColorStop(1,rgba(lo,.5*a*fade))}
+      ctx.fillStyle=dg;ctx.fill();ctx.strokeStyle=t>.5?'rgba(255,232,196,.9)':rgba(lo,.55*fade);ctx.lineWidth=Math.max(.6,.8*k);ctx.stroke();
+      var fh=r*1.1,fw=Math.max(1.6,r*.16);
+      ctx.fillStyle=t>.5?'rgba(255,240,210,1)':'rgba(250,246,238,.95)';ctx.strokeStyle=t>.5?'rgba(255,220,170,.6)':'rgba(120,108,96,.45)';ctx.lineWidth=.6;
+      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(s.x-fw/2,s.y-fh,fw,fh,fw/2);else ctx.rect(s.x-fw/2,s.y-fh,fw,fh);ctx.fill();ctx.stroke();
+      if(t>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=t*.85;var fr=fw*4;ctx.drawImage(gs,s.x-fr,s.y-fh-fr,fr*2,fr*2);ctx.restore()}
+    }
+  });
+  return null;
+}
+function seg3(n,o,v){return seg(n,o,v).replace('class="at-seg"','class="at-seg" style="grid-template-columns:repeat(3,1fr)"')}
+function panelV(){
+  var p=vP();
+  panel.innerHTML=
+   '<div class="at-step"><div class="at-sh"><h3><small>01</small>The '+p.one+'</h3><span id="at-vszn"></span></div>'+seg3('vsize',p.sizes.map(function(s){return [s[0],s[1]+', '+s[2]+' cm']}),V.size)+'</div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>02</small>Glass</h3><span id="at-vgn">'+VG[V.glass].n+'</span></div><div class="at-sw" role="group" aria-label="Glass colour">'+p.glass.map(function(c){return '<button type="button" data-vg="'+c+'" aria-pressed="'+(c===V.glass)+'"><i style="background:'+VG[c].sw+'"></i>'+VG[c].n+'</button>'}).join('')+'</div></div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>03</small>Size of the composition</h3><span id="at-vdn"></span></div>'+
+     [['L','Length'],['W','Width'],['H','Height']].map(function(r){return '<div class="at-row"><span>'+r[1]+'</span><div class="at-num"><button type="button" data-vd="'+r[0]+':-10" aria-label="'+r[1]+' 10 cm less">−</button><output id="at-v'+r[0]+'">'+V[r[0]]+' cm</output><button type="button" data-vd="'+r[0]+':10" aria-label="'+r[1]+' 10 cm more">+</button></div></div>'}).join('')+'</div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>04</small>Shape</h3><span id="at-vshn">'+vShapeName()+'</span></div><div class="at-vsh" role="group" aria-label="Shape">'+VSH.map(function(s){return '<button type="button" data-vsh="'+s[0]+'" aria-pressed="'+(s[0]===V.shape)+'"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">'+VSHI[s[0]]+'</svg><span>'+s[1]+'</span></button>'}).join('')+'</div></div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>05</small>Density and arrangement</h3></div>'+seg3('vdens',[['airy','Airy'],['med','Medium'],['dense','Dense']],V.dens)+seg3('vspin',[['chaos','Chaotic'],['centre','Swirl'],['rows','In rows']],V.spin)+'</div>'+
+   '<div class="at-step"><div class="at-sh"><h3><small>06</small>Your ceiling</h3></div>'+
+     '<div class="at-row"><span>Ceiling height</span><div class="at-num"><button type="button" data-vd="ceil:-10" aria-label="Ceiling 10 cm lower">−</button><output id="at-vceil">'+V.ceil+' cm</output><button type="button" data-vd="ceil:10" aria-label="Ceiling 10 cm higher">+</button></div></div>'+
+     '<div class="at-row"><span>Space above the glass</span><div class="at-num"><button type="button" data-vd="gap:-5" aria-label="5 cm less">−</button><output id="at-vgap">'+V.gap+' cm</output><button type="button" data-vd="gap:5" aria-label="5 cm more">+</button></div></div>'+
+     '<dl class="at-dfacts" id="at-vfacts"></dl></div>'+
+   foot()+
+   '<div class="at-step at-pre"><div class="at-sh"><h3>Or start from one we like</h3></div><div class="at-links">'+p.pre.map(function(r,i){return '<button type="button" data-vpre="'+i+'">'+r[0]+'</button>'}).join('')+'</div></div>';
+  infoV();
+}
+function updV(note){
+  [].forEach.call(panel.querySelectorAll('.at-seg'),function(g){var n=g.dataset.n,v=n==='vsize'?V.size:n==='vdens'?V.dens:V.spin;[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})});
+  [].forEach.call(panel.querySelectorAll('[data-vg]'),function(b){b.setAttribute('aria-pressed',b.dataset.vg===V.glass)});
+  [].forEach.call(panel.querySelectorAll('[data-vsh]'),function(b){b.setAttribute('aria-pressed',b.dataset.vsh===V.shape)});
+  ['L','W','H','ceil','gap'].forEach(function(n){var o=$('at-v'+n);if(o)o.textContent=V[n]+' cm'});
+  if($('at-vgn'))$('at-vgn').textContent=VG[V.glass].n;if($('at-vshn'))$('at-vshn').textContent=vShapeName();
+  if(note)toast(note);infoV();kick();
+}
+function vLow(){return V.ceil-V.gap-V.H}
+function infoV(){
+  var p=vP(),n=vGen().length,low=vLow(),sz=vSize();
+  $('at-hint').textContent=p.n+' · '+vShapeName()+' · '+n+' '+p.what;
+  $('at-dim').textContent=V.L+' × '+V.W+' × '+V.H+' cm · drag to turn it';
+  if($('at-vszn'))$('at-vszn').textContent='Each about '+sz[2]+' cm';
+  if($('at-vdn'))$('at-vdn').textContent=n+' '+p.what+(V.capped?', the most for one ceiling plate':'');
+  if($('at-vfacts'))$('at-vfacts').innerHTML='<div><dt>Pieces</dt><dd>'+n+'</dd></div><div><dt>Cables to the ceiling</dt><dd>'+n+'</dd></div><div><dt>Lowest point</dt><dd>'+low+' cm above the floor</dd></div>'+(low<200?'<div><dt>Note</dt><dd>Low enough to keep over a table, not a walkway</dd></div>':'');
+  $('at-coach').style.opacity=0;common();
+}
+var VLIM={L:[60,400],W:[40,400],H:[30,300],ceil:[220,800],gap:[0,300]};
+function vClick(b,g){
+  if(g&&/^v(size|dens|spin)$/.test(g.dataset.n)){V[g.dataset.n.slice(1)]=b.dataset.v;updV();return true}
+  if(b.dataset.vg){V.glass=b.dataset.vg;updV();return true}
+  if(b.dataset.vsh){V.shape=b.dataset.vsh;updV();return true}
+  if(b.dataset.vd){var m=b.dataset.vd.split(':'),n=m[0],d=+m[1],lim=VLIM[n],nv=cl(V[n]+d,lim[0],lim[1]);
+    if(nv===V[n]){toast(d<0?'That is the smallest we make':'That is the largest we make');return true}
+    var old=V[n];V[n]=nv;
+    if(vLow()<40){V[n]=old;toast('That would touch the floor. Raise the ceiling or make it shorter');return true}
+    updV(n==='H'||n==='gap'||n==='ceil'?(vLow()<200?'The lowest glass is now '+vLow()+' cm above the floor':''):'');return true}
+  if(b.dataset.vpre){var r=vP().pre[+b.dataset.vpre];vApply(V.prod,r[1]);if(vLow()<40){V.ceil=Math.max(V.ceil,V.H+V.gap+120)}panelV();kick();toast(r[0]);return true}
+  return false;
+}
+
 /* ================= the real piece, under the builder: its photos from Sanity ================= */
 var REAL={p:['bomma-pebbles-large'],c:['bocci'],f:['dali'],g:['the-glass-dome-i','noctambule-suspension-lamp-with-bowl','noctambule']};
 var realCat=null;
-function realSlug(){var l=REAL[A.k]||[];return A.k==='g'?(D.fit==='floor'?l[1]:l[0]):l[0]}
+function realSlug(){if(A.k==='v')return vP().slug;var l=REAL[A.k]||[];return A.k==='g'?(D.fit==='floor'?l[1]:l[0]):l[0]}
 function real(){
   var box=$('at-real');if(!box)return;
   if(!realCat){if(window.ME_catalog&&!real.busy){real.busy=1;window.ME_catalog().then(function(j){realCat=(j&&j.pieces)||[];real()}).catch(function(){})}return}
@@ -771,6 +996,7 @@ function frame(){
   else if(A.k==='c'&&ready.k&&ready.c){if(blow)growBlow();hits=kdraw(ctx,W,H,A.t)}
   else if(A.k==='f')hits=fdraw(ctx,W,H,A.t);
   else if(A.k==='g')hits=ddraw(ctx,W,H,A.t);
+  else if(A.k==='v')hits=vdraw(ctx,W,H,A.t);
   root.classList.toggle('lit',A.t>.5);
   drawHero();kick();
 }
@@ -869,6 +1095,7 @@ function addP(s,c){if(used(P.stack)+SH[s].h+GAP>CAP){toast('No room for the '+SH
 panel.addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   var g=b.closest('.at-seg');
+  if(A.k==='v'&&vClick(b,g))return;
   if(g&&A.k==='g'){
     var gn=g.dataset.n;
     if(gn==='fit'){D.fit=b.dataset.v;panelD();real();kick();return}
@@ -892,7 +1119,7 @@ panel.addEventListener('click',function(e){
     if(A.k==='c'&&$('f-n')&&$('f-n').textContent==='0'){toast('Blow at least one piece of glass first');$('at-st').scrollIntoView({block:'start',behavior:'smooth'});return}
     send();return}
   if(b.hasAttribute('data-rand')){surprise();return}
-  if(b.hasAttribute('data-reset')){if(A.k==='g'){D.fit='pendant';D.s={pendant:{shape:'bowl',cyl:'low',n:2},floor:{shape:'bowl',cyl:'high',n:3}};panelD()}else if(A.k==='f'){F.lth=F.leathers.indexOf('brown')>=0?'brown':F.leathers[0];F.gls=F.glasses.indexOf('orange')>=0?'orange':F.glasses[0];updF()}else if(A.k==='p'){P.fit='floor';P.size='large';P.col='opal';P.stack=[];panelP();updP()}else{K.pods=[];K.sel=null;updC()}A.lit=false;common();kick();toast('A clean start');return}
+  if(b.hasAttribute('data-reset')){if(A.k==='v'){vApply(V.prod);panelV()}else if(A.k==='g'){D.fit='pendant';D.s={pendant:{shape:'bowl',cyl:'low',n:2},floor:{shape:'bowl',cyl:'high',n:3}};panelD()}else if(A.k==='f'){F.lth=F.leathers.indexOf('brown')>=0?'brown':F.leathers[0];F.gls=F.glasses.indexOf('orange')>=0?'orange':F.glasses[0];updF()}else if(A.k==='p'){P.fit='floor';P.size='large';P.col='opal';P.stack=[];panelP();updP()}else{K.pods=[];K.sel=null;updC()}A.lit=false;common();kick();toast('A clean start');return}
   if(b.dataset.kc){if(performance.now()-lastDrop<400)return;K.col=b.dataset.kc;updC();return}
   if(b.dataset.ceil){var old=K.ceil;K.ceil=cl(K.ceil+(+b.dataset.ceil),240,600);K.pods.forEach(function(q){q.y=clampY(q,q.y+(K.ceil-old))});$('at-hv').textContent=K.ceil+' cm';updC();return}
   if(b.hasAttribute('data-paint')){K.paint=!K.paint;b.setAttribute('aria-checked',K.paint);$('at-colh').textContent=K.paint?'Tap pieces to paint them':'Drag a colour into the room, or press and hold there';K.sel=null;updC();return}
@@ -914,20 +1141,21 @@ function surprise(){
   toast('How about this one?');
 }
 panel.addEventListener('input',function(e){if(e.target.hasAttribute('data-dim')){K.dim=+e.target.value;infoC();kick()}});
-function toggle(){A.lit=!A.lit;var c=$('at-cord');c.classList.add('pull');setTimeout(function(){c.classList.remove('pull')},260);if(A.k==='p')infoP();else if(A.k==='f')infoF();else if(A.k==='g')infoD();else infoC();kick()}
+function toggle(){A.lit=!A.lit;var c=$('at-cord');c.classList.add('pull');setTimeout(function(){c.classList.remove('pull')},260);if(A.k==='p')infoP();else if(A.k==='f')infoF();else if(A.k==='g')infoD();else if(A.k==='v')infoV();else infoC();kick()}
 $('at-cord').onclick=toggle;
 /* the Glass Dome I (pendant) and III (floor lamp) are two builders; inside they share one drawing */
-function goKey(){return A.k==='g'?(D.fit==='floor'?'gf':'gp'):A.k}
+function goKey(){return A.k==='g'?(D.fit==='floor'?'gf':'gp'):A.k==='v'?V.prod:A.k}
 function setK(k){
   if(k==='gp'||k==='gf'){D.fit=k==='gf'?'floor':'pendant';k='g'}
+  if(VP[k]){if(!V.inited||V.prod!==k)vApply(k);k='v'}
   A.k=k;K.sel=null;bar();var gk=goKey(),dn=D.fit==='floor'?'III':'I';
   [].forEach.call(document.querySelectorAll('.at-tabs button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
   [].forEach.call(document.querySelectorAll('.at-sw2 button'),function(b){b.setAttribute('aria-pressed',b.dataset.go===gk)});
   $('at-view').hidden=k!=='c';
-  $('at-eye').textContent=k==='p'?'Pebbles':k==='f'?'The Floating Glass':k==='g'?'The Glass Dome '+dn:'Céleste';
-  $('at-t').innerHTML=k==='p'?'Stack your <i>own</i> Pebbles':k==='g'?'Build your <i>own</i> Glass Dome '+dn:k==='f'?'Dress your <i>own</i> Floating Glass':'Blow your <i>own</i> cluster';
-  $('at-sub').textContent=k==='p'?'Choose the glass, set the order, see it lit. We put it together for you in Cairo.':k==='g'?(D.fit==='floor'?'A floor lamp of glass sections. Choose the top, the glass and how many sections, then see it lit.':'A pendant of glass sections. Choose the bottom, the glass and how many sections, then see it lit.'):k==='f'?'A glass bowl held in a leather strap. Choose the leather and the glass, then see it lit.':'Each piece of glass is shaped by hand, so no two clusters are alike. Make yours to the size of your room, then send it to us.';
-  if(k==='p')panelP();else if(k==='f')panelF();else if(k==='g')panelD();else panelC();kick();real();
+  $('at-eye').textContent=k==='v'?vP().n:k==='p'?'Pebbles':k==='f'?'The Floating Glass':k==='g'?'The Glass Dome '+dn:'Céleste';
+  $('at-t').innerHTML=k==='v'?vP().t:k==='p'?'Stack your <i>own</i> Pebbles':k==='g'?'Build your <i>own</i> Glass Dome '+dn:k==='f'?'Dress your <i>own</i> Floating Glass':'Blow your <i>own</i> cluster';
+  $('at-sub').textContent=k==='v'?vP().sub:k==='p'?'Choose the glass, set the order, see it lit. We put it together for you in Cairo.':k==='g'?(D.fit==='floor'?'A floor lamp of glass sections. Choose the top, the glass and how many sections, then see it lit.':'A pendant of glass sections. Choose the bottom, the glass and how many sections, then see it lit.'):k==='f'?'A glass bowl held in a leather strap. Choose the leather and the glass, then see it lit.':'Each piece of glass is shaped by hand, so no two clusters are alike. Make yours to the size of your room, then send it to us.';
+  if(k==='v')panelV();else if(k==='p')panelP();else if(k==='f')panelF();else if(k==='g')panelD();else panelC();kick();real();
 }
 function setView(v){A.view=v;K.sel=null;bar();[].forEach.call(document.querySelectorAll('.at-view button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});infoC();kick()}
 [].forEach.call(document.querySelectorAll('.at-tabs button'),function(b){b.onclick=function(){if(A.k!==b.dataset.k)setK(b.dataset.k)}});
@@ -941,6 +1169,7 @@ function hitK(x,y){var R=(hits&&hits.rects)||[];for(var i=R.length-1;i>=0;i--){v
 var tag=null;
 cv.addEventListener('pointerdown',function(e){
   if(e.button>0)return;var q=pos(e);
+  if(A.k==='v'){V.drag={x:q.x,y:q.y,yaw:V.yaw,pitch:V.pitch};cv.style.cursor='grabbing';try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();return}
   if(A.k==='p'){var r=hitP(q.x,q.y);if(!r)return;pdrag={p:r.p,x0:q.x,y0:q.y,x:q.x,y:q.y,idx:-1,on:false};try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();return}
   if(!ready.k||!ready.c||!hits||!hits.rects)return;
   var h=hitK(q.x,q.y);
@@ -965,6 +1194,7 @@ function growBlow(){
 }
 cv.addEventListener('pointermove',function(e){
   var q=pos(e);
+  if(A.k==='v'){if(V.drag){V.yaw=V.drag.yaw-(q.x-V.drag.x)*.009;V.pitch=cl(V.drag.pitch+(q.y-V.drag.y)*.005,-.1,.9);kick()}else cv.style.cursor='grab';return}
   if(A.k==='p'){
     if(!pdrag){cv.style.cursor=hitP(q.x,q.y)?'grab':'default';return}
     if(!pdrag.on){if(Math.hypot(q.x-pdrag.x0,q.y-pdrag.y0)<6)return;pdrag.on=true;cv.style.cursor='grabbing'}
@@ -985,6 +1215,7 @@ cv.addEventListener('pointermove',function(e){
   cv.style.cursor=hitK(q.x,q.y)?'grab':'crosshair';
 });
 function up(){
+  if(V.drag){V.drag=null;cv.style.cursor='grab';return}
   if(A.k==='p'){
     if(!pdrag||pdrag.ext)return;var d=pdrag;pdrag=null;cv.style.cursor='';if(!d.on)return;
     var others=P.stack.filter(function(p){return p!==d.p});
@@ -1076,6 +1307,7 @@ function bar(){
 /* ================= the code, the link, the message ================= */
 function b36(n,len){n=Math.max(0,Math.round(n));var s=n.toString(36);while(s.length<len)s='0'+s;return s.slice(-len)}
 function code(){
+  if(A.k==='v')return 'VC-'+V.prod+'-'+V.shape+'-'+V.L+'-'+V.W+'-'+V.H+'-'+V.size+V.glass.charAt(0)+V.dens.charAt(0)+({chaos:'x',centre:'c',rows:'r'})[V.spin]+'-'+V.ceil+'-'+V.gap+(A.lit?'-ON':'');
   if(A.k==='g')return 'GD-'+(D.fit==='floor'?'F':'P')+({flat:'N',cone:'C',bowl:'B'})[dS().shape]+(dS().cyl==='high'?'H':'L')+dN()+(A.lit?'-ON':'');
   if(A.k==='f')return 'FG-'+F.lth+'-'+F.gls+(A.lit?'-ON':'');
   if(A.k==='p')return 'PB-'+(P.fit==='floor'?'F':'P')+(P.size==='large'?'L':'S')+'-'+(P.stack.map(function(p){return SH[p.shape].c+PC[p.color].c}).join('')||'0')+(A.lit?'-ON':'');
@@ -1083,6 +1315,8 @@ function code(){
 }
 function decode(s){
   var m;
+  if((m=s.match(/^VC-(sw|bo|fl|rp)-(box|sphere|dome|cone|cyl|ring|wave)-(\d+)-(\d+)-(\d+)-([sml])([cas])([amd])([xcr])-(\d+)-(\d+)(-ON)?$/i))){var gl={c:'clear',a:'amber',s:'smoke'},de={a:'airy',m:'med',d:'dense'},spn={x:'chaos',c:'centre',r:'rows'},kk=m[1].toLowerCase();
+    vApply(kk);V.shape=m[2].toLowerCase();V.L=cl(+m[3],60,400);V.W=cl(+m[4],40,400);V.H=cl(+m[5],30,300);V.size=m[6].toLowerCase();V.glass=gl[m[7].toLowerCase()];V.dens=de[m[8].toLowerCase()];V.spin=spn[m[9].toLowerCase()];V.ceil=cl(+m[10],220,800);V.gap=cl(+m[11],0,300);V.pts=null;A.lit=!!m[12];return kk}
   if((m=s.match(/^GD-([FP])(?:([NCB])([LH]))?([1-6])(-ON)?$/i))){D.fit=/F/i.test(m[1])?'floor':'pendant';var ds=dS();if(m[2]){ds.shape=({N:'flat',C:'cone',B:'bowl'})[m[2].toUpperCase()];ds.cyl=/H/i.test(m[3])?'high':'low'}ds.n=+m[4];dFix();A.lit=!!m[5];return 'g'}
   if((m=s.match(/^FG-([a-z]+)-([a-z]+)(-ON)?$/i))){F.lth=m[1].toLowerCase();F.gls=m[2].toLowerCase();if(F.leathers.indexOf(F.lth)<0)F.leathers.push(F.lth);if(F.glasses.indexOf(F.gls)<0)F.glasses.push(F.gls);A.lit=!!m[3];return 'f'}
   if((m=s.match(/^PB-([FP])([LS])-([a-z0-9]*?)(-ON)?$/i))){P.fit=/F/i.test(m[1])?'floor':'pendant';P.size=/L/i.test(m[2])?'large':'small';P.stack=[];var body=m[3]==='0'?'':m[3].toLowerCase(),sk={},ck={};
@@ -1096,6 +1330,7 @@ function decode(s){
 }
 function link(){return location.href.split('#')[0].split('?')[0]+'?d='+code()}
 function words(){
+  if(A.k==='v'){var vp=vP();return vp.n+' as a '+vShapeName().toLowerCase()+' composition, '+V.L+' × '+V.W+' × '+V.H+' cm: about '+vGen().length+' '+vSize()[1].toLowerCase()+' '+vp.what+' ('+vSize()[2]+' cm) in '+VG[V.glass].n.toLowerCase()+' glass, '+VD[V.dens][0].toLowerCase()+' density, arranged '+VS[V.spin].toLowerCase()+'. Ceiling '+V.ceil+' cm, the glass starting '+V.gap+' cm below it, lowest point '+vLow()+' cm above the floor.'}
   if(A.k==='g'){var gi=dInfo();return 'The Glass Dome as a '+(D.fit==='floor'?'floor lamp':'pendant')+': '+dShapeName().toLowerCase()+', '+dN()+' '+(dS().cyl==='high'?'tall':'short')+(dN()===1?' glass section':' glass sections')+(D.fit==='floor'?', '+gi.base+' base, about '+gi.cm+' cm tall.':', glass about '+gi.cm+' cm long.')}
   if(A.k==='f')return 'The Floating Glass, with '+F.lth+' leather and '+F.gls+' glass.';
   if(A.k==='p')return 'Pebbles, as a '+(P.fit==='floor'?'floor lamp':'pendant')+', '+P.size+' size. Glass from top to bottom: '+(P.stack.map(function(p){return pname(p).toLowerCase()}).join(', ')||'none yet')+'.';
@@ -1108,7 +1343,7 @@ function message(){return 'Hello Maison Éclat. I made this in the atelier on yo
 function card(){
   var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),SH2=1010,ks=K.sel;K.sel=null;
   x.save();x.beginPath();x.rect(0,0,W,SH2);x.clip();
-  if(A.k==='p')pdraw(x,W,SH2,A.t,{still:true});else if(A.k==='f')fdraw(x,W,SH2,A.t,{still:true});else if(A.k==='g')ddraw(x,W,SH2,A.t,{still:true});else kdraw(x,W,SH2,A.t,{still:true});
+  if(A.k==='p')pdraw(x,W,SH2,A.t,{still:true});else if(A.k==='f')fdraw(x,W,SH2,A.t,{still:true});else if(A.k==='g')ddraw(x,W,SH2,A.t,{still:true});else if(A.k==='v')vdraw(x,W,SH2,A.t,{still:true});else kdraw(x,W,SH2,A.t,{still:true});
   x.restore();
   if(A.k==='c'){var iw=300,ih=300,ix=W-iw-32,iy=32,o=document.createElement('canvas');o.width=iw;o.height=ih;kdraw(o.getContext('2d'),iw,ih,A.t,{still:true,view:A.view==='side'?'below':'side'});
     x.save();x.shadowColor='rgba(13,9,7,.35)';x.shadowBlur=24;x.fillStyle='#F4EFE7';x.fillRect(ix-6,iy-6,iw+12,ih+44);x.restore();x.drawImage(o,ix,iy);
@@ -1118,10 +1353,10 @@ function card(){
   x.fillStyle='#F4EFE7';x.fillRect(0,SH2,W,H-SH2);
   x.fillStyle='#0d0907';x.font='500 22px "Inter Tight",Helvetica,Arial,sans-serif';if(x.letterSpacing!==undefined)x.letterSpacing='6px';x.fillText('MAISON ÉCLAT',64,SH2+70);if(x.letterSpacing!==undefined)x.letterSpacing='0px';
   x.fillStyle='rgba(13,9,7,.56)';x.font='400 20px "Inter Tight",Helvetica,Arial,sans-serif';x.fillText('Made in the atelier',64,SH2+102);
-  x.fillStyle='#0d0907';x.font='500 52px "Inter Tight",Helvetica,Arial,sans-serif';x.fillText(A.k==='p'?'Pebbles':A.k==='f'?'The Floating Glass':A.k==='g'?(D.fit==='floor'?'The Glass Dome III':'The Glass Dome I'):'Céleste',64,SH2+180);
+  x.fillStyle='#0d0907';x.font='500 52px "Inter Tight",Helvetica,Arial,sans-serif';x.fillText(A.k==='v'?vP().n:A.k==='p'?'Pebbles':A.k==='f'?'The Floating Glass':A.k==='g'?(D.fit==='floor'?'The Glass Dome III':'The Glass Dome I'):'Céleste',64,SH2+180);
   x.font='400 22px "Inter Tight",Helvetica,Arial,sans-serif';x.fillStyle='rgba(13,9,7,.72)';
   var mnx=1e9,mxx=-1e9;K.pods.forEach(function(p){var w=KS[p.size].cm;mnx=Math.min(mnx,p.x-w/2);mxx=Math.max(mxx,p.x+w/2)});
-  var lines=A.k==='g'?[(D.fit==='floor'?'Floor lamp, ':'Pendant, ')+dShapeName().toLowerCase(),dN()+' '+(dS().cyl==='high'?'tall':'short')+(dN()===1?' glass section':' glass sections')+(D.fit==='floor'?', about '+dInfo().cm+' cm':', glass about '+dInfo().cm+' cm')]:A.k==='f'?['Pendant',cap(F.lth)+' leather, '+F.gls+' glass']:A.k==='p'?[(P.fit==='floor'?'Floor lamp':'Pendant')+', '+(P.size==='large'?'large':'small'),cap(P.stack.map(function(p){return pname(p).toLowerCase()}).join(', ')||'No glass yet')]:[K.pods.length+' pieces, about '+Math.round(mxx-mnx)+' cm wide',K.ceil+' cm ceiling, over '+(K.over==='table'?'a dining table':'a walkway')];
+  var lines=A.k==='v'?[vShapeName()+' composition, '+V.L+' × '+V.W+' × '+V.H+' cm','About '+vGen().length+' '+vP().what+' in '+VG[V.glass].n.toLowerCase()+' glass, '+VD[V.dens][0].toLowerCase()+', '+VS[V.spin].toLowerCase()]:A.k==='g'?[(D.fit==='floor'?'Floor lamp, ':'Pendant, ')+dShapeName().toLowerCase(),dN()+' '+(dS().cyl==='high'?'tall':'short')+(dN()===1?' glass section':' glass sections')+(D.fit==='floor'?', about '+dInfo().cm+' cm':', glass about '+dInfo().cm+' cm')]:A.k==='f'?['Pendant',cap(F.lth)+' leather, '+F.gls+' glass']:A.k==='p'?[(P.fit==='floor'?'Floor lamp':'Pendant')+', '+(P.size==='large'?'large':'small'),cap(P.stack.map(function(p){return pname(p).toLowerCase()}).join(', ')||'No glass yet')]:[K.pods.length+' pieces, about '+Math.round(mxx-mnx)+' cm wide',K.ceil+' cm ceiling, over '+(K.over==='table'?'a dining table':'a walkway')];
   var ly=SH2+222;lines.forEach(function(l){var w=l.split(' '),s='';w.forEach(function(t){var tt=s?s+' '+t:t;if(x.measureText(tt).width>560&&s){x.fillText(s,64,ly);ly+=30;s=t}else s=tt});if(s){x.fillText(s,64,ly);ly+=30}});
   x.textAlign='right';x.fillStyle='rgba(13,9,7,.56)';x.font='400 17px "Inter Tight",Helvetica,Arial,sans-serif';x.fillText((A.lit?'Shown switched on':'Shown switched off')+'   '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),W-64,H-36);
   x.textAlign='left';return c;
@@ -1131,7 +1366,7 @@ function send(){
   if(A.k==='c'&&!K.pods.length){toast('Blow a few pieces first');return}
   var go=function(){card().toBlob(function(b){
     blobv=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
-    var name='maison-eclat-'+(A.k==='p'?'pebbles':A.k==='f'?'floating-glass':A.k==='g'?'glass-dome':'celeste')+'.png',file=null;try{file=new File([b],name,{type:'image/png'})}catch(e){}
+    var name='maison-eclat-'+(A.k==='v'?vP().n.toLowerCase():A.k==='p'?'pebbles':A.k==='f'?'floating-glass':A.k==='g'?'glass-dome':'celeste')+'.png',file=null;try{file=new File([b],name,{type:'image/png'})}catch(e){}
     shareFile=(file&&navigator.canShare&&navigator.canShare({files:[file]}))?file:null;
     openSheet(name);
   },'image/png')};
@@ -1154,7 +1389,7 @@ img.p.src='assets/cfg/pebbles.webp';img.c.src='assets/cfg/celeste.webp';img.k.sr
 var q=(location.search.match(/[?&]d=([^&]+)/)||[])[1]||location.hash.replace(/^#/,''),k=null;
 /* opened from a piece's page: go straight to its builder */
 var bq=(location.search.match(/[?&]b=([a-z]+)/)||[])[1],bk=null;
-if(bq&&!/[?&]d=/.test(location.search)){if(bq==='gp'||bq==='gf'){bk=bq}else if(/^[pcf]$/.test(bq))bk=bq}
+if(bq&&!/[?&]d=/.test(location.search)){if(bq==='gp'||bq==='gf'||VP[bq]){bk=bq}else if(/^[pcf]$/.test(bq))bk=bq}
 try{k=decode(decodeURIComponent(q||''))}catch(e){}
 if(k!=='c')preset('line',true);
 setK(k||bk||'p');
