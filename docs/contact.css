@@ -121,4 +121,19 @@
 .d3 .ct-hrs dt{color:rgba(244,239,231,.72)}
 .d3 .ct-hrs dd{color:var(--pa)}
 .d3 .ct-note{color:rgba(244,239,231,.65)}
+/* open now: a plain line above the hours, no pill or pulsing dot */
+.d3 .ct-now{display:block;margin:0 0 14px;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:15px;letter-spacing:0;color:var(--pa)}
+.d3 .ct-now i{display:none}
+.d3 .ct-now,.d3 .ct-now span{height:auto;max-height:none;overflow:visible;white-space:normal;line-height:1.4;text-overflow:clip;padding-bottom:1px}
+.d3 .ct-now[hidden]{display:none}
 @media (max-width:599px){.d3 .ct-show::after{background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.55) 45%,rgba(0,0,0,.8))}}
+
+/* three ways to reach us: phone, email, Instagram */
+.d3 .ct-ways{grid-template-columns:repeat(3,minmax(0,1fr))}
+.d3 .ct-w{min-height:170px}
+@media (max-width:1000px){.d3 .ct-ways{grid-template-columns:minmax(0,1fr)}.d3 .ct-w{min-height:0!important;padding:22px 0!important;border-right:0!important;border-bottom:1px solid var(--ln)!important}.d3 .ct-w b{margin-top:14px}}
+/* no arrows on the cards: on hover the number or address turns oxblood and an underline draws in under it */
+.d3 .ct-go{display:none}
+.d3 .ct-w b{align-self:flex-start;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ez),color .3s ease}
+.d3 a.ct-w:hover b{text-decoration:none;color:#5A1414;background-size:100% 1px}
+.d3 .ct-w,.d3 .ct-w + .ct-w{padding-right:2vw}

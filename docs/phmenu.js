@@ -8,7 +8,7 @@
     ['table-lamps.html', 'Table lamps'],
     ['floor-lamps.html', 'Floor lamps'],
     ['outdoor.html', 'Outdoor'],
-    ['customize.html', 'Make your own']
+    ['customize.html', 'Create your vision']
   ];
   function WA_C(){ return 'https://wa.me/201111863064?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.'); }
   var WA = 'https://wa.me/201111863064';

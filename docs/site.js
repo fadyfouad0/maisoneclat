@@ -1389,7 +1389,7 @@
   function add(){
     [].forEach.call(document.querySelectorAll('.nv-ls'), function(n){
       if (n.querySelector('a[href$="customize.html"]')) return;
-      var a = document.createElement('a'); a.className = 'nv-b nv-at'; a.href = (window.BASE || '') + 'customize.html'; a.textContent = 'Make your own';
+      var a = document.createElement('a'); a.className = 'nv-b nv-at'; a.href = (window.BASE || '') + 'customize.html'; a.textContent = 'Create your vision';
       if (/customize\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page');
       n.appendChild(a);
     });
