@@ -75,14 +75,14 @@
   function paint() {
     if (!F) return;
     var M = F.state.multi, n = F.count(), all = F.total(), pills = [];
-    GROUPS.forEach(function (g) { M[g[0]].forEach(function (v) { pills.push('<button type="button" class="fb-pill" data-k="' + g[0] + '" data-v="' + esc(v) + '">' + (g[0] === 'clr' ? sw(v) : '') + esc(nameOf(g[0], v)) + X + '<span class="fb-sr">Remove</span></button>'); }); });
+    GROUPS.forEach(function (g) { M[g[0]].forEach(function (v) { pills.push('<button type="button" class="fb-pill" data-k="' + g[0] + '" data-v="' + esc(v) + '">' + esc(nameOf(g[0], v)) + X + '<span class="fb-sr">Remove</span></button>'); }); });
     bars.forEach(function (b) {
       b.dd.innerHTML = GROUPS.map(function (g) {
         var list = vals(g[0]); if (!list.length) return '';
         var k = M[g[0]].length, isOpen = open && open.bar === b && open.k === g[0];
         return '<div class="fb-dd' + (isOpen ? ' open' : '') + '"><button type="button" class="fb-tg' + (k ? ' on' : '') + '" data-dd="' + g[0] + '" aria-expanded="' + isOpen + '" aria-haspopup="true">' + g[1] + (k ? '<i>' + k + '</i>' : '') + DN + '</button>'
           + '<div class="fb-pop' + (list.length > 8 ? ' cols' : '') + '" role="menu" aria-label="' + g[1] + '">' + (b.phone ? '<button type="button" class="fb-done" data-done>Done</button>' : '')
-          + list.map(function (x) { var on = M[g[0]].indexOf(x[0]) > -1, c = F.countIf(g[0], x[0]); return '<button type="button" class="fb-it" role="menuitemcheckbox" aria-checked="' + on + '" data-k="' + g[0] + '" data-v="' + esc(x[0]) + '"' + (!on && !c ? ' disabled' : '') + '>' + (g[0] === 'clr' ? sw(x[0]) : '') + '<span>' + esc(x[1]) + '</span><em>' + c + '</em></button>'; }).join('')
+          + list.map(function (x) { var on = M[g[0]].indexOf(x[0]) > -1, c = F.countIf(g[0], x[0]); return '<button type="button" class="fb-it" role="menuitemcheckbox" aria-checked="' + on + '" data-k="' + g[0] + '" data-v="' + esc(x[0]) + '"' + (!on && !c ? ' disabled' : '') + '>' + '<span>' + esc(x[1]) + '</span><em>' + c + '</em></button>'; }).join('')
           + '</div></div>';
       }).join('');
       b.n.textContent = n === all ? all + ' pieces' : n + ' of ' + all + ' pieces';

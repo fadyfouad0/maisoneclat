@@ -24,7 +24,7 @@
     for (var j = w.length - 1; j >= 0; j--) if (HEX[w[j]]) return HEX[w[j]];
     return '';
   }
-  var MAP = 'https://www.google.com/maps/search/?api=1&query=Maison%20%C3%89clat%20Cairo';
+  var MAP = 'https://www.google.com/maps/search/?api=1&query=Maison%20%C3%89clat%2C%20First%20Settlement%2C%20North%2090th%20Street%2C%20South%20Academy%2C%20Area%20C%2C%20Villa%20No.%202%2C%20New%20Cairo%2C%20Cairo%2C%20Egypt';
   var WM = 'assets/wordmark.png';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* pieces that have a builder in the atelier get a way in from their page */
@@ -165,10 +165,10 @@
       + '<div class="spp-shb-top"><img src="' + BASE + 'assets/ecc6c0a2349127207ecc1fcbfc88dde3.jpg" alt="The showroom front at night, lit from inside" loading="lazy"></div><div class="spp-shb-in">'
       + '<span class="spp-open"><i aria-hidden="true"></i><span></span></span>'
       + '<h2 id="spp-vs">Visit the showroom.</h2><p>Experience the scale, finish and glow of our collection live. Every piece in our showroom is switched on and styled to inspire your space. Walk in anytime, no appointment required.</p>'
-      + '<div class="spp-shb-rw"><span>[Street address], Cairo</span><i aria-hidden="true"></i><span>Daily, 11:00–22:00</span></div><a class="spp-pill" href="' + MAP + '" target="_blank" rel="noopener">Get directions</a></div></section>'
-      + '<footer class="spp-ft"><div class="spp-ft-t"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Intentional spaces.</p></div>'
+      + '<div class="spp-shb-rw"><span>Villa No. 2, South Academy, New Cairo</span><i aria-hidden="true"></i><span>Daily, 11:00–22:00</span></div><a class="spp-pill" href="' + MAP + '" target="_blank" rel="noopener">Get directions</a></div></section>'
+      + '<footer class="spp-ft"><div class="spp-ft-t"><div><h4>Maison Éclat</h4><p>Curated lighting.<br>Designed to belong.</p></div>'
       + '<div><h4>Pages</h4><p><a href="' + BASE + 'collection.html">Collection</a><br><a href="' + BASE + 'collection.html#in-stock">In stock</a><br><a href="' + BASE + 'customize.html">Make your own</a><br><a href="' + BASE + 'showroom.html">Showroom</a><br><a href="' + WA + '?text=' + encodeURIComponent('Hello Maison Éclat, please send me the 2026 catalogue.') + '" target="_blank" rel="noopener">Request the catalogue</a></p></div>'
-      + '<div><h4>Visit</h4><p>[Street address], Cairo<br>Daily, 11:00–22:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br>[hello@maisoneclat.eg]<br>Instagram</p></div></div>'
+      + '<div><h4>Visit</h4><p>Villa No. 2, Area C, South Academy<br>North 90th Street, New Cairo<br>Daily, 11:00–22:00</p></div><div><h4>Contact</h4><p><a href="tel:+201111863064">+20 111 186 3064</a><br>[hello@maisoneclat.eg]<br>Instagram</p></div></div>'
       + '<span class="spp-wm" role="img" aria-label="Maison Éclat" style="display:block;width:100%;aspect-ratio:1600/228;background:#5A1414;-webkit-mask:url(' + BASE + WM + ') left center/contain no-repeat;mask:url(' + BASE + WM + ') left center/contain no-repeat"></span>'
       + '<div class="spp-ft-b"><span>© 2026 Maison Éclat</span><span>Cairo</span></div></footer>';
 

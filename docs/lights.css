@@ -72,9 +72,8 @@
 .fb-s svg{position:absolute;right:0;width:10px;height:6px;pointer-events:none;color:#000}
 .fb-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .fb-pills[hidden]{display:none}
-:is(.d3,.ph) .fb .fb-pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px 0 12px;border:1px solid rgba(0,0,0,.18);border-radius:999px;background:#fff;color:#0d0907;font-size:13px}
-:is(.d3,.ph) .fb .fb-pill:hover{border-color:#5A1414}
-:is(.d3,.ph) .fb .fb-pill svg{color:#5A1414}
+:is(.d3,.ph) .fb .fb-pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px 0 12px;border:0;border-radius:999px;background:#5A1414;color:#F4EFE7;font-size:13px}
+:is(.d3,.ph) .fb .fb-pill:hover{background:#431010}
 .fb-pill svg{width:9px;height:9px}
 :is(.d3,.ph) .fb .fb-clr{border:0;background:none;padding:0 4px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .fb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

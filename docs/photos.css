@@ -175,7 +175,7 @@ html body .ph .vs :is(.sv-pill,.btn.lt){display:flex!important;width:100%}
 /* Skip intro: bottom right of the screen, which follows the browser's own bar as it shows and hides */
 .v-t .ph .ha{height:100dvh}
 html body .ph .tr .tr-skip{left:auto!important;right:max(16px,env(safe-area-inset-right,0px))!important;transform:none!important;bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
-/* One switch, and the room is different. */
+/* Beautiful off. Breathtaking on. */
 .ph .st-b{position:relative;margin-top:64px;padding:0 16px 8px;text-align:center;--lit:0;animation:stlit 4s ease-in-out infinite;overflow:hidden}
 .ph .st-cord{display:block;width:1px;height:56px;margin:0 auto;background:#000}
 .ph .st-lamp{position:relative;width:96px;height:58px;margin:0 auto}
@@ -200,7 +200,7 @@ html body .ph .tr .tr-skip{left:auto!important;right:max(16px,env(safe-area-inse
 .ph .ph-ask{padding:16px 16px 16px}
 .ph .ph-ask + .vs{margin-top:0}
 
-/* phone: "One switch, and the room is different." on the page's beige with the desktop lamp; the words on two lines */
+/* phone: "Beautiful off. Breathtaking on." on the page's beige with the desktop lamp; the words on two lines */
 .ph .st-big{margin:26px auto 0;font-size:min(8.6vw,36px);line-height:1.02}
 .ph .st-big br{display:block}
 .ph .st-b{overflow:visible;overflow-x:clip}

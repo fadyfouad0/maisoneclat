@@ -1,4 +1,4 @@
-/* Search pop-up. Before typing it shows suggested searches and pieces lit on the floor;
+/* Search pop-up. Before typing it shows only your recent searches;
    while typing, live results from Sanity. "See all" hands the words to the collection page. */
 (function () {
   var BASE = window.BASE || '', PIECES = [], root, scrim, input, body, lastFocus, kb = -1, timer;
@@ -16,7 +16,7 @@
     var r = getRecent().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); }); r.unshift(q);
     try { localStorage.setItem(RKEY, JSON.stringify(r.slice(0, 4))); } catch (e) {}
   }
-  function hay(p) { return [p.name, p.cat, p.mat, p.maker, p.collection, p.cat + 's'].join(' ').toLowerCase(); }
+  function hay(p) { return [p.name, p.cat, p.mat, p.maker, p.collection, p.sub, p.cat + 's'].join(' ').toLowerCase(); }
   function find(q) {
     var words = q.toLowerCase().replace(/s\b/g, '').split(/\s+/).filter(Boolean);
     return PIECES.filter(function (p) { var h = hay(p); return words.every(function (w) { return h.indexOf(w) > -1; }); })
@@ -40,13 +40,13 @@
     root = document.createElement('div');
     root.className = 'srp'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Search the collection');
     root.innerHTML = '<div class="srp-in srp-top"><label class="srp-f">' + ICON
-      + '<input class="srp-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search pieces, materials, rooms" aria-label="Search pieces, materials, rooms" aria-controls="srp-b">'
+      + '<input class="srp-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search pieces, collections" aria-label="Search pieces, collections" aria-controls="srp-b">'
       + '<button class="srp-clr" type="button" hidden>Clear</button></label>'
       + '<button class="srp-x" type="button" aria-label="Close search">' + X + '</button></div>'
       + '<div class="srp-in srp-b" id="srp-b" aria-live="polite"></div>';
     document.body.appendChild(scrim); document.body.appendChild(root);
     input = root.querySelector('.srp-q'); body = root.querySelector('.srp-b');
-    if (window.matchMedia && matchMedia('(max-width: 599px)').matches) input.placeholder = 'Search pieces';
+    if (window.matchMedia && matchMedia('(max-width: 599px)').matches) input.placeholder = 'Search pieces, collections';
     scrim.addEventListener('click', close);
     root.querySelector('.srp-x').addEventListener('click', close);
     root.querySelector('.srp-clr').addEventListener('click', function () { input.value = ''; draw(true); input.focus(); });
@@ -89,20 +89,14 @@
     root.querySelector('.srp-clr').hidden = !q;
     if (!q) {
       var rec = getRecent(), i = 0;
-      var feat = PIECES.filter(function (p) { return p.label === 'new' || p.label === 'show'; });
-      if (feat.length < 6) feat = feat.concat(PIECES.filter(function (p) { return feat.indexOf(p) < 0; }));
-      body.innerHTML = (rec.length ? '<span class="srp-k rv ' + cls + '" style="--d:0">Recent</span><div class="srp-sug">'
-          + rec.map(function (r) { return '<button type="button" class="srp-chip rc rv ' + cls + '" style="--d:' + (++i) + '" data-q="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>' : '')
-        + '<span class="srp-k rv ' + cls + '" style="--d:' + (++i) + '">Try</span><div class="srp-sug">'
-        + SUGGEST.map(function (s) { return '<button type="button" class="srp-chip rv ' + cls + '" style="--d:' + (++i) + '" data-q="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>'
-        + '<div class="srp-hd"><span class="srp-k rv ' + cls + '" style="--d:' + (++i) + '">Lit on our floor now</span><a class="srp-all rv ' + cls + '" style="--d:' + i + '" href="' + BASE + 'collection.html"><span>All pieces</span>' + ARR + '</a></div>'
-        + '<div class="srp-g">' + feat.slice(0, 6).map(function (p, j) { return card(p, i + 1 + j, '', cls); }).join('') + '</div>';
+      /* nothing typed: only the recent searches */
+      body.innerHTML = rec.length ? '<span class="srp-k rv ' + cls + '" style="--d:0">Recent</span><div class="srp-sug">'
+          + rec.map(function (r) { return '<button type="button" class="srp-chip rc rv ' + cls + '" style="--d:' + (++i) + '" data-q="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>' : '';
       return;
     }
     var r = find(q);
     if (!r.length) {
-      body.innerHTML = '<div class="srp-none rv now"><b>Nothing for "' + esc(q) + '" yet.</b><p>Try a material such as alabaster or crystal, or ask us on WhatsApp; the floor holds more than the site.</p></div>'
-        + '<span class="srp-k rv now" style="--d:2">Try</span><div class="srp-sug">' + SUGGEST.map(function (s, j) { return '<button type="button" class="srp-chip rv now" style="--d:' + (j + 3) + '" data-q="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>';
+      body.innerHTML = '<div class="srp-none rv now"><b>Nothing for "' + esc(q) + '" yet.</b><p>Ask us on WhatsApp; the floor holds more than the site.</p></div>';
       return;
     }
     body.innerHTML = '<div class="srp-hd"><span class="srp-k">' + r.length + (r.length === 1 ? ' piece' : ' pieces') + '</span>'
