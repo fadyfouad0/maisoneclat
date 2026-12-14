@@ -279,6 +279,32 @@
 .at-pc .at-pc-t,.at-pk .at-pc .at-pc-t{position:static;display:block;padding:14px 2px 0}
 .at-pc .at-pc-t b,.at-pk .at-pc .at-pc-t b{font-size:19px;text-shadow:none;color:var(--ecru)}
 @media (max-width:900px){.at-pc .at-pc-go{left:12px;bottom:12px}.at-pk .at-pc .at-pc-t b{font-size:18px}}
+
+/* the hero strip: arrows on the photos instead of a scrollbar under them */
+.at-pkw{position:relative;min-width:0}
+.at-pkw .at-pk{scrollbar-width:none;padding-bottom:0}
+.at-pkw .at-pk::-webkit-scrollbar{display:none}
+.at .at-pkw .at-pa{position:absolute;z-index:3;top:calc(var(--ph,50%) / 2);width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(244,239,231,.94);color:var(--noir);cursor:pointer;box-shadow:0 6px 18px rgba(13,9,7,.25);transition:opacity .3s,transform .3s}
+.at .at-pa svg{width:14px;height:14px}
+.at .at-pkw .at-pa:hover{transform:scale(1.06)}
+.at .at-pkw .at-pa-p{left:-14px}.at .at-pkw .at-pa-n{right:-14px}
+.at .at-pkw .at-pa[disabled]{opacity:0;pointer-events:none}
+@media (max-width:900px){.at .at-pkw .at-pa{display:none}}
+/* desktop: title and text in one line across the top, a wide strip of photos underneath running edge to edge */
+@media (min-width:901px){
+  .at-in-w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:48px;row-gap:0;align-items:end;padding-right:max(40px,env(safe-area-inset-right,0px))}
+  .at-in-w>div:first-child{display:contents}
+  .at .at-in-w .at-k{grid-column:1;grid-row:1}
+  .at .at-in-w #at-h{grid-column:1;grid-row:2}
+  .at .at-in-w .at-lede{grid-column:2;grid-row:2;align-self:end;margin:0;max-width:40ch}
+  .at .at-pkw{grid-column:1 / -1;grid-row:3;margin:40px calc(-1 * max(40px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(40px,env(safe-area-inset-left,0px)))}
+  .at .at-pkw .at-pk{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,17vw,270px);gap:14px;padding-inline:max(40px,env(safe-area-inset-left,0px));scroll-padding-inline:max(40px,env(safe-area-inset-left,0px))}
+  .at .at-pk .at-pc img{aspect-ratio:4/5;height:auto}
+  .at .at-pkw .at-pa{top:calc(var(--ph,50%) / 2)}
+  .at .at-pkw .at-pa-p{left:20px}.at .at-pkw .at-pa-n{right:20px}
+  .at .at-pk .at-pc:nth-child(1) img{object-position:80% 50%}
+}
+}
 </style>
 
 <div class="at" id="at">
@@ -289,7 +315,7 @@
       <h1 id="at-h">Make it<span>your own.</span></h1>
       <p class="at-lede">Nine of our lights, built the way you want them. Choose the glass, pull the cord to see it lit, then send us the picture. Our team makes it in Cairo and replies with the price.</p>
     </div>
-    <div class="at-pk">
+    <div class="at-pkw"><div class="at-pk">
       <button type="button" class="at-pc" data-go="p"><span class="at-pc-im"><img src="assets/p/v/bomma-pebbles-large-1.webp" alt="Pebbles floor lamp, switched on beside a sofa" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Pebbles</b><small>Glass stacked on a rod, standing or hanging</small></span></button>
       <button type="button" class="at-pc" data-go="c"><span class="at-pc-im"><img src="assets/p/v/bocci-2.webp" alt="Céleste glass pieces hanging beside a bed, switched on" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Céleste</b><small>Hand-blown glass, hung as one cluster</small></span></button>
       <button type="button" class="at-pc" data-go="f"><span class="at-pc-im"><img src="assets/p/dali.webp" alt="The Floating Glass, three glass bowls in leather straps, one switched on" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>The Floating Glass</b><small>A glass bowl in a leather strap</small></span></button>
@@ -299,7 +325,7 @@
       <button type="button" class="at-pc" data-go="bo"><span class="at-pc-im"><img src="assets/p/v/vargov-sculptural-glass-composition-1.webp" alt="Boucle, curls of amber glass hung as a sphere" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Boucle</b><small>Glass curls in your shape</small></span></button>
       <button type="button" class="at-pc" data-go="rp"><span class="at-pc-im"><img src="assets/p/v/vargov-sculptural-ribbon-composition-1.webp" alt="Ripple, pleated glass ribbons" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Ripple</b><small>Glass ribbons in your shape</small></span></button>
       <button type="button" class="at-pc" data-go="fl"><span class="at-pc-im"><img src="assets/p/v/vargov-sculptural-glass-composition-02-1.webp" alt="Flame, glass dishes each holding a flame" decoding="async"><span class="at-pc-go">Build it</span></span><span class="at-pc-t"><b>Flame</b><small>Glass flames in your shape</small></span></button>
-    </div>
+    </div><button type="button" class="at-pa at-pa-p" aria-label="Previous lights"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button><button type="button" class="at-pa at-pa-n" aria-label="More lights"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></button></div>
   </div>
 </section>
 
@@ -613,19 +639,19 @@ function infoF(){
 
 /* ================= The Glass Dome ================= */
 /* glass sections stacked on light rings, finished with a glass bowl: as a pendant (Dome I) the bowl hangs below, as a floor lamp (Dome III) it opens on top */
-/* what the Glass Dome can be, from the maker's table:
+/* what the Glass Dome can be, from the maker's table, up to six glass sections (heights past the table's last row go on by the same step):
    floor lamps never pair a bowl or cone with short glass; pendants never pair a bowl or cone with tall glass */
 var D={fit:'pendant',s:{pendant:{shape:'bowl',cyl:'low',n:2},floor:{shape:'bowl',cyl:'high',n:3}}};
 var DR={
   floor:{
-    flat:{low:{1:[50,'small'],2:[95,'small'],3:[140,'small'],4:[185,'small']},high:{1:[58,'small'],2:[111,'small'],3:[164,'small'],4:[217,'big']}},
-    cone:{high:{1:[94,'small'],2:[147,'small'],3:[200,'big']}},
-    bowl:{high:{3:[190,'big']}}
+    flat:{low:{1:[50,'small'],2:[95,'small'],3:[140,'small'],4:[185,'small'],5:[230,'big'],6:[275,'big']},high:{1:[58,'small'],2:[111,'small'],3:[164,'small'],4:[217,'big'],5:[270,'big'],6:[323,'big']}},
+    cone:{high:{1:[94,'small'],2:[147,'small'],3:[200,'big'],4:[253,'big'],5:[306,'big'],6:[359,'big']}},
+    bowl:{high:{3:[190,'big'],4:[243,'big'],5:[296,'big'],6:[349,'big']}}
   },
   pendant:{
     flat:{low:{3:[137],4:[181],5:[225],6:[269]},high:{3:[161],4:[214],5:[267],6:[320]}},
-    bowl:{low:{1:[78],2:[122],3:[166],4:[210]}},
-    cone:{low:{1:[88],2:[132],3:[176],4:[220]}}
+    bowl:{low:{1:[78],2:[122],3:[166],4:[210],5:[254],6:[298]}},
+    cone:{low:{1:[88],2:[132],3:[176],4:[220],5:[264],6:[308]}}
   }
 };
 var DSH={floor:[['flat','Flat top'],['cone','Cone top'],['bowl','Bowl top']],pendant:[['flat','Straight column'],['bowl','Bowl bottom'],['cone','Cone bottom']]};
@@ -718,7 +744,7 @@ function dCap(ctx,cx,y,w,S,t,up){
 function ddraw(ctx,W,H,t,opt){
   var floor=D.fit==='floor',st=dS(),n=st.n,info=dInfo(),cx=W/2;
   /* one scale per fitting, so short and tall glass, and more or fewer sections, really change the size */
-  var maxCm=floor?232:350,pc=Math.min(H*.9/maxCm,W/60),S=pc*26/74;
+  var maxCm=floor?380:350,pc=Math.min(H*.9/maxCm,W/60),S=pc*26/74;
   var secCm=st.cyl==='high'?53:44,ringCm=3.6,tubeCm=secCm-ringCm,tw=26*pc,rw=30*pc;
   ctx.fillStyle=mixc([234,227,216],[13,9,7],t);ctx.fillRect(0,0,W,H);
   if(floor){
@@ -1520,6 +1546,19 @@ kick();
 </div>
 </div><script defer src="sanity.js"></script>
 <script defer="" src="site.js"></script>
+<script>
+/* hero strip arrows: one card along per click; each hides at its end */
+(function(){
+  var w=document.querySelector('.at-pkw'); if(!w) return;
+  var k=w.querySelector('.at-pk'), p=w.querySelector('.at-pa-p'), n=w.querySelector('.at-pa-n');
+  function step(){ var c=k.querySelector('.at-pc'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(k).columnGap || 12) : k.clientWidth * .8; }
+  function upd(){ var im=k.querySelector('.at-pc-im'); if(im) w.style.setProperty('--ph', im.offsetHeight + 'px');
+    p.disabled = k.scrollLeft < 4; n.disabled = k.scrollLeft > k.scrollWidth - k.clientWidth - 4; }
+  p.addEventListener('click', function(){ k.scrollBy({left:-step(), behavior:'smooth'}); });
+  n.addEventListener('click', function(){ k.scrollBy({left:step(), behavior:'smooth'}); });
+  k.addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); addEventListener('load', upd); upd();
+})();
+</script>
 <script defer="" src="drawer.js"></script>
 <script defer="" src="search.js"></script>
 <script defer="" src="phmenu.js"></script>
