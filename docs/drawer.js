@@ -3,8 +3,16 @@
 (function () {
   var KEY = 'maison-eclat.saved', BASE = window.BASE || '', WA = 'https://wa.me/201111863064';
   var BY = {}, ready = false, lastFocus = null, root, scrim;
-  /* shown when the list is empty */
-  var SUGGEST = ['solstice-chandelier', 'firefly', 'tilda', 'tronchi-murano'];
+  /* shown when the list is empty: the first four pieces in the All pieces display order from Sanity */
+  var SUGGEST = [];
+  function allOrder(list) {
+    var l = list.slice();
+    var lit = l.filter(function (p) { return p.on && p.off; });
+    if (lit.length) l = lit.concat(l.filter(function (p) { return !(p.on && p.off); }));
+    var set = l.filter(function (p) { return p.oAll != null; }).sort(function (a, b) { return a.oAll - b.oAll; });
+    if (set.length) l = set.concat(l.filter(function (p) { return p.oAll == null; }));
+    return l;
+  }
   var ARR = '<svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 5h15M11 1l4 4-4 4"/></svg>';
   var WAI = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>';
   var page = (document.querySelector('[data-page]') || {}).getAttribute ? document.querySelector('[data-page]').getAttribute('data-page') : '';
@@ -153,6 +161,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
   window.ME_catalog().then(function (d) {
     (d.pieces || []).forEach(function (p) { BY[p.slug] = p; });
+    SUGGEST = allOrder(d.pieces || []).slice(0, 4).map(function (p) { return p.slug; });
     ready = true; render();
   }).catch(function () {});
 })();

@@ -296,12 +296,14 @@
   .at-in-w>div:first-child{display:contents}
   .at .at-in-w .at-k{grid-column:1;grid-row:1}
   .at .at-in-w #at-h{grid-column:1;grid-row:2}
-  .at .at-in-w .at-lede{grid-column:2;grid-row:2;align-self:end;margin:0;max-width:40ch}
+  .at .at-in-w .at-lede{grid-column:2;grid-row:2;align-self:end;justify-self:end;margin:0 0 10px;max-width:40ch}
   .at .at-pkw{grid-column:1 / -1;grid-row:3;margin:40px calc(-1 * max(40px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(40px,env(safe-area-inset-left,0px)))}
   .at .at-pkw .at-pk{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,17vw,270px);gap:14px;padding-inline:max(40px,env(safe-area-inset-left,0px));scroll-padding-inline:max(40px,env(safe-area-inset-left,0px))}
   .at .at-pk .at-pc img{aspect-ratio:4/5;height:auto}
   .at .at-pkw .at-pa{top:calc(var(--ph,50%) / 2)}
   .at .at-pkw .at-pa-p{left:20px}.at .at-pkw .at-pa-n{right:20px}
+/* wider than the page: the strip still runs to the screen edges, so no card or name is cut at the page edge */
+@media (min-width:1441px){.at .at-in-w .at-pkw{margin-left:calc((1440px - 100vw) / 2 - 40px);margin-right:calc((1440px - 100vw) / 2 - 40px)}.at .at-pkw .at-pk{padding-inline:calc((100vw - 1440px) / 2 + 40px);scroll-padding-inline:calc((100vw - 1440px) / 2 + 40px)}}
   .at .at-pk .at-pc:nth-child(1) img{object-position:80% 50%}
 }
 }
