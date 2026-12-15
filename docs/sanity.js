@@ -62,6 +62,9 @@
          places the pin on the piece and keeps it in frame */
       styled: d.styledInSpace === true && !!(d.room && d.room.url),
       room: d.room && d.room.url ? { src: one(d.room.url, 1600), pos: d.room.hotspot && d.room.hotspot.x != null ? Math.round(d.room.hotspot.x * 100) + '% ' + Math.round(d.room.hotspot.y * 100) + '%' : '', alt: d.room.alt || '' } : null,
+      /* the small card beside the room shows the piece's first photo; when that first photo is the room photo itself,
+         it takes the next one, so the card never repeats the big photo */
+      roomCard: url((d.room && d.room.url && p0.url === d.room.url && ph[1]) ? ph[1] : p0, 800, 800),
       mat: d.materialLine || d.material || '', materialsText: d.materialDetail || '', materials: materials,
       price: egp(d.price), label: AV[d.availability] || '', statement: !!d.statement,
       collection: d.collection || '', maker: d.collection || '', supplier: d.supplier || '', blurb: '', description: d.description || '',

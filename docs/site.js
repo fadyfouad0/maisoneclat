@@ -1176,7 +1176,7 @@
         ph.insertBefore(b, pv);
       });
       $('.lk-cards', d3s).innerHTML = list.map(function (p, i) {
-        return '<a class="lk-card' + (i ? '' : ' on') + '" href="' + h(BASE + p.href) + '"><span class="lk-ci"><img alt="' + h(p.name) + '" class="rp" decoding="async" loading="lazy" src="' + h(src(p.sq || p.v1 || p.img)) + '"/></span>'
+        return '<a class="lk-card' + (i ? '' : ' on') + '" href="' + h(BASE + p.href) + '"><span class="lk-ci"><img alt="' + h(p.name) + '" class="rp" decoding="async" loading="lazy" src="' + h(src(p.roomCard || p.sq || p.v1 || p.img)) + '"/></span>'
           + '<span class="lk-ct"><span class="lk-cl"><span>' + h(p.cat) + '</span></span><b>' + h(p.name) + '</b><em></em>' + GO + '</span></a>';
       }).join('');
       $('.lk-dots', d3s).innerHTML = list.map(function (p, i) { return '<button aria-label="' + h(cap(p)) + '" aria-pressed="' + (i ? 'false' : 'true') + '" class="lk-dot" type="button"></button>'; }).join('');
@@ -1211,7 +1211,7 @@
         pph.insertBefore(b, pcap);
       });
       $('.prm-cards', phs).innerHTML = list.map(function (p, i) {
-        return '<a class="prm-card' + (i ? '' : ' on') + '" href="' + h(BASE + p.href) + '"><span class="prm-ci"><img alt="' + h(p.name) + '" decoding="async" loading="lazy" src="' + h(src(p.sq || p.v1 || p.img)) + '"/></span>'
+        return '<a class="prm-card' + (i ? '' : ' on') + '" href="' + h(BASE + p.href) + '"><span class="prm-ci"><img alt="' + h(p.name) + '" decoding="async" loading="lazy" src="' + h(src(p.roomCard || p.sq || p.v1 || p.img)) + '"/></span>'
           + '<span class="prm-ct"><em>' + h(p.cat) + '</em><b>' + h(p.name) + '</b><span>' + h(p.price || 'On request') + '</span></span></a>';
       }).join('');
       $('.prm-dots', phs).innerHTML = list.map(function (p, i) { return '<button aria-label="' + h(cap(p)) + '" aria-pressed="' + (i ? 'false' : 'true') + '" class="prm-dot" type="button"></button>'; }).join('');
