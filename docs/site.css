@@ -3357,13 +3357,13 @@ box-sizing:border-box;width:390px;background:var(--pa);color:#000;font-family:'I
 :is(.d3) .svp-x{justify-self:end;padding:6px 0;border:0;background:none;font:inherit;font-size:13px;color:var(--mu);cursor:pointer;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:color .3s,background-size .4s var(--ez)}
 :is(.d3) .svp-x:hover{color:#000;background-size:100% 1px}
 
-:is(.d3) .svp-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:40px}
+:is(.d3) .svp-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:40px}
 :is(.d3) .svp-act[hidden]{display:none}
 :is(.d3) a.svp-wa{gap:28px}
 :is(.d3) .svp-ln{display:inline-flex;align-items:center;gap:12px;padding:4px 0;border:0;border-bottom:1px solid #000;background:none;font:inherit;font-size:15px;color:#000;cursor:pointer}
 :is(.d3) .svp-ln svg{transition:transform .4s var(--ez)}
 :is(.d3) .svp-ln:hover svg{transform:translateX(4px)}
-:is(.d3) .svp-clear{margin-left:auto;padding:4px 0;border:0;background:none;font:inherit;font-size:13px;color:var(--mu);cursor:pointer}
+:is(.d3) .svp-clear{margin-left:0;padding:4px 0;border:0;background:none;font:inherit;font-size:13px;color:var(--mu);cursor:pointer}
 :is(.d3) .svp-clear:hover{color:#000}
 :is(.d3) .svp-clear[hidden]{display:none}
 :is(.d3) .svp-copied{min-height:1.4em;margin:18px 0 0;font-size:13px;color:var(--mu);overflow-wrap:anywhere}

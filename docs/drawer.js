@@ -22,7 +22,7 @@
     root.innerHTML = '<div class="svd-h"><h2 id="svd-h">Saved<sup class="svd-c"></sup></h2><span class="svd-hb"><button class="svd-cl" type="button">Clear all</button><button class="svd-x" type="button">Close</button></span></div>'
       + '<div class="svd-l"></div>'
       + '<div class="svd-f"><a class="svd-go" target="_blank" rel="noopener"><span></span></a>'
-      + '<div class="svd-row"><a class="svd-all" href="' + BASE + 'saved.html"><span>See the full list</span>' + ARR + '</a><span class="svd-q">We reply on WhatsApp</span></div></div>';
+      + '<div class="svd-row"><a class="svd-all" href="' + BASE + 'saved.html"><span>View saved pieces</span>' + ARR + '</a><span class="svd-q">We reply on WhatsApp</span></div></div>';
     document.body.appendChild(scrim); document.body.appendChild(root);
     scrim.addEventListener('click', close);
     root.querySelector('.svd-x').addEventListener('click', close);
@@ -54,7 +54,7 @@
     var l = root.querySelector('.svd-l');
     if (!n) {
       var picks = SUGGEST.filter(function (x) { return BY[x]; });
-      l.innerHTML = '<div class="svd-e"><b>Nothing saved yet.</b><p>Tap the heart on any piece to keep it here, ready to share with us.</p><a class="svd-all" href="' + BASE + 'collection.html"><span>Explore the collection</span>' + ARR + '</a></div>'
+      l.innerHTML = '<div class="svd-e"><b>No saved pieces yet.</b><p>Save the fixtures that catch your eye as you browse. Keep them here to compare or send to our team for guidance.</p><a class="svd-all" href="' + BASE + 'collection.html"><span>Explore the collection</span>' + ARR + '</a></div>'
         + (picks.length ? '<div class="svd-sg"><h3>A few to start with</h3><div class="svd-sgg">' + picks.map(function (slug) {
           var p = BY[slug], href = BASE + (p.href || ('piece.html?p=' + slug));
           return '<div class="svd-sc"><a class="svd-si" href="' + href + '" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" src="' + BASE + esc(p.v1 || p.img) + '"></a>'
@@ -72,7 +72,7 @@
     var f = root.querySelector('.svd-f'); f.hidden = !n;
     var cl = root.querySelector('.svd-cl'); cl.hidden = !n; cl.classList.remove('sure'); cl.textContent = 'Clear all';
     var go = root.querySelector('.svd-go');
-    go.querySelector('span').textContent = n === 1 ? 'Ask about this piece' : 'Ask about these ' + n + ' pieces';
+    go.querySelector('span').textContent = 'Inquire on WhatsApp';
     go.href = WA + '?text=' + encodeURIComponent('Hello Maison Éclat, I am interested in: ' + s.map(function (x) { return BY[x].name; }).join(', ') + '. Could you send me sizes, finishes and what is on the floor?');
   }
 

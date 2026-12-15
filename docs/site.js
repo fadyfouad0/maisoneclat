@@ -127,7 +127,7 @@
     if (foot && !$('.sv-all', bar) && PAGE !== 'saved') {
       var all = document.createElement('a');
       all.className = 'sv-all'; all.href = BASE + 'saved.html';
-      all.innerHTML = '<span>See the full list</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewBox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg>';
+      all.innerHTML = '<span>View saved pieces</span><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewBox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg>';
       foot.insertBefore(all, foot.firstChild);
     }
     var go = $('.sv-go', bar);
@@ -1389,7 +1389,7 @@
   function add(){
     [].forEach.call(document.querySelectorAll('.nv-ls'), function(n){
       if (n.querySelector('a[href$="customize.html"]')) return;
-      var a = document.createElement('a'); a.className = 'nv-b nv-at'; a.href = (window.BASE || '') + 'customize.html'; a.textContent = 'Create your vision';
+      var a = document.createElement('a'); a.className = 'nv-b nv-at'; a.href = (window.BASE || '') + 'customize.html'; a.textContent = 'Configurator';
       if (/customize\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page');
       n.appendChild(a);
     });
