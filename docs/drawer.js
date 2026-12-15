@@ -7,8 +7,6 @@
   var SUGGEST = [];
   function allOrder(list) {
     var l = list.slice();
-    var lit = l.filter(function (p) { return p.on && p.off; });
-    if (lit.length) l = lit.concat(l.filter(function (p) { return !(p.on && p.off); }));
     var set = l.filter(function (p) { return p.oAll != null; }).sort(function (a, b) { return a.oAll - b.oAll; });
     if (set.length) l = set.concat(l.filter(function (p) { return p.oAll == null; }));
     return l;

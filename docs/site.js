@@ -325,10 +325,7 @@
   }
   function sorted(list) {
     var l = list.slice();
-    /* on All pieces, the pieces photographed both switched off and on lead the featured order, so the light switch shows at once */
     if (state.sort === 'feat' && document.querySelector('[data-page="collection"]')) {
-      var lit = l.filter(function (p) { return p.on && p.off; });
-      if (lit.length) l = lit.concat(l.filter(function (p) { return !(p.on && p.off); }));
       /* pieces given an "Order on All pieces" in Sanity come first, in that order; the rest keep the order above */
       var set = l.filter(function (p) { return p.oAll != null; }).sort(function (a, b) { return a.oAll - b.oAll; });
       if (set.length) l = set.concat(l.filter(function (p) { return p.oAll == null; }));

@@ -19,7 +19,7 @@
     var sv = node.querySelector('.pc-sv');   /* phone: keep the heart still while the photographs swipe */
     if (sv && sv.parentNode === wrap) { node.style.position = 'relative'; node.insertBefore(sv, wrap.nextSibling); }
     node.classList.add('kc2'); node.classList.remove('pdk');
-    lightSwitch(node, wrap, im, p);
+    /* the lights on/off switch lives on the piece page only; the cards keep their two photographs */
   };
 
   /* light switch: one switch at the top of the page turns every piece on or off at once.
@@ -56,6 +56,8 @@
   /* ---------------------------------------------------------------- the filter bar (option B) */
   var AVN = { 'New': 'new', 'On display': 'show', 'In stock': 'order', 'Last piece': 'last' };
   var GROUPS = [['sub', 'Collection'], ['av', 'Availability'], ['mat', 'Material'], ['clr', 'Colour']];
+  /* a category page has its own collection tabs, so the Collection filter is only on All pieces */
+  if (!document.querySelector('[data-page="collection"]')) GROUPS = GROUPS.slice(1);
   var SW = { Amber: '#c8873a', Black: '#141414', Blue: '#3e5f8a', Brown: '#6b4a32', Clear: 'clear', Gold: '#c9a24a', Green: '#5d7a4f', Natural: '#cbb48f', Red: '#a8322d', Silver: '#c3c3c3', Smoke: '#6e6a66', White: '#ffffff', Yellow: '#e3c33a' };
   var DN = '<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
   var X = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8"/></svg>';
@@ -70,7 +72,7 @@
   }
   function nameOf(k, v) { var r = vals(k).filter(function (x) { return x[0] === v; })[0]; return r ? r[1] : v; }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(F.state.multi)); } catch (e) {} }
-  function load() { try { var o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (o && o.av) { o.sub = o.sub || []; F.state.multi = o; } } catch (e) {} }
+  function load() { try { var o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (o && o.av) { o.sub = GROUPS[0][0] === 'sub' ? (o.sub || []) : []; F.state.multi = o; } } catch (e) {} }
 
   function paint() {
     if (!F) return;
