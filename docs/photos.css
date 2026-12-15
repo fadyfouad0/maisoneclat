@@ -322,3 +322,7 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
 /* compact collections dropdown: list under "All pieces", photo ending under "Configurator" */
 :is(.d3,.mn,.sv-bar) .nv-pw.two.al{grid-template-columns:auto 300px;justify-content:space-between;gap:40px;align-items:start;padding-top:28px;padding-bottom:30px;box-sizing:border-box;max-width:none}
 :is(.d3,.mn,.sv-bar) .nv-pw.al .nv-pv{margin-top:0;height:438px}
+/* Styled in space is built from Sanity (Styled in space switched on + a Styled in space image).
+   Both versions stay hidden until the pieces arrive, and stay hidden if no piece is switched on. */
+#d3-room:not(.ss-ready),.ph .prm:not(.ss-ready){display:none}
+.ss-one .lk-arr,.ss-one .lk-dots,.ss-one .prm-ar,.ss-one .prm-dots{display:none}

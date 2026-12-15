@@ -7,7 +7,7 @@
   var BASE = window.BASE || '';
 
   var Q = '*[_type == "product" && hidden != true && defined(slug.current)] | order(coalesce(order, 9999) asc, name asc){'
-    + '"slug": slug.current, name, order, orderLabel, orderAll, "cat": category->title, "sub": subcategory->title, availability, statement, "stImg": statementImage.asset->url, price, collection, supplier,'
+    + '"slug": slug.current, name, order, orderLabel, orderAll, "cat": category->title, "sub": subcategory->title, availability, statement, "stImg": statementImage.asset->url, styledInSpace, "room": styledInSpaceImage{"url": asset->url, hotspot, alt}, price, collection, supplier,'
     + ' materialLine, material, materialDetail, filterColours,'
     + ' "photos": coalesce(photos, [image] + coalesce(gallery, []))[defined(asset)]{"url": asset->url, "w": asset->metadata.dimensions.width,'
     + ' "h": asset->metadata.dimensions.height, hotspot, "bg": asset->metadata.palette.dominant.background,'
@@ -58,6 +58,10 @@
     return {
       slug: d.slug, name: d.name || '', cat: cat(d.cat), oCat: num(d.order), oHome: num(d.orderLabel), oAll: num(d.orderAll),
       sub: d.sub || '', stImg: one(d.stImg, 1600),
+      /* Styled in space: only when the switch is on and a room photo is uploaded. The hotspot she sets on the photo
+         places the pin on the piece and keeps it in frame */
+      styled: d.styledInSpace === true && !!(d.room && d.room.url),
+      room: d.room && d.room.url ? { src: one(d.room.url, 1600), pos: d.room.hotspot && d.room.hotspot.x != null ? Math.round(d.room.hotspot.x * 100) + '% ' + Math.round(d.room.hotspot.y * 100) + '%' : '', alt: d.room.alt || '' } : null,
       mat: d.materialLine || d.material || '', materialsText: d.materialDetail || '', materials: materials,
       price: egp(d.price), label: AV[d.availability] || '', statement: !!d.statement,
       collection: d.collection || '', maker: d.collection || '', supplier: d.supplier || '', blurb: '', description: d.description || '',

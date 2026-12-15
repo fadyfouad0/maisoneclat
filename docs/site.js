@@ -803,35 +803,6 @@
       };
     }
     if ($('.d3 .sp-l')) SP_SL.d3 = slider({ dots: '.d3 .sp-dots .sp-dot', every: 3200, apply: spApply('.d3') });
-    /* see them in a room */
-    var ims = $$('.d3 .lk-im'), cap = $('.d3 .lk-cap'), lcards = $$('.d3 .lk-card');
-    var hs = $$('.d3 .lk-hs');
-    var ROOMS = (window.SITE && window.SITE.rooms) || [];
-    if (ims.length) {
-      slider({
-        dots: '.d3 .lk-dots .lk-dot', prev: '.d3 .lk-pv', next: '.d3 .lk-nx', every: 6000,
-        apply: function (i) {
-          ims.forEach(function (im, j) { im.classList.toggle('on', j === i); });
-          var room = ROOMS[i] || {};
-          if (cap && room.title) txt($('span', cap) || cap, room.title);
-          var want = room.pins || [];
-          hs.forEach(function (b, j) {
-            var mine = want.indexOf(j) > -1;
-            b.classList.toggle('in', mine);
-            b.style.display = mine ? '' : 'none';
-          });
-          lcards.forEach(function (c, j) {
-            var mine = want.indexOf(j) > -1;
-            c.classList.toggle('on', mine);
-            c.style.display = mine ? '' : 'none';
-          });
-        }
-      });
-      hs.forEach(function (b, j) {
-        on(b, 'mouseenter', function () { lcards.forEach(function (c, k) { c.classList.toggle('lit', k === j); }); });
-        on(b, 'mouseleave', function () { lcards.forEach(function (c) { c.classList.remove('lit'); }); });
-      });
-    }
     /* the phone has the same two, with its own markup */
     if ($('.ph .sp-l')) SP_SL.ph = slider({ dots: '.ph .sp-dots .sp-dot', every: 3200, swipe: 'section', apply: spApply('.ph') });
     var rim = $$('.ph .rm-im'), rcap = $$('.ph .rm-cap b'), rset = $$('.ph .rm-set');
@@ -1177,6 +1148,94 @@
     });
   }
 
+  /* ---------------------------------------------------------------- Styled in space, from Sanity:
+     a piece joins when "Styled in space" is switched on and a "Styled in space image" is uploaded.
+     One room per piece; the pin sits on the hotspot she sets on that photo. No piece switched on, no section. */
+  function styledInSpace() {
+    var list = DATA.pieces.filter(function (p) { return p.styled && p.room && p.room.src; });
+    var d3s = $('#d3-room'), phs = $('.ph .prm');
+    if (!list.length) return;
+    function h(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function pin(p) { var m = /^(\d+)% (\d+)%$/.exec(p.room.pos || ''); return m ? 'left: ' + m[1] + '%; top: ' + m[2] + '%;' : 'left: 50%; top: 40%;'; }
+    function cap(p) { return p.room.alt || p.name; }
+    function src(u) { return /^https?:/.test(u) ? u : BASE + u; }
+    var GO = '<span class="lk-cgo">View the piece <svg aria-hidden="true" fill="none" height="10" stroke="currentColor" viewbox="0 0 16 10" width="16"><path d="M0 5h15M11 1l4 4-4 4"></path></svg></span>';
+
+    if (d3s) {
+      var ph = $('.lk-ph', d3s), pv = $('.lk-pv', d3s);
+      list.forEach(function (p, i) {
+        var im = document.createElement('img');
+        im.className = 'lk-im' + (i ? '' : ' on'); im.alt = cap(p); im.decoding = 'async'; im.loading = 'lazy'; im.src = src(p.room.src);
+        im.style.objectPosition = p.room.pos || '50% 50%';
+        ph.insertBefore(im, pv);
+      });
+      list.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'lk-hs' + (i ? '' : ' in on'); b.setAttribute('aria-label', p.name + ', ' + String(p.cat).toLowerCase());
+        b.setAttribute('aria-pressed', i ? 'false' : 'true'); b.setAttribute('style', pin(p)); b.innerHTML = '<i aria-hidden="true"></i>';
+        ph.insertBefore(b, pv);
+      });
+      $('.lk-cards', d3s).innerHTML = list.map(function (p, i) {
+        return '<a class="lk-card' + (i ? '' : ' on') + '" href="' + h(BASE + p.href) + '"><span class="lk-ci"><img alt="' + h(p.name) + '" class="rp" decoding="async" loading="lazy" src="' + h(src(p.sq || p.v1 || p.img)) + '"/></span>'
+          + '<span class="lk-ct"><span class="lk-cl"><span>' + h(p.cat) + '</span></span><b>' + h(p.name) + '</b><em></em>' + GO + '</span></a>';
+      }).join('');
+      $('.lk-dots', d3s).innerHTML = list.map(function (p, i) { return '<button aria-label="' + h(cap(p)) + '" aria-pressed="' + (i ? 'false' : 'true') + '" class="lk-dot" type="button"></button>'; }).join('');
+      d3s.classList.add('ss-ready'); d3s.classList.toggle('ss-one', list.length < 2);
+      var ims = $$('.lk-im', d3s), hs = $$('.lk-hs', d3s), lcards = $$('.lk-card', d3s);
+      slider({
+        dots: '#d3-room .lk-dots .lk-dot', prev: '#d3-room .lk-pv', next: '#d3-room .lk-nx', every: list.length > 1 ? 6000 : 0,
+        apply: function (i) {
+          ims.forEach(function (im, j) { im.classList.toggle('on', j === i); });
+          hs.forEach(function (b, j) { b.classList.toggle('in', j === i); b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); b.style.display = j === i ? '' : 'none'; });
+          lcards.forEach(function (c, j) { c.classList.toggle('on', j === i); c.style.display = j === i ? '' : 'none'; });
+        }
+      });
+      hs.forEach(function (b, j) {
+        on(b, 'mouseenter', function () { lcards.forEach(function (c, k) { c.classList.toggle('lit', k === j); }); });
+        on(b, 'mouseleave', function () { lcards.forEach(function (c) { c.classList.remove('lit'); }); });
+      });
+    }
+
+    if (phs) {
+      var pph = $('.prm-ph', phs), pcap = $('.prm-cap', phs), num = $('.prm-n', phs), N = list.length, k = 0;
+      list.forEach(function (p, i) {
+        var im = document.createElement('img');
+        im.className = 'prm-im' + (i ? '' : ' on'); im.alt = cap(p); im.decoding = 'async'; if (i) im.loading = 'lazy'; im.src = src(p.room.src);
+        im.style.objectPosition = p.room.pos || '50% 50%';
+        pph.insertBefore(im, pcap);
+      });
+      list.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'prm-hs' + (i ? '' : ' on'); b.setAttribute('aria-label', p.name + ', ' + String(p.cat).toLowerCase());
+        b.setAttribute('style', pin(p)); b.innerHTML = '<i aria-hidden="true"></i>';
+        pph.insertBefore(b, pcap);
+      });
+      $('.prm-cards', phs).innerHTML = list.map(function (p, i) {
+        return '<a class="prm-card' + (i ? '' : ' on') + '" href="' + h(BASE + p.href) + '"><span class="prm-ci"><img alt="' + h(p.name) + '" decoding="async" loading="lazy" src="' + h(src(p.sq || p.v1 || p.img)) + '"/></span>'
+          + '<span class="prm-ct"><em>' + h(p.cat) + '</em><b>' + h(p.name) + '</b><span>' + h(p.price || 'On request') + '</span></span></a>';
+      }).join('');
+      $('.prm-dots', phs).innerHTML = list.map(function (p, i) { return '<button aria-label="' + h(cap(p)) + '" aria-pressed="' + (i ? 'false' : 'true') + '" class="prm-dot" type="button"></button>'; }).join('');
+      phs.classList.add('ss-ready'); phs.classList.toggle('ss-one', N < 2);
+      var pims = $$('.prm-im', phs), phs2 = $$('.prm-hs', phs), pcs = $$('.prm-card', phs), pds = $$('.prm-dot', phs);
+      var p2 = function (x) { return (x < 9 ? '0' : '') + (x + 1); };
+      var pgo = function (j) {
+        k = (j + N) % N;
+        [pims, phs2, pcs].forEach(function (L) { L.forEach(function (e, m) { e.classList.toggle('on', m === k); }); });
+        pds.forEach(function (d, m) { d.setAttribute('aria-pressed', m === k ? 'true' : 'false'); });
+        if (num) num.textContent = p2(k) + ' / ' + p2(N - 1);
+        if (pcap) pcap.innerHTML = '<em>' + p2(k) + '</em><b>' + h(cap(list[k])) + '</b>';
+      };
+      on($('.prm-pv', phs), 'click', function () { pgo(k - 1); });
+      on($('.prm-nx', phs), 'click', function () { pgo(k + 1); });
+      pds.forEach(function (d, j) { on(d, 'click', function () { pgo(j); }); });
+      phs2.forEach(function (b) { on(b, 'click', function () { var c = pcs[k]; c.classList.remove('ping'); void c.offsetWidth; c.classList.add('ping'); }); });
+      var x0 = null, y0 = 0;
+      pph.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      pph.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (N > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) pgo(k + (dx < 0 ? 1 : -1)); }, { passive: true });
+      pgo(0);
+    }
+  }
+
   /* ---------------------------------------------------------------- is the showroom open */
   function openSign() {
     var signs = $$('.vs-open'); if (!signs.length) return;
@@ -1356,6 +1415,7 @@
       paintSaved();
       statementAdd();
       statementCards();
+      styledInSpace();
       if (PAGE === 'piece') piecePage();
       else if (hasGrid() && ($('.d3-grid') || $('.ph .g2'))) { wireFilters(); lmRestore(); renderGrids(true); }
       lmBackScroll();
