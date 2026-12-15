@@ -326,3 +326,13 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
    Both versions stay hidden until the pieces arrive, and stay hidden if no piece is switched on. */
 #d3-room:not(.ss-ready),.ph .prm:not(.ss-ready){display:none}
 .ss-one .lk-arr,.ss-one .lk-dots,.ss-one .prm-ar,.ss-one .prm-dots{display:none}
+
+/* homepage rows (New arrivals, On display, In stock): the name, the kind of piece under it, and the price on the right, as on All pieces */
+.kc .kc-cap.kc-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:baseline;justify-content:stretch}
+.kc .kc-cap.kc-cap b{grid-column:1;grid-row:1;font-weight:500;font-size:17px;line-height:1.2;color:#000}
+.kc .kc-cap.kc-cap span{grid-column:1;grid-row:2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;letter-spacing:0;text-transform:none;color:rgba(0,0,0,.55)}
+.kc .kc-cap.kc-cap em{grid-column:2;grid-row:1;font-style:normal;font-size:14px;white-space:nowrap;color:#000}
+.kc .kc-cap.kc-cap em:empty{display:none}
+.ph .kc .kc-cap.kc-cap b{font-size:15px}
+.ph .kc .kc-cap.kc-cap span{font-size:12.5px}
+.ph .kc .kc-cap.kc-cap em{font-size:13px}

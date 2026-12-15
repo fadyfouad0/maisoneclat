@@ -195,6 +195,8 @@
           if (im2) { if (im2.getAttribute('src')) im2.src = p.v2; im2.setAttribute('data-src', p.v2); }
           if (b) b.textContent = p.name;
           if (s) s.textContent = p.cat;
+          var cap = c.querySelector('.kc-cap');
+          if (cap) { var pe = cap.querySelector('em'); if (!pe) { pe = document.createElement('em'); cap.appendChild(pe); } pe.textContent = p.price || ''; }
           if (sv) { sv.setAttribute('data-slug', p.slug); if (old) sv.setAttribute('aria-label', sv.getAttribute('aria-label').replace(old, p.name)); }
         });
       });
