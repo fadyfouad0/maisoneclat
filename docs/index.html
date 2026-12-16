@@ -614,7 +614,7 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
     document.addEventListener('visibilitychange', function(){ if (document.hidden) v.pause(); else play(); });
     /* as you start scrolling the whole hero draws in from the sides and the bottom, with soft lower corners */
     var sq = 0;
-    function shrink(){ var k = Math.max(0, Math.min(1, scrollY / (innerHeight * .55))); k = k * k * (3 - 2 * k);
+    function shrink(){ var k = Math.max(0, Math.min(1, scrollY / (innerHeight * .7))); k = k * k * (3 - 2 * k);
       if (Math.abs(k - sq) > .001) { sq = k; sec.style.setProperty('--sk', k.toFixed(4)); }
       el.classList.toggle('tr-up', el.getBoundingClientRect().bottom < 160); }
     addEventListener('scroll', shrink, { passive: true }); addEventListener('resize', shrink); shrink();
@@ -631,12 +631,13 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
       dip.style.opacity = dk.toFixed(3);
       requestAnimationFrame(step);
     })();
-    /* the name, word by word out of a mask */
+    /* the name, letter by letter */
     var tb = el.querySelector('.tr-t b');
     if (tb && !tb.querySelector('.tw')) {
       var words = tb.textContent.trim().split(' ');
       tb.setAttribute('aria-label', tb.textContent.trim());
-      tb.innerHTML = words.map(function(w, i){ return '<span class="tw" aria-hidden="true"><i class="tq" style="--i:' + i + '">' + w + '</i></span>'; }).join(' ');
+      var n = 0;
+      tb.innerHTML = words.map(function(w){ return '<span class="tw" aria-hidden="true">' + w.split('').map(function(c){ return '<i class="tq" style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</span>'; }).join(' ');
     }
     /* the garden plays slower while the name is on screen, then the walk picks up */
     v.addEventListener('timeupdate', function(){ var r = (!loops && v.currentTime < 2.1) ? .6 : 1; if (v.playbackRate !== r) v.playbackRate = r; });
@@ -704,17 +705,16 @@ html.lo-dark .d3 .d3-bar{opacity:0!important;transform:translateY(-110%)!importa
 @media (prefers-reduced-motion: reduce){.tr .tr-pz{display:none}}
 </style>
 <style id="tour-film-css">
-/* the shrinking hero, after the reference: the film stays perfectly still while a frame closes over it from below,
-   a thin margin opens at the sides and the bottom corners round. The words fade as the edge rises. Phone: full width, square */
+/* the shrinking hero. Desktop (option A): the hero stays pinned while its bottom edge rises, a small margin opens at the sides and the corners round;
+   the menu, the name and the pause button stay inside it. Phone (option D): only the bottom edge rises, full width */
 #d3-hero,#d3-hero .h3-g,#ph-hero{background:#F4EFE7!important}
-body #d3-hero{height:155vh!important;min-height:0!important}
-body #d3-hero .h3-g{position:sticky;top:0;height:100vh}
-body #d3-hero .h3-film{height:100vh;background:#0d0907!important;clip-path:inset(0 calc(var(--sk,0) * 10px) calc(var(--sk,0) * 25vh) calc(var(--sk,0) * 10px) round 0 0 calc(var(--sk,0) * 28px) calc(var(--sk,0) * 28px))}
-body #d3-new{margin-top:-21vh!important}
-body #ph-hero{height:155svh!important}
-body #ph-hero .ha{position:sticky;top:0;height:100svh;min-height:0;max-height:none;clip-path:inset(0 0 calc(var(--sk,0) * 25svh) 0)}
-.ph body #ph-hero + section,body .ph #ph-hero + section{margin-top:-21svh!important}
-#d3-hero .tr .tr-in,#d3-hero .tr .tr-rm,#d3-hero .tr .tr-pz,#ph-hero .tr .tr-in,#ph-hero .tr .tr-rm,#ph-hero .tr .tr-pz{opacity:calc(1 - var(--sk,0) * 1.8)}
+body #d3-hero{height:170vh!important;min-height:0!important}
+body #d3-hero .h3-g{position:sticky;top:0;height:100vh;clip-path:none}
+body #d3-hero .h3-film{height:calc(100vh - var(--sk,0) * 36vh);width:calc(100% - var(--sk,0) * 2.4vw);margin:0 auto;border-radius:calc(var(--sk,0) * 24px);overflow:hidden;background:#0d0907!important;transform:translateZ(0)}
+body #d3-new{margin-top:-32vh!important}
+body #ph-hero{height:170svh!important}
+body #ph-hero .ha{position:sticky;top:0;height:calc(100svh - var(--sk,0) * 28svh);min-height:0;max-height:none;clip-path:none}
+.ph body #ph-hero + section,body .ph #ph-hero + section{margin-top:-24svh!important}
 
 /* the film plays as a video: the name over the garden, then one short line per room */
 .tr .tr-ch,.tr .tr-end,.tr .tr-rl,.tr .tr-dk,.tr .tr-pg,.tr .tr-cs,.tr .tr-sh{display:none!important}
@@ -727,12 +727,15 @@ body #ph-hero .ha{position:sticky;top:0;height:100svh;min-height:0;max-height:no
 .tr .tr-t b,.tr.tr-go .tr-t b{animation:none;transform:none;opacity:1}
 /* the name rises word by word from behind a line, holds over the garden, then fades softly */
 .tr .tr-t>span{overflow:visible;padding:0;margin:0}
-.tr .tr-t .tw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.12em .04em .26em;margin:-.12em -.04em -.26em}
+.tr .tr-t .tw{display:inline-block;white-space:nowrap}
 .tr .tr-t .tq{display:inline-block;font-style:normal;transform:translateY(105%)}
-/* no entrance: the name is simply there, and fades out as the walk reaches the hall */
-.tr .tr-t .tq,.tr.tr-go .tr-t .tq{transform:none;animation:none}
-.tr .tr-t{opacity:0}
-.tr.tr-go .tr-t{animation:tq-on .5s ease .1s forwards,tq-out .6s ease 2.9s forwards}
+/* the name comes in letter by letter, then fades out as the walk reaches the hall */
+/* the letters appear one after another with a quick soft fade, no movement */
+.tr .tr-t .tq{display:inline-block;font-style:normal;transform:none;opacity:0}
+.tr.tr-go .tr-t .tq{animation:tq-l .5s ease calc(.15s + var(--i) * 40ms) both}
+@keyframes tq-l{from{opacity:0}to{opacity:1}}
+.tr .tr-t{opacity:1}
+.tr.tr-go .tr-t{animation:tq-out .6s ease 2.9s forwards}
 @keyframes tq-on{from{opacity:0}to{opacity:1}}
 @keyframes tq-in{to{transform:none}}
 @keyframes tq-out{to{opacity:0}}
@@ -919,6 +922,11 @@ html.pl-go .d3 #d3-hero .h3-bar :is(.nv-u,.nv-row){animation:pldrop .9s cubic-be
 /* the header's wordmark waits under the flying one, then takes over in the same frame: no gap, no blink */
 html.pl-wait:not(.pl-land) .d3 #d3-hero .nv-wm{opacity:0}
 html.pl-land .pl-wm{opacity:0;transition:opacity .45s ease!important}
+/* while the opening plays, the cream bar (with its burgundy name) stays out of sight; the name only ever lands on the film in cream */
+html.pl-wait .d3 .d3-bar,html.pl-wait .ph .bar-d.bar-on{opacity:0!important;transform:translateY(-110%)!important;transition:none!important}
+html.pl-wait :is(.d3,.mn,.sv-bar) .h3-bar .nv,html.pl-wait :is(.d3,.mn,.sv-bar) .h3-bar .nv:hover{background:transparent!important}
+html.pl-wait :is(.d3,.mn,.sv-bar) .h3-bar .nv:hover .wm{color:var(--pa)!important}
+html.pl-wait #d3-hero,html.pl-wait #d3-hero .h3-g,html.pl-wait #ph-hero{background:#0d0907!important}
 /* the opening line stays fully hidden until it rises, so no tops of letters peek out first */
 .tr-t b{transform:translateY(140%);opacity:0;animation-name:trupo;animation-fill-mode:both}
 @keyframes trupo{from{opacity:0;transform:translateY(105%)}12%{opacity:1}to{opacity:1;transform:none}}

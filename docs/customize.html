@@ -521,10 +521,12 @@ function kside(ctx,W,H,t,opt){
   });
   return {rects:rects,G:G};
 }
+/* from below, the view stops zooming out at about 3 m across */
+var KMAX=140;function kcl(v){return Math.max(-KMAX,Math.min(KMAX,v))}
 function kbelow(ctx,W,H,t,opt){
   opt=opt||{};var gs=K.pods,dv=K.dim/100,now=performance.now()/1000;
   var bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);bg.addColorStop(0,mixc([243,238,230],[30,22,17],t));bg.addColorStop(1,mixc([229,220,207],[12,9,7],t));ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-  var span=170;gs.forEach(function(p){span=Math.max(span,Math.abs(p.x)*2+70,Math.abs(p.z)*2+70)});
+  var span=170;gs.forEach(function(p){span=Math.max(span,Math.abs(p.x)*2+70,Math.abs(p.z)*2+70)});span=Math.min(span,KMAX*2+70);
   var ppc=Math.min(W,H)*.78/span,cx=W/2,cy=H/2;
   ctx.save();ctx.strokeStyle=t>.5?'rgba(229,217,200,.14)':'rgba(13,9,7,.16)';ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(cx,cy,Math.max(22,Math.min(80,gs.length*5))*ppc,0,7);ctx.stroke();ctx.restore();
   if(t>0&&gs.length){var gl=ctx.createRadialGradient(cx,cy,0,cx,cy,span*ppc*.7);gl.addColorStop(0,'rgba(255,190,120,'+(.18*t*dv)+')');gl.addColorStop(1,'rgba(255,190,120,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H)}
@@ -1179,7 +1181,7 @@ function panelC(){
      '<dl class="at-facts"><div><dt>Pieces</dt><dd id="f-n">0</dd></div><div><dt>Width</dt><dd id="f-w">–</dd></div><div><dt>Longest drop</dt><dd id="f-d">–</dd></div><div><dt>Lowest glass from floor</dt><dd id="f-l">–</dd></div></dl>'+
      '<p class="at-warn" id="at-warn" hidden></p></div>'+
    foot()+
-   '<div class="at-step at-pre"><div class="at-sh"><h3>Or start from one of ours</h3><span>This replaces your cluster</span></div><div class="at-links"><button type="button" data-pre="line">Over the table</button><button type="button" data-pre="cascade">A cascade</button><button type="button" data-pre="trio">Three by the bed</button><button type="button" data-pre="cloud">A loose cloud</button></div></div>';
+   '<div class="at-step at-pre"><div class="at-sh"><h3>Or start from one of ours</h3><span>This replaces your cluster</span></div><div class="at-links"><button type="button" data-pre="line">Over the table</button><button type="button" data-pre="cascade">A cascade</button><button type="button" data-pre="trio">Three by the bed</button><button type="button" data-pre="cloud">A loose cloud</button><button type="button" data-kreset>Start empty</button></div></div>';
   infoC();
 }
 function infoC(){
@@ -1325,13 +1327,13 @@ cv.addEventListener('pointermove',function(e){
     kick();return;
   }
   if(!hits||!hits.rects)return;
-  if(blow){var p=blow.p;if(A.view==='side'){p.x=(q.x-hits.G.cx)/hits.G.ppc;p.y=clampY(p,hits.G.cm(q.y))}else{p.x=(q.x-hits.cx)/hits.ppc;p.z=(q.y-hits.cy)/hits.ppc}return}
+  if(blow){var p=blow.p;if(A.view==='side'){p.x=(q.x-hits.G.cx)/hits.G.ppc;p.y=clampY(p,hits.G.cm(q.y))}else{p.x=kcl((q.x-hits.cx)/hits.ppc);p.z=kcl((q.y-hits.cy)/hits.ppc)}return}
   if(kdrag){
     var dx=q.x-kdrag.x0,dy=q.y-kdrag.y0;if(!kdrag.moved&&Math.hypot(dx,dy)<5)return;
     if(!kdrag.moved){kdrag.moved=true;K.sel=null;bar()}
     kdrag.out=q.x<-10||q.x>q.W+10||q.y<-10||q.y>q.H+10;
     var pp=kdrag.p;
-    if(A.view==='side'){var G2=hits.G;pp.x=kdrag.px+dx/G2.ppc;pp.y=clampY(pp,kdrag.py-dy/G2.ppc)}else{pp.x=kdrag.px+dx/hits.ppc;pp.z=kdrag.pz+dy/hits.ppc}
+    if(A.view==='side'){var G2=hits.G;pp.x=kdrag.px+dx/G2.ppc;pp.y=clampY(pp,kdrag.py-dy/G2.ppc)}else{pp.x=kcl(kdrag.px+dx/hits.ppc);pp.z=kcl(kdrag.pz+dy/hits.ppc)}
     pp.ghost=kdrag.out;infoC();return;
   }
   cv.style.cursor=hitK(q.x,q.y)?'grab':'crosshair';
@@ -1390,7 +1392,7 @@ function tmove(e){
   if(over&&!K.paint&&K.pods.length<MAXK){
     td.g.style.opacity=0;
     if(!td.pod){td.pod=kmk({col:td.col,size:'m',shape:'abc'[Math.floor(Math.random()*3)],flip:Math.random()<.5,born:0});K.pods.push(td.pod);$('at-coach').style.opacity=0}
-    var p=td.pod;if(A.view==='side'){p.x=(q.x-hits.G.cx)/hits.G.ppc;p.y=clampY(p,hits.G.cm(q.y))}else{p.x=(q.x-hits.cx)/hits.ppc;p.z=(q.y-hits.cy)/hits.ppc;if(p.y===200)p.y=Math.round(K.pods.length>1?K.pods.reduce(function(s,x){return s+x.y},0)/K.pods.length:K.ceil-90)}
+    var p=td.pod;if(A.view==='side'){p.x=(q.x-hits.G.cx)/hits.G.ppc;p.y=clampY(p,hits.G.cm(q.y))}else{p.x=kcl((q.x-hits.cx)/hits.ppc);p.z=kcl((q.y-hits.cy)/hits.ppc);if(p.y===200)p.y=Math.round(K.pods.length>1?K.pods.reduce(function(s,x){return s+x.y},0)/K.pods.length:K.ceil-90)}
   }else{td.g.style.opacity=.95;if(td.pod){K.pods.splice(K.pods.indexOf(td.pod),1);td.pod=null}}
   kick();
 }
