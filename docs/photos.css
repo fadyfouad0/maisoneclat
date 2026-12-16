@@ -160,8 +160,6 @@ html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-all,.sv-pill,.spp-pil
 .ph .vs .vs-open,.ph .vs .vs-in>p{display:none!important}
 .ph .vs .vs-in h2{margin:0;font-size:34px;line-height:1;letter-spacing:-.045em;color:#E5D9C8}
 .ph .vs .vs-r{display:block!important;margin:8px 0 16px!important;padding:0!important;font-size:14px;line-height:1.45;color:rgba(244,239,231,.8)}
-.ph .vs .vs-r span:last-child{display:none}
-.ph .vs .vs-r span:first-child::after{content:" \00B7  Daily, 11:00 to 22:00"}
 .ph .vs .sv-acts{display:block;margin:0!important}
 html body .ph .vs :is(.sv-pill,.btn.lt){display:flex!important;width:100%}
 
@@ -273,7 +271,8 @@ html body .ph .prm-dots{margin-top:16px}
 html{scroll-padding-top:80px}
 @media (max-width:1024px){html{scroll-padding-top:68px}}
 /* the showroom band starts below the bar that follows you down the page */
-@media (min-width:1025px){:is(.d3,.mn) .shb{padding-top:calc(9vw + 62px)}}
+/* Visit the showroom: equal space above and below so the words sit in the vertical centre */
+@media (min-width:1025px){:is(.d3,.mn) .shb{padding-top:9vw;padding-bottom:9vw}}
 /* All pieces: a lighter shop front, and a deeper shade behind the title */
 :is(.d3,.mn) .ch-ph>img[src*="ecc6c0a2"]{filter:brightness(1.5) saturate(1.05)}
 :is(.d3,.mn) .ch-ph:has(>img[src*="ecc6c0a2"])::after{background:linear-gradient(180deg,rgba(10,7,5,.45) 0%,rgba(10,7,5,.05) 34%,rgba(10,7,5,.35) 62%,rgba(10,7,5,.88) 100%)}
@@ -342,3 +341,12 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
 
 /* footer on beige, one step darker than the page, so it reads as the end of the site; it sits straight under the section above */
 #d3-foot,footer.ft,.spp-ft{background:#EAE3D8!important;margin-top:0!important}
+
+/* Visit the showroom: the words given room. Address and hours each on their own line on phone, never split mid-phrase */
+.ph .vs .vs-r span{display:block;white-space:nowrap}
+.ph .vs .vs-r span+span{margin-top:2px}
+:is(.d3,.mn) .shb h2{text-wrap:balance}
+:is(.d3,.mn) .shb p{margin-top:22px;max-width:40em;font-size:17px;line-height:1.6;text-wrap:pretty;color:rgba(244,239,231,.8)}
+:is(.d3,.mn) .shb-rw{margin-top:30px;gap:10px 18px;font-size:15px;color:rgba(244,239,231,.92)}
+:is(.d3,.mn) .shb-rw span{white-space:nowrap}
+:is(.d3,.mn) .shb .sv-acts{margin-top:30px}
