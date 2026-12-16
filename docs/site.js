@@ -169,7 +169,7 @@
     var sh = $('.svp-shared', pg); if (sh) sh.hidden = !SHARED;
     txt($('.svp-ti', pg), SHARED ? 'A shared list' : 'Saved');
     txt($('.svp-note', pg), SHARED ? 'Shared with you as a link. Save it, and these pieces will join your own list on this device.'
-      : 'Saved on this device. Send it to us and we’ll reply on WhatsApp with sizes, finishes and what is on display.');
+      : 'Send your shortlist to us on WhatsApp. We’ll follow up with pricing, lead times, and showroom availability for a visit.');
     var clr = $('.svp-clear', pg); if (clr) clr.hidden = !!SHARED;
     ol.innerHTML = '';
     pieces.forEach(function (p, i) {

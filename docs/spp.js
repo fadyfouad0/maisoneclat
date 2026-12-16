@@ -74,7 +74,7 @@
   }
 
   function priceHTML(s) {
-    if (onReq(s)) return '<span>Price</span><b>Upon request</b>';
+    if (onReq(s)) return '<span>Price</span><b>On request</b>';
     var from = /^from\s*/i.test(s);
     return '<span>' + (from ? 'From' : 'Price') + '</span><b>' + esc(s.replace(/^from\s*/i, '')) + '</b>';
   }
@@ -138,8 +138,8 @@
         + photos.slice(0, n).map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photograph ' + (k + 1) + '"><img crossorigin="anonymous" src="' + BASE + esc(u) + '" alt=""></button>'; }).join('') + '</div><button type="button" class="spp-dn" aria-label="More photographs" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l5 5 5-5"/></svg></button></div>' : '')
       + '<div class="spp-fr" aria-roledescription="carousel" aria-label="Photographs">'
       + photos.map(function (u, k) { return '<img crossorigin="anonymous"' + (k ? '' : ' class="on"') + ' src="' + BASE + esc(u) + '" alt="' + esc(p.name) + (k ? ', view ' + (k + 1) : '') + '"' + (k ? ' loading="lazy"' : '') + '>'; }).join('')
-      + (n > 1 ? '<button class="spp-ar p" type="button" data-s="-1" aria-label="Previous photograph"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>'
-        + '<button class="spp-ar n" type="button" data-s="1" aria-label="Next photograph"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>'
+      + (n > 1 ? '<button class="spp-ar p" type="button" data-s="-1" aria-label="Previous photograph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>'
+        + '<button class="spp-ar n" type="button" data-s="1" aria-label="Next photograph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>'
         + '<span class="spp-ct" aria-hidden="true">1 / ' + n + '</span>' : '')
       + '</div></div>'
       + '<div class="spp-by"><span class="spp-crm"><a href="' + BASE + 'collection.html">Collection</a> / <a href="' + BASE + cat[0] + '">' + esc(cat[1]) + '</a></span>'
@@ -291,7 +291,7 @@
       var u = wa + '?text=' + encodeURIComponent('Hello Maison Éclat, I’m interested in ' + the + what + '.');
       root.querySelector('.spp-go').href = u; mb.querySelector('a').href = u; var oc = root.querySelector('.spp-oc'); if (oc) oc.href = u;
       mb.querySelector('b').textContent = name;
-      mb.querySelector('.t span').textContent = onReq(price) ? 'Price upon request' : price;
+      mb.querySelector('.t span').textContent = onReq(price) ? 'Price on request' : price;
     }
     szb.forEach(function (b, k) { b.onclick = function () { si = k; sync(); }; });
     function show(img) { var k = img ? photos.indexOf(img) : -1; if (k > -1) go(k, k >= n); }

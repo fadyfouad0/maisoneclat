@@ -161,7 +161,7 @@ html body :is(.d3-btn,.btn,.ph-ask-go,.spp-go,.svd-go,.svd-all,.sv-pill,.spp-pil
 .ph .vs .vs-in h2{margin:0;font-size:34px;line-height:1;letter-spacing:-.045em;color:#E5D9C8}
 .ph .vs .vs-r{display:block!important;margin:8px 0 16px!important;padding:0!important;font-size:14px;line-height:1.45;color:rgba(244,239,231,.8)}
 .ph .vs .vs-r span:last-child{display:none}
-.ph .vs .vs-r span:first-child::after{content:" \00B7  Sat to Thu, 11:00 to 21:00"}
+.ph .vs .vs-r span:first-child::after{content:" \00B7  Daily, 11:00 to 22:00"}
 .ph .vs .sv-acts{display:block;margin:0!important}
 html body .ph .vs :is(.sv-pill,.btn.lt){display:flex!important;width:100%}
 
@@ -336,3 +336,9 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
 .ph .kc .kc-cap.kc-cap b{font-size:15px}
 .ph .kc .kc-cap.kc-cap span{font-size:12.5px}
 .ph .kc .kc-cap.kc-cap em{font-size:13px}
+
+/* Styled in space: no pointers on the big photo; the pieces are listed beside it */
+.lk-hs,.prm .prm-hs{display:none!important}
+
+/* footer on beige, one step darker than the page, so it reads as the end of the site; it sits straight under the section above */
+#d3-foot,footer.ft,.spp-ft{background:#EAE3D8!important;margin-top:0!important}

@@ -14,10 +14,11 @@
     var id = 'v2-cat-h' + (phone ? '-p' : '');
     var s = document.createElement('section');
     s.className = 'v2-cat' + (phone ? '' : ' px'); s.setAttribute('aria-labelledby', id);
-    s.innerHTML = '<div class="v2-cat-h"><h2 id="' + id + '">Discover other categories</h2><div class="v2-ar">'
-      + '<button type="button" data-d="-1" aria-label="Previous categories"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>'
-      + '<button type="button" data-d="1" aria-label="More categories"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>'
-      + '</div></div><div class="v2-tr"></div>';
+    /* the arrows sit on the photos, as on the Configurator page */
+    s.innerHTML = '<div class="v2-cat-h"><h2 id="' + id + '">Discover other categories</h2></div>'
+      + '<div class="v2-trw"><div class="v2-tr"></div>'
+      + '<button type="button" class="v2-pa v2-pa-p" data-d="-1" aria-label="Previous categories"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>'
+      + '<button type="button" class="v2-pa v2-pa-n" data-d="1" aria-label="More categories"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></button></div>';
     var tr = s.querySelector('.v2-tr');
     CATS.filter(function (c) { return c[0] !== here; }).forEach(function (c) {
       var a = document.createElement('a'); a.className = 'v2-cc'; a.href = c[0];

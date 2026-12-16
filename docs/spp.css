@@ -260,7 +260,7 @@ html body .spp .spp-sv:hover{border-color:#5A1414!important;background:rgba(90,2
   .spp-shb h2{margin:0;font-size:34px;line-height:1;color:var(--spp-ecru)}
   .spp-shb-rw{display:block;margin:8px 0 16px;padding:0;font-size:14px;line-height:1.45;color:rgba(244,239,231,.8)}
   .spp-shb-rw span:last-child{display:none}
-  .spp-shb-rw span:first-child::after{content:" \00B7  Sat to Thu, 11:00 to 21:00"}
+  .spp-shb-rw span:first-child::after{content:" \00B7  Daily, 11:00 to 22:00"}
   .spp .spp-pill{width:100%;margin-top:0}
 }
 
@@ -321,3 +321,7 @@ html body .spp .spp-sv:hover{border-color:#5A1414!important;background:rgba(90,2
 }
 /* beside the chosen colour's name: In stock, when that colour is */
 .spp-ok{color:#2f7a4d}
+
+/* gallery arrows: the same round cream buttons as Styled in space on the homepage */
+.spp .spp-ar{width:46px;height:46px;margin-top:-23px;border-radius:50%;background:rgba(244,239,231,.9);color:#000;box-shadow:none;transition:background .3s ease,color .3s ease}
+.spp .spp-ar:hover{background:#000;color:#E5D9C8}

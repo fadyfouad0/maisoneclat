@@ -76,3 +76,13 @@
 .cards .ph .fb .fb-row{padding-bottom:0;border-top:0;border-bottom:0}
 .cards .ph .fb{margin-bottom:28px}
 .cards .ph .v2-cat{padding-bottom:24px}
+
+/* "Discover other categories": the arrows sit on the photos, as on the Configurator page */
+.cards .v2-trw{position:relative}
+.cards .v2-trw .v2-pa{position:absolute;z-index:3;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(244,239,231,.94);color:#0d0907;cursor:pointer;box-shadow:0 6px 18px rgba(13,9,7,.25);transition:opacity .3s,transform .3s}
+.cards .v2-trw .v2-pa svg{width:14px;height:14px}
+.cards .v2-trw .v2-pa:hover{transform:scale(1.06)}
+.cards .v2-trw .v2-pa-p{left:20px}
+.cards .v2-trw .v2-pa-n{right:20px}
+.cards .v2-trw .v2-pa:disabled{opacity:0;pointer-events:none}
+.cards .ph .v2-trw .v2-pa{display:none}
