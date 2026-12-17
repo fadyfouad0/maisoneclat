@@ -23,6 +23,7 @@
     search: '<svg width="18" height="18" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.7"/><path d="m11.4 11.4 4.6 4.6"/></svg>',
     heart: '<svg width="18" height="17" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 15S1 10.2 1 5a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.2-8 10-8 10Z"/></svg>',
     wa: '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 1.2a6.8 6.8 0 0 0-5.9 10.2L1.2 14.8l3.5-.9A6.8 6.8 0 1 0 8 1.2Z"/></svg>',
+    mail: '<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="16.6" height="12.6" rx="1.6"/><path d="m1.2 1.6 7.8 6 7.8-6"/></svg>',
     pin: '<svg width="16" height="18" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 18s6.5-6 6.5-10.5a6.5 6.5 0 0 0-13 0C1.5 12 8 18 8 18Z"/><circle cx="8" cy="7.5" r="2.2"/></svg>'
   };
 
@@ -49,10 +50,10 @@
         '<nav class="pms-b" aria-label="Collection">' + rows +
         '</nav>' +
         '<div class="pms-f">' +
-          '<button type="button" data-do="search"><span class="pms-o">' + I.search + '</span>Search</button>' +
+          '<a href="showroom.html"' + (here === 'showroom.html' ? ' aria-current="page"' : '') + '><span class="pms-o">' + I.mail + '</span>Contact</a>' +
           '<button type="button" data-do="saved"><span class="pms-o">' + I.heart + '</span><span class="pms-sl">Saved</span></button>' +
           '<a href="' + WA + '" target="_blank" rel="noopener"><span class="pms-o wa">' + I.wa + '</span>WhatsApp</a>' +
-          '<a href="showroom.html"' + (here === 'showroom.html' ? ' aria-current="page"' : '') + '><span class="pms-o">' + I.pin + '</span>Showroom</a>' +
+          '<a href="showroom.html#ct-sh"><span class="pms-o">' + I.pin + '</span>Showroom</a>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);

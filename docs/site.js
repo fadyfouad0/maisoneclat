@@ -824,7 +824,7 @@
     if (!p) { missingPiece(); return; }
     document.title = p.name + ' | Maison Éclat';
     var md = $('meta[name="description"]');
-    if (md) md.setAttribute('content', p.name + ', ' + p.cat.toLowerCase() + ' in ' + p.mat.toLowerCase() + '. ' + p.price + '. See it lit at Maison Éclat, Cairo.');
+    if (md) md.setAttribute('content', p.name + ', ' + p.cat.toLowerCase() + (p.mat ? ' in ' + p.mat.toLowerCase() : '') + '. ' + p.price + '. See it lit at Maison Éclat, Cairo.');
 
     $$('.pb-st, .ph .pd').forEach(function (h) { h.setAttribute('data-slug', slug); });
 
@@ -875,7 +875,7 @@
     });
 
     /* the description */
-    txt($('.d3 .ds'), p.blurb || (p.mat + '.'));
+    txt($('.d3 .ds'), p.blurb || (p.mat ? p.mat + '.' : ''));
 
     /* sizes and finishes exist only where we have them; nothing is invented */
     var szw = $('.d3 .szw');
@@ -922,11 +922,11 @@
     if (specs) {
       specs.innerHTML = '';
       var rows = (p.specs || []).slice();
-      if (!rows.length) rows = [{ k: 'Material', v: p.mat }];
+      if (!rows.length && p.mat) rows = [{ k: 'Material', v: p.mat }];
       if (p.maker) rows.push({ k: 'Maker', v: p.maker });
       if (p.collection) rows.push({ k: 'Collection', v: p.collection + ' collection' });
       rows.push({ k: 'Availability', v: p.label ? (LB[p.label] || ['On request'])[0] : 'Ask us' });
-      rows.forEach(function (r) {
+      rows.filter(function (r) { return r && r.v; }).forEach(function (r) {
         var d = document.createElement('div');
         d.innerHTML = '<span></span><span></span>';
         txt(d.children[0], r.k); txt(d.children[1], r.v);
@@ -952,7 +952,7 @@
     txt($('.ph .pk :is(h1,[data-h1])'), p.name);
     txt($('.ph .pk-mat'), p.mat);
     txt($('.ph .pk-pr b'), p.price);
-    txt($('.ph .pk p'), p.blurb || (p.mat + '.'));
+    txt($('.ph .pk p'), p.blurb || (p.mat ? p.mat + '.' : ''));
     var pcat = $('.ph .pk-k span:not(.pk-lb)');
     if (pcat) txt(pcat, p.cat + (p.maker ? ' \u00b7 ' + p.maker : ''));
     var plb = $('.ph .pk-lb');
@@ -1140,6 +1140,7 @@
         var lb = $('.lb', c); if (lb) { lb.className = 'lb ' + (d ? d[1] : 'lb-none'); var dot = $('i', lb); lb.textContent = d ? d[0] : ''; if (dot) lb.insertBefore(dot, lb.firstChild); }
         var clb = $('.sp-clb', c); if (clb) { if (d) txt(clb, d[0]); else clb.style.display = 'none'; }
         var catS = $('.sp-cl > span:last-child', c); if (catS && catS !== lb && catS !== clb) txt(catS, p.cat);
+        var cn = $('.sp-cn', c); if (cn) txt(cn, p.name);
         var pr = $('.sp-cp b', c) || $('.sp-cp > span:first-child', c); if (pr) txt(pr, p.price || 'On request');
       });
     });

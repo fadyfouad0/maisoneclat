@@ -119,7 +119,7 @@
     dims = dims.concat((sizes.length === 1 ? [[sizes[0].label, sizes[0].detail]] : []).concat(specs.filter(function (r) { return dimK.test(r.k); }).map(function (r) { return [r.k, mm(dd(r.v))]; })));
     if (dims.length) secs.push(['Dimensions', rows(dims)]);
     var mats = [['Material', matLine]].concat(specs.filter(function (r) { return matK.test(r.k) && r.v !== p.mat; }).map(function (r) { return [r.k, r.v]; }));
-    secs.push(['Materials', rows(mats)]);   /* colours are picked above the button, not listed here */
+    if (rows(mats)) secs.push(['Materials', rows(mats)]);   /* no material in Sanity: no Materials section */   /* colours are picked above the button, not listed here */
     var lit = specs.filter(function (r) { return litK.test(r.k); }).map(function (r) { return [r.k, r.v]; });
     if (lit.length) secs.push(['Light', rows(lit)]);
     var ord = specs.filter(function (r) { return ordK.test(r.k); }).map(function (r) { return [r.k, r.v]; });

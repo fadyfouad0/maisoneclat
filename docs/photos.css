@@ -350,3 +350,25 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
 :is(.d3,.mn) .shb-rw{margin-top:30px;gap:10px 18px;font-size:15px;color:rgba(244,239,231,.92)}
 :is(.d3,.mn) .shb-rw span{white-space:nowrap}
 :is(.d3,.mn) .shb .sv-acts{margin-top:30px}
+
+/* phone, statement pieces: the name sits in the card, the category shows once, and the photo fills its box with no frame */
+.ph .sp-meta{display:none}
+.ph .sp-cards{height:88px}
+.ph .sp-card{padding:0;gap:14px;overflow:hidden}
+.ph .sp-ci{width:88px;height:88px;background:#EDE6DB}
+.ph .sp-ci img,.ph .sp-ci img.rp{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.ph .sp-ct{padding:12px 14px 12px 0;justify-content:space-between}
+.ph .sp-cn{display:block;font-weight:500;font-size:15px;letter-spacing:-.02em;line-height:1.2;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .sp-cl{order:2}
+.ph .sp-cn{order:1}
+.ph .sp-cp{order:3}
+:is(.d3,.mn,.sv-bar) .sp-cn{display:none}
+
+/* phone, Visit the showroom: the same paragraph as on desktop, with room to breathe */
+.ph .vs{height:auto!important;min-height:480px;display:flex;align-items:center}
+.ph .vs .vs-in{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;width:100%;padding:56px max(16px,env(safe-area-inset-left,0px))!important}
+.ph .vs .vs-in>p{display:block!important;margin:14px auto 0;max-width:34ch;font-size:15px;line-height:1.6;color:rgba(244,239,231,.82);text-wrap:pretty}
+.ph .vs .vs-r{margin:18px 0 20px!important}
+
+/* a piece with no material in Sanity leaves no empty line behind */
+.pk-mat:empty,.sv-tt em:empty,.svp-m:empty,.pb-s b:empty,.sp-cl > span:empty{display:none}
