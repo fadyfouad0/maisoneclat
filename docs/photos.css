@@ -372,3 +372,6 @@ html body .ph .vs .sv-acts a.sv-pill.sv-pill{display:inline-flex!important;width
 
 /* a piece with no material in Sanity leaves no empty line behind */
 .pk-mat:empty,.sv-tt em:empty,.svp-m:empty,.pb-s b:empty,.sp-cl > span:empty{display:none}
+
+/* desktop statement pieces: no side labels (name and price), the card already says both */
+.d3 .sp-side{display:none}
